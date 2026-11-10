@@ -22,7 +22,7 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
   onGoHome,
   onToggleSidebar
 }) => {
-  const { currentUser, switchUser, school, announcements, theme, toggleTheme } = useApp();
+  const { currentUser, switchUser, school, announcements, theme, toggleTheme, students, attendance } = useApp();
   const [isCategoryExpanded, setIsCategoryExpanded] = useState<boolean>(true);
   const [showSearchModal, setShowSearchModal] = useState<boolean>(false);
   const [showNotificationModal, setShowNotificationModal] = useState<boolean>(false);
@@ -252,16 +252,6 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
         ),
       },
       {
-        id: 'payroll',
-        title: 'Payroll',
-        tab: 'settings',
-        icon: (
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 via-green-500 to-teal-600 text-white flex items-center justify-center shadow-md shadow-emerald-500/25">
-            <CreditCard className="w-5 h-5" />
-          </div>
-        ),
-      },
-      {
         id: 'my_performance',
         title: 'My Performance',
         tab: 'dashboard',
@@ -274,43 +264,61 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
     ];
   };
 
+  // Student header metrics, resolved from the same records the desktop portal uses
+  const studentRec =
+    students.find((s) => s.name === currentUser.name) ||
+    students.find((s) => `${s.class}-${s.section}` === `${currentUser.details?.classId}-${currentUser.details?.section}`);
+  const studentClassLabel = studentRec
+    ? `Class ${studentRec.class}-${studentRec.section}`
+    : currentUser.details?.classId
+    ? `Class ${currentUser.details.classId}`
+    : 'Student';
+  const studentRollNo = studentRec?.rollNo ?? currentUser.details?.rollNo;
+  const studentAttendance =
+    studentRec?.attendanceRate ??
+    (() => {
+      if (!studentRec) return null;
+      const recs = attendance.filter((a) => a.studentId === studentRec.id);
+      return recs.length ? Math.round((recs.filter((a) => a.status === 'Present').length / recs.length) * 100) : null;
+    })();
+  const studentFeeDue = studentRec ? Math.max(0, (studentRec.totalFee ?? 0) - (studentRec.paidFee ?? 0)) : 0;
+
   const categoryItems = getCategoryItems();
 
-  // Alerts List matching Picture 2
-  const alertsList = [
-    {
-      id: 'a1',
-      title: 'CBSE Circulars',
-      date: '15/05/2024',
-      avatar: '/assets/principal_matthew.jpg',
-      borderColor: 'border-l-orange-500',
-      badgeColor: 'text-orange-500',
-    },
-    {
-      id: 'a2',
-      title: '12th Result Declared',
-      date: '14/05/2024',
-      avatar: '/assets/anoop_avatar.jpg',
-      borderColor: 'border-l-purple-500',
-      badgeColor: 'text-purple-500',
-    },
-    {
-      id: 'a3',
-      title: '10th Result Declared',
-      date: '12/05/2024',
-      avatar: '/assets/principal_matthew.jpg',
-      borderColor: 'border-l-blue-500',
-      badgeColor: 'text-blue-500',
-    },
-    {
-      id: 'a4',
-      title: 'Syllabus For 12th',
-      date: '05/03/2024',
-      avatar: '/assets/anoop_avatar.jpg',
-      borderColor: 'border-l-emerald-500',
-      badgeColor: 'text-emerald-500',
-    },
-  ];
+  // Alerts — live announcements scoped to the signed-in role, newest first
+  const alertStyles = {
+    Notice: { border: 'border-l-orange-500', text: 'text-orange-500', tile: 'bg-orange-50 dark:bg-orange-500/15', Icon: FileText },
+    Event: { border: 'border-l-purple-500', text: 'text-purple-500', tile: 'bg-purple-50 dark:bg-purple-500/15', Icon: Calendar },
+    Holiday: { border: 'border-l-emerald-500', text: 'text-emerald-500', tile: 'bg-emerald-50 dark:bg-emerald-500/15', Icon: Sun },
+    Emergency: { border: 'border-l-rose-500', text: 'text-rose-500', tile: 'bg-rose-50 dark:bg-rose-500/15', Icon: Shield },
+  } as const;
+
+  const alertsList = announcements
+    .filter((a) => {
+      if (a.audience === 'All' || currentUser.role === 'ADMIN') return true;
+      if (currentUser.role === 'TEACHER') return a.audience === 'Teachers';
+      return a.audience === 'Students' || a.audience === 'Class 10';
+    })
+    .slice()
+    .sort((a, b) => b.publishedDate.localeCompare(a.publishedDate))
+    .slice(0, 4)
+    .map((a) => {
+      const style = alertStyles[a.category];
+      return {
+        id: a.id,
+        title: a.title,
+        author: a.author,
+        date: new Date(a.publishedDate).toLocaleDateString('en-IN', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+        }),
+        borderColor: style.border,
+        badgeColor: style.text,
+        tileColor: style.tile,
+        Icon: style.Icon,
+      };
+    });
 
   const visibleCategories = isCategoryExpanded ? categoryItems : categoryItems.slice(0, 8);
 
@@ -405,7 +413,7 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
               Hi, {getUserDisplayName()}
             </h1>
             <p className="text-xs text-blue-100 font-medium mt-0.5 opacity-90">
-              {getGreeting()} • {currentUser.role === 'TEACHER' ? 'Faculty Mentor' : currentUser.role === 'STUDENT' ? 'Class 10-A' : 'Executive Admin'}
+              {getGreeting()} • {currentUser.role === 'TEACHER' ? 'Faculty' : currentUser.role === 'STUDENT' ? studentClassLabel : 'Administrator'}
             </p>
           </div>
 
@@ -421,8 +429,8 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
                 alt={currentUser.name}
                 className="w-12 h-12 rounded-2xl object-cover object-top border-2 border-amber-400 shadow-lg group-hover:scale-105 transition-transform"
               />
-              <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[9px] font-bold shadow-xs">
-                ✎
+              <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow-xs">
+                <Edit3 className="w-2.5 h-2.5" />
               </span>
             </div>
             <span className="text-[9px] font-bold text-amber-300 mt-0.5">Edit Profile</span>
@@ -434,16 +442,22 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
           <div className="mt-3.5 pt-2.5 border-t border-white/20 flex flex-wrap items-center justify-between gap-2 text-xs relative z-10">
             <div className="flex items-center gap-1.5">
               <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[10px] uppercase tracking-wider">
-                Class 11 Science
+                {studentClassLabel}
               </span>
-              <span className="text-[11px] font-mono text-white/90">Roll #14</span>
+              {studentRollNo != null && (
+                <span className="text-[11px] font-mono text-white/90">Roll #{studentRollNo}</span>
+              )}
             </div>
             <div className="flex items-center gap-2 font-bold text-[11px]">
-              <span className="text-emerald-300">92% Attd</span>
-              <span>•</span>
-              <span className="text-amber-300">Rank #5</span>
-              <span>•</span>
-              <span className="text-rose-200">₹12,000 Due</span>
+              {studentAttendance != null && (
+                <>
+                  <span className="text-emerald-300">{studentAttendance}% Attd</span>
+                  <span>•</span>
+                </>
+              )}
+              <span className={studentFeeDue > 0 ? 'text-rose-200' : 'text-emerald-300'}>
+                {studentFeeDue > 0 ? `₹${studentFeeDue.toLocaleString('en-IN')} Due` : 'Fees Cleared'}
+              </span>
             </div>
           </div>
         )}
@@ -455,11 +469,11 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
           
           {/* Card Title */}
           <div className="flex items-center justify-between mb-3.5 px-1">
-            <h2 className="text-sm font-black text-slate-800 dark:text-white tracking-tight m-0">
-              Category
+            <h2 className="text-sm font-bold text-slate-800 dark:text-white tracking-tight m-0">
+              Quick Menu
             </h2>
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-              {currentUser.role} HUB
+            <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              {currentUser.role === 'ADMIN' ? 'Administrator' : currentUser.role === 'TEACHER' ? 'Faculty' : 'Student'}
             </span>
           </div>
 
@@ -516,26 +530,29 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
 
         {/* List of Alert Cards */}
         <div className="space-y-2.5">
+          {alertsList.length === 0 && (
+            <div className="bg-white dark:bg-[#0E1E31] rounded-2xl p-3 text-[11px] text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-white/10">
+              No new circulars for your role right now.
+            </div>
+          )}
           {alertsList.map((alert) => (
             <div
               key={alert.id}
               onClick={() => onNavigate('announcements')}
               className={`bg-white dark:bg-[#0E1E31] rounded-2xl p-3 shadow-xs hover:shadow-md border border-slate-100 dark:border-white/10 ${alert.borderColor} border-l-[3.5px] flex items-center gap-3 transition-all duration-150 active:scale-98 cursor-pointer group`}
             >
-              {/* Avatar thumbnail */}
-              <img 
-                src={alert.avatar} 
-                alt={alert.title} 
-                className="w-9 h-9 rounded-full object-cover shrink-0 border border-slate-200 dark:border-white/20 shadow-2xs"
-              />
+              {/* Category marker */}
+              <div className={`w-9 h-9 rounded-xl ${alert.tileColor} ${alert.badgeColor} flex items-center justify-center shrink-0`}>
+                <alert.Icon className="w-4 h-4" />
+              </div>
 
-              {/* Title & Date */}
+              {/* Title, author & date */}
               <div className="flex-1 min-w-0">
                 <div className="text-xs font-extrabold text-slate-800 dark:text-white truncate group-hover:text-blue-600 dark:group-hover:text-amber-400 transition-colors">
                   {alert.title}
                 </div>
-                <div className="text-[10px] font-mono text-slate-400 mt-0.5">
-                  {alert.date}
+                <div className="text-[10px] font-mono text-slate-400 mt-0.5 truncate">
+                  {alert.date} • {alert.author}
                 </div>
               </div>
 

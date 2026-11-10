@@ -5,7 +5,7 @@ import {
   Users, GraduationCap, Check, BookOpen, Star, Building2,
   Clock, School, HeartHandshake, PhoneCall, Mail,
   Sparkles, Bell, Volume2, MapPin, Eye, X, BookMarked,
-  Microscope, Palette, Flame, Quote, Menu, Play
+  Microscope, Palette, Flame, Quote, Menu, Play, Sprout
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Role } from '../../types';
@@ -17,7 +17,7 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onGoToPortal }) => {
-  const { school, theme, toggleTheme } = useApp();
+  const { school, theme, toggleTheme, showToast } = useApp();
   
   // Active Section Scroll Spy & Scroll Header Elevation
   const [activeSection, setActiveSection] = useState<string>('hero');
@@ -130,10 +130,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onGoToPortal }) => {
 
   // Events Calendar Data
   const events = [
-    { id: 'e1', type: 'academic', date: '24 Oct 2025', title: 'CBSE Regional Science & AI Exhibition', time: '09:30 AM', venue: 'STEM Innovation Block', tag: 'Academic' },
-    { id: 'e2', type: 'sports', date: '28 Oct 2025', title: 'Inter-House Annual Track & Field Meet', time: '08:00 AM', venue: 'Athletic Arena', tag: 'Sports' },
-    { id: 'e3', type: 'cultural', date: '04 Nov 2025', title: 'Gita Jayanti & Vedic Heritage Conclave', time: '10:00 AM', venue: 'Swami Prabhupada Auditorium', tag: 'Cultural' },
-    { id: 'e4', type: 'academic', date: '15 Nov 2025', title: 'Pre-Board Model Assessments Phase 1', time: '08:30 AM', venue: 'Examination Wings', tag: 'Academic' },
+    { id: 'e1', type: 'academic', date: '24 Oct 2026', title: 'CBSE Regional Science & AI Exhibition', time: '09:30 AM', venue: 'STEM Innovation Block', tag: 'Academic' },
+    { id: 'e2', type: 'sports', date: '28 Oct 2026', title: 'Inter-House Annual Track & Field Meet', time: '08:00 AM', venue: 'Athletic Arena', tag: 'Sports' },
+    { id: 'e3', type: 'cultural', date: '04 Nov 2026', title: 'Gita Jayanti & Vedic Heritage Conclave', time: '10:00 AM', venue: 'Swami Prabhupada Auditorium', tag: 'Cultural' },
+    { id: 'e4', type: 'academic', date: '15 Nov 2026', title: 'Pre-Board Model Assessments Phase 1', time: '08:30 AM', venue: 'Examination Wings', tag: 'Academic' },
   ];
 
   const filteredEvents = eventFilter === 'all' 
@@ -173,7 +173,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onGoToPortal }) => {
             </span>
             <div className="overflow-hidden whitespace-nowrap flex-1">
               <div className="inline-block animate-marquee text-[11px] sm:text-xs text-slate-200 font-medium">
-                🔔 Admissions Open for Academic Session 2025–26 (LKG to Class 11 Science/Commerce) • CBSE Class 10 & 12 Registration Forms Verification Closes this Friday • Inter-School Science Conclave Nominations Invited.
+                Admissions Open for Academic Session {school.academicYear} (LKG to Class 11 Science/Commerce) • CBSE Class 10 & 12 Registration Forms Verification Closes this Friday • Inter-School Science Conclave Nominations Invited.
               </div>
             </div>
             <span className="hidden md:inline-block text-[11px] text-amber-300 font-mono font-bold shrink-0">
@@ -1183,8 +1183,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onGoToPortal }) => {
             
             {/* Wing 1: Foundational & Primary */}
             <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-slate-50 dark:bg-[#0D1C2E] border border-slate-200 dark:border-white/10 space-y-2.5 sm:space-y-4 hover:border-amber-400 transition-colors text-center sm:text-left flex flex-col items-center sm:items-start">
-              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center font-black text-base sm:text-xl shadow-xs mx-auto sm:mx-0">
-                🌱
+              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center shadow-xs mx-auto sm:mx-0">
+                <Sprout className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <span className="text-[10px] sm:text-[11px] font-extrabold text-amber-600 dark:text-amber-400 uppercase tracking-widest">
                 LKG to Class 5
@@ -1204,8 +1204,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onGoToPortal }) => {
 
             {/* Wing 2: Middle Preparatory */}
             <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-slate-50 dark:bg-[#0D1C2E] border border-slate-200 dark:border-white/10 space-y-2.5 sm:space-y-4 hover:border-amber-400 transition-colors text-center sm:text-left flex flex-col items-center sm:items-start">
-              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-blue-600 text-white flex items-center justify-center font-black text-base sm:text-xl shadow-xs mx-auto sm:mx-0">
-                🔬
+              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-xs mx-auto sm:mx-0">
+                <Microscope className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <span className="text-[10px] sm:text-[11px] font-extrabold text-blue-600 dark:text-blue-400 uppercase tracking-widest">
                 Classes 6 to 10
@@ -1225,8 +1225,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onGoToPortal }) => {
 
             {/* Wing 3: Senior Secondary */}
             <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-slate-50 dark:bg-[#0D1C2E] border border-slate-200 dark:border-white/10 space-y-2.5 sm:space-y-4 hover:border-amber-400 transition-colors text-center sm:text-left flex flex-col items-center sm:items-start">
-              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#002B66] dark:bg-amber-400 text-amber-300 dark:text-slate-950 flex items-center justify-center font-black text-base sm:text-xl shadow-xs mx-auto sm:mx-0">
-                🎓
+              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#002B66] dark:bg-amber-400 text-amber-300 dark:text-slate-950 flex items-center justify-center shadow-xs mx-auto sm:mx-0">
+                <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <span className="text-[10px] sm:text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">
                 Classes 11 & 12
@@ -1296,7 +1296,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onGoToPortal }) => {
               <form 
                 onSubmit={(e) => {
                   e.preventDefault();
-                  alert("Thank you! You have been subscribed to Bhaktivedanta Institute announcements.");
+                  showToast('Subscribed — you will receive school announcements by email', 'success');
                 }} 
                 className="flex items-center gap-1.5 p-1 sm:p-1.5 rounded-full bg-white/10 dark:bg-white/5 backdrop-blur-md border border-white/20 shadow-inner"
               >

@@ -4,6 +4,7 @@ import {
   FileText, CheckCircle2, Clock, AlertCircle, ChevronLeft, ChevronRight,
   Printer, Share2, Award, MessageSquare, Save, Check
 } from 'lucide-react';
+import { useApp } from '../context/AppContext';
 
 export interface StudentSubmission {
   id: string;
@@ -92,6 +93,7 @@ export const StudentPdfSubmissionModal: React.FC<StudentPdfSubmissionModalProps>
   subject,
   maxMarks = 25
 }) => {
+  const { showToast } = useApp();
   const [selectedStudent, setSelectedStudent] = useState<StudentSubmission>(MOCK_SUBMISSIONS[0]);
   const [zoomLevel, setZoomLevel] = useState<number>(100);
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -262,7 +264,7 @@ export const StudentPdfSubmissionModal: React.FC<StudentPdfSubmissionModalProps>
                 <div className="h-4 w-px bg-slate-700 mx-1" />
 
                 <button 
-                  onClick={() => alert(`Downloading official PDF submission: ${selectedStudent.fileName}`)}
+                  onClick={() => showToast(`Preparing ${selectedStudent.fileName} for download`, 'success')}
                   className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-[11px] font-bold cursor-pointer transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />

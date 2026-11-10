@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Plus, Search, Filter, Trash2, Edit2, Download, UserPlus, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Student } from '../../types';
+import { ConfirmationModal } from '../../components/common/ConfirmationModal';
 
 export const StudentDirectory: React.FC = () => {
   const { students, addStudent, updateStudent, deleteStudent } = useApp();
@@ -9,6 +10,7 @@ export const StudentDirectory: React.FC = () => {
   const [classFilter, setClassFilter] = useState('ALL');
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [editingStudent, setEditingStudent] = useState<Student | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<{ id: string; name: string; admissionNo: string } | null>(null);
 
   // Form State
   const [formData, setFormData] = useState({
@@ -120,7 +122,7 @@ export const StudentDirectory: React.FC = () => {
               link.click();
               document.body.removeChild(link);
             }}
-            className="flex items-center gap-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold transition-colors cursor-pointer"
+            className="flex items-center gap-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-semibold transition-colors cursor-pointer"
           >
             <Download className="w-4 h-4" />
             Export CSV
@@ -136,7 +138,7 @@ export const StudentDirectory: React.FC = () => {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-4 rounded-xl border border-[#E3EAF0] shadow-xs flex flex-col sm:flex-row gap-3 items-center justify-between">
+      <div className="bg-white dark:bg-[#121F2F] p-4 rounded-xl border border-[#E3EAF0] dark:border-white/10 shadow-xs flex flex-col sm:flex-row gap-3 items-center justify-between">
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
@@ -144,17 +146,17 @@ export const StudentDirectory: React.FC = () => {
             placeholder="Search by student name, admission no..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 text-sm bg-[#F7F9FC] border border-[#E3EAF0] rounded-lg focus:outline-hidden focus:border-[#159D96]"
+            className="w-full pl-9 pr-3 py-2 text-sm bg-[#F7F9FC] dark:bg-[#0E1A29] border border-[#E3EAF0] dark:border-white/10 dark:text-slate-100 rounded-lg focus:outline-hidden focus:border-[#159D96]"
           />
         </div>
         <div className="flex items-center gap-3 w-full sm:w-auto">
-          <span className="text-xs font-semibold text-[#687789] flex items-center gap-1">
+          <span className="text-xs font-semibold text-[#687789] dark:text-slate-400 flex items-center gap-1">
             <Filter className="w-3.5 h-3.5" /> Class:
           </span>
           <select
             value={classFilter}
             onChange={(e) => setClassFilter(e.target.value)}
-            className="px-3 py-2 text-sm bg-[#F7F9FC] border border-[#E3EAF0] rounded-lg focus:outline-hidden"
+            className="px-3 py-2 text-sm bg-[#F7F9FC] dark:bg-[#0E1A29] border border-[#E3EAF0] dark:border-white/10 dark:text-slate-100 rounded-lg focus:outline-hidden"
           >
             <option value="ALL">All Classes</option>
             <option value="10">Class 10</option>
@@ -165,10 +167,10 @@ export const StudentDirectory: React.FC = () => {
       </div>
 
       {/* Students Data Table */}
-      <div className="bg-white rounded-xl border border-[#E3EAF0] shadow-xs overflow-hidden">
+      <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-[#F7F9FC] text-xs font-semibold text-[#687789] uppercase border-b border-[#E3EAF0]">
+            <thead className="bg-[#F7F9FC] dark:bg-[#0E1A29] text-xs font-semibold text-[#687789] dark:text-slate-400 uppercase border-b border-[#E3EAF0] dark:border-white/10">
               <tr>
                 <th className="px-5 py-3">Adm. No</th>
                 <th className="px-5 py-3">Student Name</th>
@@ -183,20 +185,20 @@ export const StudentDirectory: React.FC = () => {
             <tbody className="divide-y divide-[#E3EAF0]">
               {filteredStudents.map((s) => (
                 <tr key={s.id} className="hover:bg-slate-50/70 transition-colors">
-                  <td className="px-5 py-3.5 font-mono text-xs font-semibold text-slate-700">
+                  <td className="px-5 py-3.5 font-mono text-xs font-semibold text-slate-700 dark:text-slate-200">
                     {s.admissionNo}
                   </td>
                   <td className="px-5 py-3.5">
-                    <div className="font-semibold text-[#17324D]">{s.name}</div>
-                    <div className="text-[11px] text-[#687789]">{s.gender} • Roll No: {s.rollNo}</div>
+                    <div className="font-semibold text-[#17324D] dark:text-white">{s.name}</div>
+                    <div className="text-[11px] text-[#687789] dark:text-slate-400">{s.gender} • Roll No: {s.rollNo}</div>
                   </td>
                   <td className="px-5 py-3.5 font-medium">
                     Class {s.class}-{s.section}
                   </td>
-                  <td className="px-5 py-3.5 text-slate-700">
+                  <td className="px-5 py-3.5 text-slate-700 dark:text-slate-200">
                     {s.guardianName}
                   </td>
-                  <td className="px-5 py-3.5 font-mono text-xs text-slate-600">
+                  <td className="px-5 py-3.5 font-mono text-xs text-slate-600 dark:text-slate-300">
                     {s.guardianPhone}
                   </td>
                   <td className="px-5 py-3.5">
@@ -231,17 +233,13 @@ export const StudentDirectory: React.FC = () => {
                       <button
                         title="Edit Student"
                         onClick={() => handleOpenEdit(s)}
-                        className="p-1.5 text-slate-500 hover:text-teal-600 hover:bg-teal-50 rounded-lg transition-colors cursor-pointer"
+                        className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-teal-600 hover:bg-teal-50 rounded-lg transition-colors cursor-pointer"
                       >
                         <Edit2 className="w-4 h-4" />
                       </button>
                       <button
                         title="Delete Student"
-                        onClick={() => {
-                          if (window.confirm(`Are you sure you want to remove ${s.name} (${s.admissionNo}) from the student registry?`)) {
-                            deleteStudent(s.id);
-                          }
-                        }}
+                        onClick={() => setPendingDelete({ id: s.id, name: s.name, admissionNo: s.admissionNo })}
                         className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -252,7 +250,7 @@ export const StudentDirectory: React.FC = () => {
               ))}
               {filteredStudents.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="px-5 py-8 text-center text-slate-500 text-sm">
+                  <td colSpan={8} className="px-5 py-8 text-center text-slate-500 dark:text-slate-400 text-sm">
                     No students match your query. Try resetting filters.
                   </td>
                 </tr>
@@ -265,36 +263,36 @@ export const StudentDirectory: React.FC = () => {
       {/* Add / Edit Student Modal */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl shadow-xl w-full max-w-lg border border-[#E3EAF0] overflow-hidden">
-            <div className="p-5 border-b border-[#E3EAF0] flex items-center justify-between bg-[#F7F9FC]">
-              <h3 className="font-bold text-base text-[#17324D] m-0">
+          <div className="bg-white dark:bg-[#121F2F] rounded-xl shadow-xl w-full max-w-lg border border-[#E3EAF0] dark:border-white/10 overflow-hidden">
+            <div className="p-5 border-b border-[#E3EAF0] flex items-center justify-between bg-[#F7F9FC] dark:bg-[#0E1A29]">
+              <h3 className="font-bold text-base text-[#17324D] dark:text-white m-0">
                 {editingStudent ? `Edit Student: ${editingStudent.name}` : 'Admit New Student'}
               </h3>
-              <button onClick={() => setIsAddModalOpen(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setIsAddModalOpen(false)} className="text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleSubmit} className="p-5 space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-[#243447] block mb-1">Student Full Name *</label>
+                  <label className="text-xs font-semibold text-[#243447] dark:text-slate-100 block mb-1">Student Full Name *</label>
                   <input
                     required
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#E3EAF0] rounded-lg focus:outline-hidden focus:border-[#159D96]"
+                    className="w-full px-3 py-2 text-sm border border-[#E3EAF0] dark:border-white/10 dark:bg-[#0E1A29] dark:text-slate-100 rounded-lg focus:outline-hidden focus:border-[#159D96]"
                     placeholder="e.g. Diya Sen"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#243447] block mb-1">Admission Number *</label>
+                  <label className="text-xs font-semibold text-[#243447] dark:text-slate-100 block mb-1">Admission Number *</label>
                   <input
                     required
                     type="text"
                     value={formData.admissionNo}
                     onChange={(e) => setFormData({ ...formData, admissionNo: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#E3EAF0] rounded-lg focus:outline-hidden focus:border-[#159D96]"
+                    className="w-full px-3 py-2 text-sm border border-[#E3EAF0] dark:border-white/10 dark:bg-[#0E1A29] dark:text-slate-100 rounded-lg focus:outline-hidden focus:border-[#159D96]"
                     placeholder="ADM-2026-xxx"
                   />
                 </div>
@@ -302,11 +300,11 @@ export const StudentDirectory: React.FC = () => {
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-[#243447] block mb-1">Class</label>
+                  <label className="text-xs font-semibold text-[#243447] dark:text-slate-100 block mb-1">Class</label>
                   <select
                     value={formData.class}
                     onChange={(e) => setFormData({ ...formData, class: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#E3EAF0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm border border-[#E3EAF0] dark:border-white/10 dark:bg-[#0E1A29] dark:text-slate-100 rounded-lg"
                   >
                     <option value="10">Class 10</option>
                     <option value="9">Class 9</option>
@@ -314,45 +312,45 @@ export const StudentDirectory: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#243447] block mb-1">Section</label>
+                  <label className="text-xs font-semibold text-[#243447] dark:text-slate-100 block mb-1">Section</label>
                   <select
                     value={formData.section}
                     onChange={(e) => setFormData({ ...formData, section: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#E3EAF0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm border border-[#E3EAF0] dark:border-white/10 dark:bg-[#0E1A29] dark:text-slate-100 rounded-lg"
                   >
                     <option value="A">Section A</option>
                     <option value="B">Section B</option>
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#243447] block mb-1">Roll No</label>
+                  <label className="text-xs font-semibold text-[#243447] dark:text-slate-100 block mb-1">Roll No</label>
                   <input
                     type="number"
                     value={formData.rollNo}
                     onChange={(e) => setFormData({ ...formData, rollNo: Number(e.target.value) })}
-                    className="w-full px-3 py-2 text-sm border border-[#E3EAF0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm border border-[#E3EAF0] dark:border-white/10 dark:bg-[#0E1A29] dark:text-slate-100 rounded-lg"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-[#243447] block mb-1">Guardian Name</label>
+                  <label className="text-xs font-semibold text-[#243447] dark:text-slate-100 block mb-1">Guardian Name</label>
                   <input
                     type="text"
                     value={formData.guardianName}
                     onChange={(e) => setFormData({ ...formData, guardianName: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#E3EAF0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm border border-[#E3EAF0] dark:border-white/10 dark:bg-[#0E1A29] dark:text-slate-100 rounded-lg"
                     placeholder="Parent or Guardian"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#243447] block mb-1">Guardian Phone</label>
+                  <label className="text-xs font-semibold text-[#243447] dark:text-slate-100 block mb-1">Guardian Phone</label>
                   <input
                     type="text"
                     value={formData.guardianPhone}
                     onChange={(e) => setFormData({ ...formData, guardianPhone: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#E3EAF0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm border border-[#E3EAF0] dark:border-white/10 dark:bg-[#0E1A29] dark:text-slate-100 rounded-lg"
                     placeholder="+91 9xxxx xxxxx"
                   />
                 </div>
@@ -362,7 +360,7 @@ export const StudentDirectory: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg"
+                  className="px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 rounded-lg"
                 >
                   Cancel
                 </button>
@@ -377,6 +375,19 @@ export const StudentDirectory: React.FC = () => {
           </div>
         </div>
       )}
+
+      <ConfirmationModal
+        isOpen={pendingDelete !== null}
+        title="Remove this student?"
+        message={pendingDelete ? `${pendingDelete.name} (${pendingDelete.admissionNo}) will be removed from the student registry. This cannot be undone.` : ''}
+        confirmLabel="Remove student"
+        tone="danger"
+        onConfirm={() => {
+          if (pendingDelete) deleteStudent(pendingDelete.id);
+          setPendingDelete(null);
+        }}
+        onCancel={() => setPendingDelete(null)}
+      />
     </div>
   );
 };

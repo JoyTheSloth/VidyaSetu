@@ -48,16 +48,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
         {/* Total Students Card */}
         <div 
           onClick={() => onNavigate?.('students')}
-          className="bg-white dark:bg-[#121F2F] p-5 rounded-xl border border-[#E3EAF0] dark:border-[#1E3146] shadow-xs flex items-center justify-between transition-all hover:scale-[1.02] hover:shadow-md hover:border-blue-400 cursor-pointer"
+          className="bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] p-5 rounded-xl shadow-md shadow-blue-500/25 flex items-center justify-between transition-all hover:scale-[1.02] hover:shadow-lg cursor-pointer"
         >
           <div>
-            <span className="text-xs font-semibold text-[#687789] dark:text-slate-400 uppercase tracking-wider">Total Students</span>
-            <div className="text-2xl font-bold text-[#17324D] dark:text-white mt-1">{totalStudents}</div>
-            <span className="text-xs text-blue-600 dark:text-blue-400 font-medium flex items-center gap-0.5 mt-1">
+            <span className="text-xs font-semibold text-blue-100 uppercase tracking-wider">Total Students</span>
+            <div className="text-2xl font-bold text-white mt-1">{totalStudents}</div>
+            <span className="text-xs text-blue-100 font-medium flex items-center gap-0.5 mt-1">
               <ArrowUpRight className="w-3.5 h-3.5" /> View Directory →
             </span>
           </div>
-          <div className="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-lg bg-white/15 text-white flex items-center justify-center">
             <GraduationCap className="w-6 h-6" />
           </div>
         </div>
@@ -65,16 +65,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
         {/* Faculty Staff Card */}
         <div 
           onClick={() => onNavigate?.('teachers')}
-          className="bg-white dark:bg-[#121F2F] p-5 rounded-xl border border-[#E3EAF0] dark:border-[#1E3146] shadow-xs flex items-center justify-between transition-all hover:scale-[1.02] hover:shadow-md hover:border-teal-400 cursor-pointer"
+          className="bg-gradient-to-br from-[#159D96] to-[#0F7A73] p-5 rounded-xl shadow-md shadow-teal-500/25 flex items-center justify-between transition-all hover:scale-[1.02] hover:shadow-lg cursor-pointer"
         >
           <div>
-            <span className="text-xs font-semibold text-[#687789] dark:text-slate-400 uppercase tracking-wider">Faculty Staff</span>
-            <div className="text-2xl font-bold text-[#17324D] dark:text-white mt-1">{totalTeachers}</div>
-            <span className="text-xs text-teal-600 dark:text-teal-400 font-medium flex items-center gap-0.5 mt-1">
+            <span className="text-xs font-semibold text-teal-100 uppercase tracking-wider">Faculty Staff</span>
+            <div className="text-2xl font-bold text-white mt-1">{totalTeachers}</div>
+            <span className="text-xs text-teal-100 font-medium flex items-center gap-0.5 mt-1">
               <ArrowUpRight className="w-3.5 h-3.5" /> View Faculty →
             </span>
           </div>
-          <div className="w-12 h-12 rounded-lg bg-teal-50 dark:bg-teal-950/40 text-[#159D96] dark:text-teal-400 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-lg bg-white/15 text-white flex items-center justify-center">
             <Users className="w-6 h-6" />
           </div>
         </div>
@@ -82,16 +82,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
         {/* Attendance Card */}
         <div 
           onClick={() => onNavigate?.('attendance')}
-          className="bg-white dark:bg-[#121F2F] p-5 rounded-xl border border-[#E3EAF0] dark:border-[#1E3146] shadow-xs flex items-center justify-between transition-all hover:scale-[1.02] hover:shadow-md hover:border-emerald-400 cursor-pointer"
+          className="bg-gradient-to-br from-[#059669] to-[#047857] p-5 rounded-xl shadow-md shadow-emerald-700/25 flex items-center justify-between transition-all hover:scale-[1.02] hover:shadow-lg cursor-pointer"
         >
           <div>
-            <span className="text-xs font-semibold text-[#687789] dark:text-slate-400 uppercase tracking-wider">Average Attendance</span>
-            <div className="text-2xl font-bold text-[#17324D] dark:text-white mt-1">{avgAttendance}%</div>
-            <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-0.5 mt-1">
+            <span className="text-xs font-semibold text-emerald-100 uppercase tracking-wider">Average Attendance</span>
+            <div className="text-2xl font-bold text-white mt-1">{avgAttendance}%</div>
+            <span className="text-xs text-emerald-100 font-medium flex items-center gap-0.5 mt-1">
               <ArrowUpRight className="w-3.5 h-3.5" /> Take Attendance →
             </span>
           </div>
-          <div className="w-12 h-12 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-lg bg-white/15 text-white flex items-center justify-center">
             <CheckCircle2 className="w-6 h-6" />
           </div>
         </div>
@@ -99,16 +99,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
         {/* Active Exams Card */}
         <div 
           onClick={() => onNavigate?.('academics')}
-          className="bg-white dark:bg-[#121F2F] p-5 rounded-xl border border-[#E3EAF0] dark:border-[#1E3146] shadow-xs flex items-center justify-between transition-all hover:scale-[1.02] hover:shadow-md hover:border-amber-400 cursor-pointer"
+          className="bg-gradient-to-br from-[#D97706] to-[#B45309] p-5 rounded-xl shadow-md shadow-amber-700/25 flex items-center justify-between transition-all hover:scale-[1.02] hover:shadow-lg cursor-pointer"
         >
           <div>
-            <span className="text-xs font-semibold text-[#687789] dark:text-slate-400 uppercase tracking-wider">Active Exams</span>
-            <div className="text-2xl font-bold text-[#17324D] dark:text-white mt-1">{activeExams}</div>
-            <span className="text-xs text-amber-600 dark:text-amber-400 font-medium flex items-center gap-0.5 mt-1">
+            <span className="text-xs font-semibold text-amber-100 uppercase tracking-wider">Active Exams</span>
+            <div className="text-2xl font-bold text-white mt-1">{activeExams}</div>
+            <span className="text-xs text-amber-100 font-medium flex items-center gap-0.5 mt-1">
               <ArrowUpRight className="w-3.5 h-3.5" /> View Schedules →
             </span>
           </div>
-          <div className="w-12 h-12 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-lg bg-white/15 text-white flex items-center justify-center">
             <Calendar className="w-6 h-6" />
           </div>
         </div>

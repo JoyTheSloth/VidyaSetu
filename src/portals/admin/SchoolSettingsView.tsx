@@ -24,8 +24,8 @@ export const SchoolSettingsView: React.FC = () => {
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h2 className="text-xl font-bold text-[#17324D] m-0">School Tenant Configuration</h2>
-        <p className="text-xs text-[#687789] mt-0.5">Customize school details, academic session, and contact info (BHIMS)</p>
+        <h2 className="text-xl font-bold text-[#17324D] dark:text-white m-0">School Tenant Configuration</h2>
+        <p className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">Customize school details, academic session, and contact info (BHIMS)</p>
       </div>
 
       {saved && (
@@ -35,71 +35,71 @@ export const SchoolSettingsView: React.FC = () => {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-[#E3EAF0] p-6 shadow-xs space-y-5">
+      <form onSubmit={handleSubmit} className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-6 shadow-xs space-y-5">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="text-xs font-semibold text-[#243447] block mb-1">School Name</label>
+            <label className="text-xs font-semibold text-[#243447] dark:text-slate-100 block mb-1">School Name</label>
             <input
               type="text"
               required
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full px-3 py-2 text-sm border border-[#E3EAF0] rounded-lg focus:outline-hidden focus:border-[#159D96]"
+              className="w-full px-3 py-2 text-sm border border-[#E3EAF0] dark:border-white/10 dark:bg-[#0E1A29] dark:text-slate-100 rounded-lg focus:outline-hidden focus:border-[#159D96]"
             />
           </div>
           <div>
-            <label className="text-xs font-semibold text-[#243447] block mb-1">Tenant Code</label>
+            <label className="text-xs font-semibold text-[#243447] dark:text-slate-100 block mb-1">Tenant Code</label>
             <input
               type="text"
               required
               value={formData.code}
               onChange={(e) => setFormData({ ...formData, code: e.target.value })}
-              className="w-full px-3 py-2 text-sm border border-[#E3EAF0] rounded-lg font-mono"
+              className="w-full px-3 py-2 text-sm border border-[#E3EAF0] dark:border-white/10 dark:bg-[#0E1A29] dark:text-slate-100 rounded-lg font-mono"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label className="text-xs font-semibold text-[#243447] block mb-1">Current Academic Year</label>
+            <label className="text-xs font-semibold text-[#243447] dark:text-slate-100 block mb-1">Current Academic Year</label>
             <input
               type="text"
               required
               value={formData.academicYear}
               onChange={(e) => setFormData({ ...formData, academicYear: e.target.value })}
-              className="w-full px-3 py-2 text-sm border border-[#E3EAF0] rounded-lg"
+              className="w-full px-3 py-2 text-sm border border-[#E3EAF0] dark:border-white/10 dark:bg-[#0E1A29] dark:text-slate-100 rounded-lg"
             />
           </div>
           <div>
-            <label className="text-xs font-semibold text-[#243447] block mb-1">Official Email</label>
+            <label className="text-xs font-semibold text-[#243447] dark:text-slate-100 block mb-1">Official Email</label>
             <input
               type="email"
               required
               value={formData.contactEmail}
               onChange={(e) => setFormData({ ...formData, contactEmail: e.target.value })}
-              className="w-full px-3 py-2 text-sm border border-[#E3EAF0] rounded-lg"
+              className="w-full px-3 py-2 text-sm border border-[#E3EAF0] dark:border-white/10 dark:bg-[#0E1A29] dark:text-slate-100 rounded-lg"
             />
           </div>
           <div>
-            <label className="text-xs font-semibold text-[#243447] block mb-1">Helpline Phone</label>
+            <label className="text-xs font-semibold text-[#243447] dark:text-slate-100 block mb-1">Helpline Phone</label>
             <input
               type="text"
               required
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              className="w-full px-3 py-2 text-sm border border-[#E3EAF0] rounded-lg"
+              className="w-full px-3 py-2 text-sm border border-[#E3EAF0] dark:border-white/10 dark:bg-[#0E1A29] dark:text-slate-100 rounded-lg"
             />
           </div>
         </div>
 
         <div>
-          <label className="text-xs font-semibold text-[#243447] block mb-1">Campus Address</label>
+          <label className="text-xs font-semibold text-[#243447] dark:text-slate-100 block mb-1">Campus Address</label>
           <input
             type="text"
             required
             value={formData.address}
             onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-            className="w-full px-3 py-2 text-sm border border-[#E3EAF0] rounded-lg"
+            className="w-full px-3 py-2 text-sm border border-[#E3EAF0] dark:border-white/10 dark:bg-[#0E1A29] dark:text-slate-100 rounded-lg"
           />
         </div>
 

@@ -6,6 +6,7 @@ import { LoginPage } from './portals/auth/LoginPage';
 import { HomePage } from './portals/home/HomePage';
 import { MobilePortalView } from './portals/MobilePortalView';
 import { MobileBottomNav } from './components/MobileBottomNav';
+import { Toaster } from './components/common/Toaster';
 import { Role } from './types';
 
 // Lazy Loaded Admin Views
@@ -16,16 +17,22 @@ const ExamManagement = lazy(() => import('./portals/admin/ExamManagement').then(
 const TimetableView = lazy(() => import('./portals/admin/TimetableView').then(m => ({ default: m.TimetableView })));
 const AnnouncementsView = lazy(() => import('./portals/admin/AnnouncementsView').then(m => ({ default: m.AnnouncementsView })));
 const SchoolSettingsView = lazy(() => import('./portals/admin/SchoolSettingsView').then(m => ({ default: m.SchoolSettingsView })));
+const PayrollManagement = lazy(() => import('./portals/admin/PayrollManagement').then(m => ({ default: m.PayrollManagement })));
+const PendingPayments = lazy(() => import('./portals/admin/PendingPayments').then(m => ({ default: m.PendingPayments })));
+const LeaveManagement = lazy(() => import('./portals/admin/LeaveManagement').then(m => ({ default: m.LeaveManagement })));
 
 // Lazy Loaded Teacher Views
 const TeacherAttendance = lazy(() => import('./portals/teacher/TeacherAttendance').then(m => ({ default: m.TeacherAttendance })));
 const TeacherHomework = lazy(() => import('./portals/teacher/TeacherHomework').then(m => ({ default: m.TeacherHomework })));
+const TeacherLeave = lazy(() => import('./portals/teacher/TeacherLeave').then(m => ({ default: m.TeacherLeave })));
+const TeacherDashboard = lazy(() => import('./portals/teacher/TeacherDashboard').then(m => ({ default: m.TeacherDashboard })));
 
 // Lazy Loaded Student Views
 const StudentDashboard = lazy(() => import('./portals/student/StudentDashboard').then(m => ({ default: m.StudentDashboard })));
 
 // Lazy Loaded Shared Common Views
 const StudyNotesView = lazy(() => import('./portals/common/StudyNotesView').then(m => ({ default: m.StudyNotesView })));
+const ChatView = lazy(() => import('./portals/common/ChatView').then(m => ({ default: m.ChatView })));
 
 // Elegant Loading Skeleton Component for Suspense
 const PortalLoadingSkeleton: React.FC = () => (
@@ -91,6 +98,10 @@ export const AppContent: React.FC = () => {
       case 'attendance': return 'Institutional Attendance Records';
       case 'academics': return 'Examinations & Marks Approval';
       case 'timetable': return 'Master Timetable & Period Allocation';
+      case 'payroll': return 'Payroll & Salary Disbursement';
+      case 'pending_payments': return 'Pending Staff Payments';
+      case 'leave': return 'Leave Applications & Approvals';
+      case 'chat': return 'Messages & Conversations';
       case 'announcements': return 'School Circulars & Notice Board';
       case 'settings': return 'School Tenant Configuration';
       case 'teacher_dashboard':
@@ -98,6 +109,7 @@ export const AppContent: React.FC = () => {
       case 'teacher_homework': return 'Homework & Class Assignments';
       case 'teacher_marks': return 'Examinations & Results Roster';
       case 'teacher_schedule': return 'Faculty Teaching Schedule';
+      case 'teacher_leave': return 'My Leave Applications';
       case 'student_dashboard': return 'Student Academic Hub';
       case 'student_homework': return 'Assigned Homework & Submissions';
       case 'student_results': return 'Published Exam Reports';
@@ -115,6 +127,10 @@ export const AppContent: React.FC = () => {
       if (currentTab === 'teachers') return <TeacherDirectory />;
       if (currentTab === 'academics') return <ExamManagement />;
       if (currentTab === 'timetable') return <TimetableView />;
+      if (currentTab === 'payroll') return <PayrollManagement />;
+      if (currentTab === 'pending_payments') return <PendingPayments />;
+      if (currentTab === 'leave') return <LeaveManagement />;
+      if (currentTab === 'chat') return <ChatView />;
       if (currentTab === 'announcements') return <AnnouncementsView />;
       if (currentTab === 'settings') return <SchoolSettingsView />;
       if (currentTab === 'attendance') return <TeacherAttendance />;
@@ -123,20 +139,28 @@ export const AppContent: React.FC = () => {
 
     // Teacher Views
     if (currentUser.role === 'TEACHER') {
+      if (currentTab === 'teacher_attendance') return <TeacherAttendance />;
       if (currentTab === 'teacher_homework') return <TeacherHomework />;
       if (currentTab === 'teacher_materials' || currentTab === 'materials') return <StudyNotesView />;
-      if (currentTab === 'teacher_marks') return <ExamManagement />;
-      if (currentTab === 'teacher_schedule') return <TimetableView />;
+      if (currentTab === 'teacher_marks') return <ExamManagement role="TEACHER" />;
+      if (currentTab === 'teacher_schedule') return <TimetableView role="TEACHER" />;
+      if (currentTab === 'teacher_leave') return <TeacherLeave />;
+      if (currentTab === 'chat') return <ChatView />;
       if (currentTab === 'announcements') return <AnnouncementsView />;
-      if (currentTab === 'dashboard') return <TeacherAttendance />;
-      return <TeacherAttendance />;
+      if (currentTab === 'dashboard') return <TeacherDashboard onNavigate={(tab) => setCurrentTab(tab)} />;
+      return <TeacherDashboard onNavigate={(tab) => setCurrentTab(tab)} />;
     }
 
     // Student Views
     if (currentUser.role === 'STUDENT') {
       if (currentTab === 'materials' || currentTab === 'teacher_materials') return <StudyNotesView />;
+      if (currentTab === 'chat') return <ChatView />;
       if (currentTab === 'announcements') return <AnnouncementsView />;
-      if (currentTab === 'student_timetable') return <TimetableView />;
+      if (currentTab === 'student_timetable') return <TimetableView role="STUDENT" />;
+      if (currentTab === 'student_homework') return <StudentDashboard onNavigate={(tab) => setCurrentTab(tab)} view="homework" />;
+      if (currentTab === 'student_attendance') return <StudentDashboard onNavigate={(tab) => setCurrentTab(tab)} view="attendance" />;
+      if (currentTab === 'student_results') return <StudentDashboard onNavigate={(tab) => setCurrentTab(tab)} view="results" />;
+      if (currentTab === 'student_fees') return <StudentDashboard onNavigate={(tab) => setCurrentTab(tab)} view="fees" />;
       if (currentTab === 'dashboard') return <StudentDashboard onNavigate={(tab) => setCurrentTab(tab)} />;
       return <StudentDashboard onNavigate={(tab) => setCurrentTab(tab)} />;
     }
@@ -199,6 +223,9 @@ export const AppContent: React.FC = () => {
           />
         </div>
       </div>
+
+      {/* Global toast / confirmation feedback for save & status actions */}
+      <Toaster />
     </div>
   );
 };

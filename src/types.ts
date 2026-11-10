@@ -60,6 +60,10 @@ export interface Teacher {
   designation: string;
   classesAssigned: { class: string; section: string; subject: string }[];
   status: 'Active' | 'On Leave' | 'Inactive';
+  employeeType: 'Teaching' | 'Non-Teaching';
+  department?: string;
+  basicSalary?: number;
+  allowances?: number;
 }
 
 export interface AttendanceRecord {
@@ -69,6 +73,7 @@ export interface AttendanceRecord {
   studentName: string;
   class: string;
   section: string;
+  period?: number;
   status: 'Present' | 'Absent' | 'Late' | 'Excused';
   remarks?: string;
 }
@@ -153,4 +158,77 @@ export interface StudyNote {
   downloadCount: number;
   tags: string[];
   type: 'Handwritten Notes' | 'Revision Guide' | 'Formula Sheet' | 'Question Bank';
+}
+
+export type PayrollStatus = 'Pending' | 'Processing' | 'Paid';
+
+export interface PayrollRecord {
+  id: string;
+  staffId: string;
+  staffName: string;
+  employeeId: string;
+  employeeType: 'Teaching' | 'Non-Teaching';
+  department: string;
+  designation: string;
+  month: string;
+  year: number;
+  basic: number;
+  allowances: number;
+  deductions: number;
+  netSalary: number;
+  status: PayrollStatus;
+  dueDate: string;
+  paidDate?: string;
+  paymentMode?: string;
+  transactionRef?: string;
+}
+
+export type StaffAttendanceStatus = 'Present' | 'Absent' | 'On Leave' | 'Half Day';
+
+export interface StaffAttendanceRecord {
+  id: string;
+  date: string;
+  staffId: string;
+  staffName: string;
+  department: string;
+  status: StaffAttendanceStatus;
+  remarks?: string;
+}
+
+export type LeaveType = 'Casual' | 'Sick' | 'Earned' | 'Maternity' | 'Other';
+export type LeaveStatus = 'Pending' | 'Approved' | 'Rejected';
+
+export interface LeaveApplication {
+  id: string;
+  staffId: string;
+  staffName: string;
+  employeeType: 'Teaching' | 'Non-Teaching';
+  leaveType: LeaveType;
+  fromDate: string;
+  toDate: string;
+  days: number;
+  reason: string;
+  appliedDate: string;
+  status: LeaveStatus;
+  reviewedBy?: string;
+  reviewDate?: string;
+  reviewNote?: string;
+}
+
+export interface ChatMessage {
+  id: string;
+  senderId: string;
+  senderName: string;
+  senderRole: Role;
+  text: string;
+  timestamp: string;
+  read: boolean;
+}
+
+export interface Conversation {
+  id: string;
+  participantIds: string[];
+  participantNames: string[];
+  context: string;
+  messages: ChatMessage[];
 }

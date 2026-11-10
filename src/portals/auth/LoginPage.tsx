@@ -12,7 +12,7 @@ interface LoginPageProps {
 }
 
 export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onGoHome }) => {
-  const { school, switchUser, theme, toggleTheme } = useApp();
+  const { school, switchUser, theme, toggleTheme, showToast } = useApp();
   const [selectedRole, setSelectedRole] = useState<Role>('ADMIN');
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [rememberMe, setRememberMe] = useState<boolean>(true);
@@ -246,7 +246,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onGoHome }
                 </label>
                 <a 
                   href="#forgot" 
-                  onClick={(e) => { e.preventDefault(); alert('Demo mode: Click "Login →" with pre-filled credentials.'); }}
+                  onClick={(e) => { e.preventDefault(); showToast('Demo mode: use the "Login →" button with pre-filled credentials.', 'info'); }}
                   className="text-blue-600 dark:text-amber-400 font-semibold hover:underline"
                 >
                   Forgot Password?

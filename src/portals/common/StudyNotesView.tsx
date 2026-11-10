@@ -1,20 +1,38 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { 
   BookMarked, Plus, Search, Filter, Download, Eye, 
   FileText, Calendar, User, Sparkles, BookOpen, X, 
-  CheckCircle2, Upload, Paperclip, ChevronRight, Tag
+  CheckCircle2, Upload, Paperclip, ChevronRight, Tag, ArrowUpDown
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { StudyNote } from '../../types';
 import { StudyNotesPdfModal } from '../../components/StudyNotesPdfModal';
+import { downloadTextPdf } from '../../utils/download';
+
+// Supported note orderings applied to the filtered result set.
+type SortOrder = 'subject-asc' | 'newest' | 'oldest' | 'downloads';
 
 export const StudyNotesView: React.FC = () => {
-  const { studyNotes, addStudyNote, currentUser } = useApp();
+  const { studyNotes, addStudyNote, currentUser, showToast } = useApp();
 
-  // Class & Subject Filter State - Defaults to Class 7
-  const [selectedClassFilter, setSelectedClassFilter] = useState<string>('7');
+  const classesList = ['All', '6', '7', '8', '9', '10', '11', '12'];
+
+  // Students only ever see notes published for their own class & section.
+  const isStudent = currentUser.role === 'STUDENT';
+  const studentClass = String(currentUser.details?.classId ?? '');
+  const studentSection = String(currentUser.details?.section ?? '');
+
+  // Students open the library pre-scoped to their own class (e.g. '10');
+  // teachers & admin keep the original Class 7 entry point.
+  const studentOwnClass = isStudent ? studentClass : '';
+  const defaultClassFilter =
+    studentOwnClass && classesList.includes(studentOwnClass) ? studentOwnClass : '7';
+
+  // Class & Subject Filter State
+  const [selectedClassFilter, setSelectedClassFilter] = useState<string>(defaultClassFilter);
   const [selectedSubjectFilter, setSelectedSubjectFilter] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [sortBy, setSortBy] = useState<SortOrder>('subject-asc');
 
   // Upload Modal State
   const [isUploadModalOpen, setIsUploadModalOpen] = useState<boolean>(false);
@@ -36,31 +54,87 @@ export const StudyNotesView: React.FC = () => {
     tags: 'Handwritten Notes, Step-by-Step Proofs, Unit Test Focus'
   });
 
-  const classesList = ['All', '6', '7', '8', '9', '10', '11', '12'];
-  const subjectsList = ['All', 'Mathematics', 'Science', 'Physics', 'English', 'Sanskrit'];
+  // Notes visible to the current role & selected grade (before subject/search filters).
+  const scopedNotes = studyNotes.filter(note => {
+    if (isStudent) {
+      // Locked to the student's own class; a note tagged to a different section is hidden.
+      if (note.class !== studentClass) return false;
+      if (note.section && studentSection && note.section !== studentSection) return false;
+      return true;
+    }
+    return selectedClassFilter === 'All' || note.class === selectedClassFilter;
+  });
 
-  // Filter notes
-  const filteredNotes = studyNotes.filter(note => {
-    const matchClass = selectedClassFilter === 'All' || note.class === selectedClassFilter;
+  // Subject pills are derived from the notes actually available, never hardcoded.
+  const subjectsList = ['All', ...Array.from(new Set(scopedNotes.map(n => n.subject))).sort((a, b) => a.localeCompare(b))];
+
+  // If a grade switch removes the active subject, fall back to All so results never get stuck empty.
+  useEffect(() => {
+    setSelectedSubjectFilter(prev => (prev !== 'All' && !subjectsList.includes(prev) ? 'All' : prev));
+  }, [subjectsList]);
+
+  // Filter the scoped set by subject & search text.
+  const filteredNotes = scopedNotes.filter(note => {
     const matchSubject = selectedSubjectFilter === 'All' || note.subject === selectedSubjectFilter;
-    const matchSearch = !searchQuery || 
+    const matchSearch = !searchQuery ||
       note.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       note.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
       note.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
-    return matchClass && matchSubject && matchSearch;
+    return matchSubject && matchSearch;
   });
+
+  // Sort the filtered set for real (never mutates the source array)
+  const sortedNotes = [...filteredNotes].sort((a, b) => {
+    switch (sortBy) {
+      case 'subject-asc':
+        return a.subject.localeCompare(b.subject) || a.title.localeCompare(b.title);
+      case 'newest':
+        return String(b.uploadDate).localeCompare(String(a.uploadDate));
+      case 'oldest':
+        return String(a.uploadDate).localeCompare(String(b.uploadDate));
+      case 'downloads':
+        return (b.downloadCount ?? 0) - (a.downloadCount ?? 0);
+      default:
+        return 0;
+    }
+  });
+
+  const classFilterLabel = isStudent
+    ? `Class ${studentClass}${studentSection ? `-${studentSection}` : ''}`
+    : selectedClassFilter === 'All' ? 'All Classes' : `Class ${selectedClassFilter}`;
 
   const handleOpenUpload = () => {
     setFormData(prev => ({
       ...prev,
-      class: selectedClassFilter === 'All' ? '7' : selectedClassFilter
+      class: selectedClassFilter === 'All' ? defaultClassFilter : selectedClassFilter
     }));
     setIsUploadModalOpen(true);
   };
 
+  const handleDownloadNote = (note: StudyNote) => {
+    downloadTextPdf(note.fileName, note.title, [
+      `Class ${note.class}${note.section ? `-${note.section}` : ''}  |  ${note.subject}  |  Chapter ${note.chapterNo}`,
+      `Resource: ${note.type}`,
+      `Prepared by: ${note.author}`,
+      `Published: ${note.uploadDate}`,
+      '',
+      'OVERVIEW',
+      note.description || 'Curriculum-aligned study material.',
+      '',
+      'TOPICS COVERED',
+      ...(note.tags.length ? note.tags.map(t => `- ${t}`) : ['- General revision']),
+      '',
+      'Bhaktivedanta Vidyasetu LMS - Official Academic Notes',
+    ]);
+    showToast(`Downloaded "${note.fileName}".`, 'success');
+  };
+
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.title) return;
+    if (!formData.title) {
+      showToast('Add a chapter title before publishing these notes.', 'error');
+      return;
+    }
 
     const tagList = formData.tags
       .split(',')
@@ -83,11 +157,12 @@ export const StudyNotesView: React.FC = () => {
     });
 
     setIsUploadModalOpen(false);
+    showToast(`"${formData.title}" published to Class ${formData.class}.`, 'success');
     setFormData({
       title: '',
       description: '',
       subject: 'Mathematics',
-      class: selectedClassFilter === 'All' ? '7' : selectedClassFilter,
+      class: selectedClassFilter === 'All' ? defaultClassFilter : selectedClassFilter,
       section: 'A',
       chapterNo: 5,
       type: 'Handwritten Notes',
@@ -152,31 +227,55 @@ export const StudyNotesView: React.FC = () => {
             <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider shrink-0 mr-1 flex items-center gap-1">
               <Filter className="w-3.5 h-3.5" /> Grade:
             </span>
-            {classesList.map((cls) => (
-              <button
-                key={cls}
-                onClick={() => setSelectedClassFilter(cls)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
-                  selectedClassFilter === cls
-                    ? 'bg-[#002B66] text-white shadow-sm dark:bg-amber-400 dark:text-slate-950 scale-102'
-                    : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10'
-                }`}
-              >
-                {cls === 'All' ? 'All Classes' : `Class ${cls}`}
-              </button>
-            ))}
+            {isStudent ? (
+              <span className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#002B66] text-white dark:bg-amber-400 dark:text-slate-950 shrink-0">
+                {classFilterLabel}
+                {studentSection ? ` · your section only` : ''}
+              </span>
+            ) : (
+              classesList.map((cls) => (
+                <button
+                  key={cls}
+                  onClick={() => setSelectedClassFilter(cls)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
+                    selectedClassFilter === cls
+                      ? 'bg-[#002B66] text-white shadow-sm dark:bg-amber-400 dark:text-slate-950 scale-102'
+                      : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10'
+                  }`}
+                >
+                  {cls === 'All' ? 'All Classes' : `Class ${cls}`}
+                </button>
+              ))
+            )}
           </div>
 
-          {/* Search Input */}
-          <div className="relative w-full sm:w-64">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search chapters or topics..."
-              className="w-full pl-9 pr-3.5 py-1.5 text-xs bg-slate-50 dark:bg-[#0B1A2C] border border-slate-200 dark:border-white/10 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-amber-400 text-slate-800 dark:text-white"
-            />
+          {/* Search Input + Sort Control */}
+          <div className="flex items-center gap-2 w-full sm:w-auto">
+            <div className="relative flex-1 sm:w-60">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search chapters or topics..."
+                className="w-full pl-9 pr-3.5 py-1.5 text-xs bg-slate-50 dark:bg-[#0B1A2C] border border-slate-200 dark:border-white/10 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-amber-400 text-slate-800 dark:text-white"
+              />
+            </div>
+
+            <div className="flex items-center gap-1.5 shrink-0">
+              <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as SortOrder)}
+                aria-label="Sort study notes"
+                className="px-2.5 py-1.5 text-xs font-bold bg-slate-50 dark:bg-[#0B1A2C] border border-slate-200 dark:border-white/10 rounded-xl text-slate-700 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-amber-400 cursor-pointer"
+              >
+                <option value="subject-asc">Subject (A→Z)</option>
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="downloads">Most Downloaded</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -204,7 +303,7 @@ export const StudyNotesView: React.FC = () => {
 
       {/* 3. Study Notes PDF Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {filteredNotes.map((note) => (
+        {sortedNotes.map((note) => (
           <div 
             key={note.id}
             className="bg-white dark:bg-[#121F2F] rounded-3xl p-5 border border-slate-200/80 dark:border-[#1E3146] shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-4 group"
@@ -255,13 +354,13 @@ export const StudyNotesView: React.FC = () => {
                       {note.fileName}
                     </div>
                     <div className="text-[10px] text-slate-400">
-                      {note.fileSize} • Certified PDF Document
+                      {note.fileSize} • {note.downloadCount ?? 0} downloads
                     </div>
                   </div>
                 </div>
 
                 <button
-                  onClick={() => alert(`Downloaded: ${note.fileName}`)}
+                  onClick={() => handleDownloadNote(note)}
                   className="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors cursor-pointer"
                   title="Download File"
                 >
@@ -293,11 +392,11 @@ export const StudyNotesView: React.FC = () => {
         ))}
       </div>
 
-      {filteredNotes.length === 0 && (
+      {sortedNotes.length === 0 && (
         <div className="p-12 text-center bg-white dark:bg-[#121F2F] rounded-3xl border border-slate-200/80 dark:border-[#1E3146] space-y-3">
           <BookOpen className="w-10 h-10 text-slate-400 mx-auto" />
           <h4 className="font-bold text-slate-700 dark:text-slate-200 text-base">
-            No study notes for Class {selectedClassFilter} ({selectedSubjectFilter})
+            No study notes for {classFilterLabel} ({selectedSubjectFilter})
           </h4>
           <p className="text-xs text-slate-400 max-w-sm mx-auto">
             Upload chapter notes, handwritten materials, or formula sheets for this grade.
@@ -307,7 +406,7 @@ export const StudyNotesView: React.FC = () => {
               onClick={handleOpenUpload}
               className="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold hover:bg-amber-300 cursor-pointer"
             >
-              Upload Notes for Class {selectedClassFilter}
+              Upload Notes for {classFilterLabel}
             </button>
           )}
         </div>

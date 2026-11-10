@@ -3,7 +3,8 @@ import {
   Building2, Users, GraduationCap, CheckCircle2, 
   Calendar, BookOpen, Bell, Settings, Award, 
   ShieldAlert, UserCheck, Inbox, Image as ImageIcon,
-  BookMarked, Bus, ChevronRight, X, Pencil
+  BookMarked, Bus, ChevronRight, X, Pencil,
+  Wallet, Clock, MessageSquare, FileWarning
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { EditProfileModal } from './EditProfileModal';
@@ -37,6 +38,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
           { id: 'attendance', label: 'Attendance', icon: CheckCircle2 },
           { id: 'academics', label: 'Examinations', icon: Award },
           { id: 'timetable', label: 'Timetable', icon: Calendar },
+          { id: 'payroll', label: 'Payroll', icon: Wallet },
+          { id: 'pending_payments', label: 'Pending Payments', icon: FileWarning },
+          { id: 'leave', label: 'Leave Approvals', icon: Clock },
+          { id: 'chat', label: 'Messages', icon: MessageSquare },
           { id: 'announcements', label: 'Notices', icon: Bell },
           { id: 'settings', label: 'Settings', icon: Settings },
         ];
@@ -48,6 +53,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           { id: 'teacher_materials', label: 'Study Notes', icon: BookMarked },
           { id: 'teacher_marks', label: 'Examinations', icon: Award },
           { id: 'teacher_schedule', label: 'Timetable', icon: Calendar },
+          { id: 'teacher_leave', label: 'My Leave', icon: Clock },
+          { id: 'chat', label: 'Messages', icon: MessageSquare },
           { id: 'announcements', label: 'Notices', icon: Bell },
         ];
       case 'STUDENT':
@@ -59,6 +66,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           { id: 'student_attendance', label: 'Attendance', icon: CheckCircle2 },
           { id: 'student_results', label: 'Examinations', icon: Award },
           { id: 'student_fees', label: 'Fees', icon: UserCheck },
+          { id: 'chat', label: 'Messages', icon: MessageSquare },
           { id: 'announcements', label: 'Notices', icon: Bell },
           { id: 'student_dashboard', label: 'Academic Hub', icon: GraduationCap },
         ];
@@ -163,20 +171,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
             );
           })}
         </nav>
-
-        {/* Stay Updated! Notification Card */}
-        <div className="p-3.5 mx-3 mb-3 rounded-2xl bg-linear-to-b from-white/10 to-white/5 border border-white/15 text-white backdrop-blur-md relative z-10 shadow-lg shadow-black/10">
-          <div className="font-extrabold text-xs text-amber-300 tracking-wide">Stay Updated!</div>
-          <p className="text-[11px] text-slate-200/90 mt-1 leading-snug font-normal">
-            Enable notifications to never miss circulars, exams & alerts.
-          </p>
-          <button 
-            onClick={() => alert('Notifications enabled for Bhaktivedanta Vidyasetu!')}
-            className="mt-2.5 w-full py-1.5 px-3 bg-linear-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 rounded-xl text-[11px] font-black transition-all duration-150 active:scale-95 shadow-md shadow-amber-400/10 cursor-pointer"
-          >
-            Enable Notifications
-          </button>
-        </div>
 
         {/* User profile footer - Interactive: Click to edit teacher/user profile */}
         <div 

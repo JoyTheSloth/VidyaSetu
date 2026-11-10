@@ -5,6 +5,8 @@ import {
   Bookmark, Highlighter, Search
 } from 'lucide-react';
 import { StudyNote } from '../types';
+import { useApp } from '../context/AppContext';
+import { downloadTextPdf } from '../utils/download';
 
 interface StudyNotesPdfModalProps {
   isOpen: boolean;
@@ -17,6 +19,7 @@ export const StudyNotesPdfModal: React.FC<StudyNotesPdfModalProps> = ({
   onClose,
   note
 }) => {
+  const { showToast } = useApp();
   const [zoomLevel, setZoomLevel] = useState<number>(100);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const totalPages = 3;
@@ -115,8 +118,24 @@ export const StudyNotesPdfModal: React.FC<StudyNotesPdfModalProps> = ({
             </div>
 
             {/* Download PDF Button */}
-            <button 
-              onClick={() => alert(`Downloaded study material: ${note.fileName}`)}
+            <button
+              onClick={() => {
+                downloadTextPdf(note.fileName, note.title, [
+                  `Class ${note.class}${note.section ? `-${note.section}` : ''}  |  ${note.subject}  |  Chapter ${note.chapterNo}`,
+                  `Resource: ${note.type}`,
+                  `Prepared by: ${note.author}`,
+                  `Published: ${note.uploadDate}`,
+                  '',
+                  'OVERVIEW',
+                  note.description || 'Curriculum-aligned study material.',
+                  '',
+                  'TOPICS COVERED',
+                  ...(note.tags.length ? note.tags.map(t => `- ${t}`) : ['- General revision']),
+                  '',
+                  'Bhaktivedanta Vidyasetu LMS - Official Academic Notes',
+                ]);
+                showToast(`Downloaded "${note.fileName}".`, 'success');
+              }}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs cursor-pointer transition-colors shadow-xs"
             >
               <Download className="w-3.5 h-3.5" />

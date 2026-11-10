@@ -9,7 +9,7 @@ import { Homework } from '../../types';
 import { StudentPdfSubmissionModal } from '../../components/StudentPdfSubmissionModal';
 
 export const TeacherHomework: React.FC = () => {
-  const { homework, addHomework, currentUser } = useApp();
+  const { homework, addHomework, currentUser, showToast } = useApp();
 
   // Class & Section Filter state - Default to Class 7 as user requested
   const [selectedClassFilter, setSelectedClassFilter] = useState<string>('7');
@@ -236,7 +236,7 @@ export const TeacherHomework: React.FC = () => {
                   </div>
 
                   <button 
-                    onClick={() => alert(`Previewing assignment worksheet: ${hw.attachmentName || 'Assignment.pdf'}`)}
+                    onClick={() => showToast(`Opening ${hw.attachmentName || 'assignment worksheet'}`, 'success')}
                     className="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors cursor-pointer"
                     title="Preview Worksheet"
                   >
