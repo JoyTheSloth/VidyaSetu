@@ -240,7 +240,7 @@ export const ChatView: React.FC = () => {
               <div className="flex items-center gap-3 p-3 border-b border-[#E3EAF0] dark:border-white/10">
                 <button
                   onClick={handleBack}
-                  className="md:hidden p-2 -ml-1 rounded-lg text-[#17324D] dark:text-white hover:bg-[#F7F9FC] dark:hover:bg-white/5 cursor-pointer"
+                  className="hidden p-2 -ml-1 rounded-lg text-[#17324D] dark:text-white hover:bg-[#F7F9FC] dark:hover:bg-white/5 cursor-pointer"
                   aria-label="Back to conversations"
                 >
                   <ArrowLeft className="w-5 h-5" />

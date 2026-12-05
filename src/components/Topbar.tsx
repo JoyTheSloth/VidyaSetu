@@ -33,11 +33,11 @@ export const Topbar: React.FC<TopbarProps> = ({
           </button>
         )}
 
-        {/* Back to Hub / Back to Home Button */}
+        {/* Back to Hub / Back to Home Button (hidden on phones — bottom nav Home already covers it) */}
         {onBackToPortalHome ? (
           <button
             onClick={onBackToPortalHome}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-blue-700 dark:text-amber-400 bg-blue-50 dark:bg-white/10 border border-blue-200/80 dark:border-white/10 hover:bg-blue-100 dark:hover:bg-white/15 transition-all duration-150 active:scale-90 hover:-translate-x-0.5 cursor-pointer shadow-2xs"
+            className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-blue-700 dark:text-amber-400 bg-blue-50 dark:bg-white/10 border border-blue-200/80 dark:border-white/10 hover:bg-blue-100 dark:hover:bg-white/15 transition-all duration-150 active:scale-90 hover:-translate-x-0.5 cursor-pointer shadow-2xs"
             title="Return to Portal Mobile Hub"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -75,9 +75,9 @@ export const Topbar: React.FC<TopbarProps> = ({
             const isActive = currentUser.role === r;
             const labels = { ADMIN: 'Admin', TEACHER: 'Teacher', STUDENT: 'Student' };
             const activeColors = {
-              ADMIN: 'bg-[#17324D] dark:bg-amber-400 text-white dark:text-slate-950 shadow-xs',
-              TEACHER: 'bg-[#159D96] text-white shadow-xs',
-              STUDENT: 'bg-indigo-600 text-white shadow-xs',
+              ADMIN: 'bg-[#E11D38] text-white shadow-xs',
+              TEACHER: 'bg-[#E11D38] text-white shadow-xs',
+              STUDENT: 'bg-[#E11D38] text-white shadow-xs',
             };
             return (
               <button
