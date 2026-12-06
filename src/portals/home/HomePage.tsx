@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { 
-  Shield, ArrowRight, CheckCircle2, ChevronRight, 
+  Shield, ArrowRight, CheckCircle2, ChevronRight, ChevronLeft,
   Award, Calendar, Laptop, Sun, Moon,
   Users, GraduationCap, Check, BookOpen, Star, Building2,
   Clock, School, HeartHandshake, PhoneCall, Mail,
   Sparkles, Bell, Volume2, MapPin, Eye, X, BookMarked,
-  Microscope, Palette, Flame, Quote, Menu, Play, Sprout
+  Microscope, Palette, Flame, Quote, Menu, Play, Sprout, FileText
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Role } from '../../types';
@@ -128,17 +128,132 @@ export const HomePage: React.FC<HomePageProps> = ({ onGoToPortal }) => {
     ? galleryItems 
     : galleryItems.filter(item => item.category === activeGalleryTab);
 
-  // Events Calendar Data
+  // Events Calendar & Official Notices Data
   const events = [
-    { id: 'e1', type: 'academic', date: '24 Oct 2026', title: 'CBSE Regional Science & AI Exhibition', time: '09:30 AM', venue: 'STEM Innovation Block', tag: 'Academic' },
-    { id: 'e2', type: 'sports', date: '28 Oct 2026', title: 'Inter-House Annual Track & Field Meet', time: '08:00 AM', venue: 'Athletic Arena', tag: 'Sports' },
-    { id: 'e3', type: 'cultural', date: '04 Nov 2026', title: 'Gita Jayanti & Vedic Heritage Conclave', time: '10:00 AM', venue: 'Swami Prabhupada Auditorium', tag: 'Cultural' },
-    { id: 'e4', type: 'academic', date: '15 Nov 2026', title: 'Pre-Board Model Assessments Phase 1', time: '08:30 AM', venue: 'Examination Wings', tag: 'Academic' },
+    { 
+      id: 'e1', 
+      type: 'academic', 
+      date: '24 Oct 2026', 
+      title: 'CBSE Regional Science & AI Exhibition 2026', 
+      desc: 'Selected student innovators from Classes 8 to 12 present applied robotics, IoT prototypes, and machine learning models.',
+      time: '09:30 AM - 03:30 PM', 
+      venue: 'STEM Innovation Block', 
+      tag: 'Academic',
+      urgent: true
+    },
+    { 
+      id: 'e2', 
+      type: 'sports', 
+      date: '28 Oct 2026', 
+      title: 'Inter-House Annual Athletics & Track Meet', 
+      desc: 'Annual championship featuring 100m sprint, relay heats, high jump, shot put, and rolling trophy ceremonies.',
+      time: '08:00 AM - 01:00 PM', 
+      venue: 'Sri Chaitanya Athletic Arena', 
+      tag: 'Sports',
+      urgent: false
+    },
+    { 
+      id: 'e3', 
+      type: 'cultural', 
+      date: '04 Nov 2026', 
+      title: 'Gita Jayanti & Vedic Heritage Conclave', 
+      desc: 'Inter-school classical Sanskrit shloka chanting, Upanishadic debates, and student musical drama enactments.',
+      time: '10:00 AM - 02:00 PM', 
+      venue: 'Swami Prabhupada Auditorium', 
+      tag: 'Cultural',
+      urgent: false
+    },
+    { 
+      id: 'e4', 
+      type: 'academic', 
+      date: '15 Nov 2026', 
+      title: 'Pre-Board Model Assessments Phase 1', 
+      desc: 'Standard examination simulation for Classes 10 & 12 under strict external CBSE invigilation standards.',
+      time: '08:30 AM - 11:45 AM', 
+      venue: 'Central Examination Wing', 
+      tag: 'Academic',
+      urgent: true
+    },
+    { 
+      id: 'e5', 
+      type: 'sports', 
+      date: '21 Nov 2026', 
+      title: 'State Inter-School Football Championship', 
+      desc: 'Vidyasetu senior varsity squad plays quarter-final knockouts against St. Xavier’s and DPS Academy.',
+      time: '03:00 PM - 05:30 PM', 
+      venue: 'Main Football Turf', 
+      tag: 'Sports',
+      urgent: false
+    },
+    { 
+      id: 'e6', 
+      type: 'academic', 
+      date: '02 Dec 2026', 
+      title: 'National Mathematics Olympiad (Tier 2)', 
+      desc: 'Final round examination for qualifiers of the state preliminary stage, followed by advanced geometry workshops.',
+      time: '10:00 AM - 01:00 PM', 
+      venue: 'Ramanujan Seminar Hall', 
+      tag: 'Academic',
+      urgent: false
+    },
+    { 
+      id: 'e7', 
+      type: 'cultural', 
+      date: '10 Dec 2026', 
+      title: 'Annual Founders Day & Classical Arts Fest', 
+      desc: 'Grand cultural showcase featuring classical Indian orchestral choir, Bharatanatyam recital, and annual merit awards.',
+      time: '05:00 PM - 08:30 PM', 
+      venue: 'Open-Air Amphitheatre', 
+      tag: 'Cultural',
+      urgent: false
+    },
+    { 
+      id: 'e8', 
+      type: 'academic', 
+      date: '22 Dec 2026', 
+      title: 'Winter Break & Periodic Evaluation Circular', 
+      desc: 'Official notification on winter vacation dates, holiday assignment packets, and parent-teacher conference schedules.',
+      time: '09:00 AM Notification', 
+      venue: 'Administrative Directorate', 
+      tag: 'Circular',
+      urgent: true
+    },
   ];
 
   const filteredEvents = eventFilter === 'all' 
     ? events 
     : events.filter(e => e.type === eventFilter);
+
+  // Horizontal Slider Ref and Controls for Notices
+  const eventsScrollRef = React.useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const checkEventsScroll = () => {
+    if (!eventsScrollRef.current) return;
+    const { scrollLeft, scrollWidth, clientWidth } = eventsScrollRef.current;
+    setCanScrollLeft(scrollLeft > 10);
+    setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 10);
+  };
+
+  const scrollEvents = (direction: 'left' | 'right') => {
+    if (!eventsScrollRef.current) return;
+    const scrollAmount = Math.max(300, Math.floor(eventsScrollRef.current.clientWidth * 0.75));
+    const offset = direction === 'left' ? -scrollAmount : scrollAmount;
+    eventsScrollRef.current.scrollBy({ left: offset, behavior: 'smooth' });
+  };
+
+  React.useEffect(() => {
+    const el = eventsScrollRef.current;
+    if (!el) return;
+    checkEventsScroll();
+    el.addEventListener('scroll', checkEventsScroll, { passive: true });
+    window.addEventListener('resize', checkEventsScroll);
+    return () => {
+      el.removeEventListener('scroll', checkEventsScroll);
+      window.removeEventListener('resize', checkEventsScroll);
+    };
+  }, [filteredEvents]);
 
   return (
     <div className="home-page min-h-screen bg-[#F8FAFC] dark:bg-[#07131F] text-[#1E293B] dark:text-slate-100 flex flex-col selection:bg-[#002B66] selection:text-white transition-colors duration-200 relative overflow-x-clip">
@@ -1087,12 +1202,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onGoToPortal }) => {
         </motion.div>
       </section>
 
-      {/* 6. Upcoming Events Calendar & Circulars with Filter */}
-      <section id="events" className="scroll-mt-24 py-10 sm:py-20 px-4 sm:px-8 lg:px-12 bg-slate-50/70 dark:bg-[#07131F] border-t border-slate-200 dark:border-white/10">
-        <div className="max-w-7xl mx-auto">
+      {/* 6. Upcoming Events Calendar & Circulars with Filter & Slidable Carousel */}
+      <section id="events" className="scroll-mt-24 py-10 sm:py-20 px-4 sm:px-8 lg:px-12 bg-slate-50/70 dark:bg-[#07131F] border-t border-slate-200 dark:border-white/10 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8">
           
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-10 text-center sm:text-left items-center sm:items-start">
-            <div className="flex flex-col items-center sm:items-start">
+          {/* Header Row: Title, Filters & Slider Controls */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 text-center sm:text-left items-center sm:items-start">
+            <div className="flex flex-col items-center sm:items-start max-w-xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 text-[10px] font-bold tracking-widest uppercase border border-amber-200 dark:border-amber-400/20 mb-2">
                 <Calendar className="w-3.5 h-3.5" />
                 <span>OFFICIAL BULLETINS & TIMELINE</span>
@@ -1100,62 +1216,149 @@ export const HomePage: React.FC<HomePageProps> = ({ onGoToPortal }) => {
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#002B66] dark:text-white m-0 tracking-tight">
                 School Events & Notices
               </h2>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2">
+                Stay updated with verified academic circulars, sports schedules, and cultural events.
+              </p>
             </div>
 
-            {/* Event Category Filter Pills - Horizontally Scrollable on Mobile to prevent staggered wrapping */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-1.5 pt-0.5 max-w-full no-scrollbar">
-              {[
-                { id: 'all', label: 'All Notices' },
-                { id: 'academic', label: 'Academic & Exams' },
-                { id: 'sports', label: 'Sports Meets' },
-                { id: 'cultural', label: 'Cultural Conclaves' },
-              ].map((filter) => (
+            <div className="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto justify-between lg:justify-end">
+              {/* Event Category Filter Pills */}
+              <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 pt-0.5 max-w-full no-scrollbar">
+                {[
+                  { id: 'all', label: 'All Notices' },
+                  { id: 'academic', label: 'Academic & Exams' },
+                  { id: 'sports', label: 'Sports Meets' },
+                  { id: 'cultural', label: 'Cultural Conclaves' },
+                ].map((filter) => (
+                  <button
+                    key={filter.id}
+                    onClick={() => setEventFilter(filter.id as any)}
+                    className={`px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer shrink-0 whitespace-nowrap ${
+                      eventFilter === filter.id
+                        ? 'bg-amber-400 text-slate-950 shadow-xs'
+                        : 'bg-white dark:bg-[#121F2F] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#1E3146] hover:bg-slate-50'
+                    }`}
+                  >
+                    {filter.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Slider Left / Right Navigation Buttons */}
+              <div className="flex items-center gap-2 shrink-0">
                 <button
-                  key={filter.id}
-                  onClick={() => setEventFilter(filter.id as any)}
-                  className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer shrink-0 whitespace-nowrap ${
-                    eventFilter === filter.id
-                      ? 'bg-amber-400 text-slate-950 shadow-xs'
-                      : 'bg-white dark:bg-[#121F2F] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#1E3146] hover:bg-slate-50'
-                  }`}
+                  onClick={() => scrollEvents('left')}
+                  disabled={!canScrollLeft}
+                  aria-label="Previous Notices"
+                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121F2F] text-slate-700 dark:text-slate-200 hover:bg-amber-400 hover:text-slate-950 hover:border-amber-400 dark:hover:bg-amber-400 dark:hover:text-slate-950 flex items-center justify-center transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer shadow-xs active:scale-95"
                 >
-                  {filter.label}
+                  <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
                 </button>
+                <button
+                  onClick={() => scrollEvents('right')}
+                  disabled={!canScrollRight}
+                  aria-label="Next Notices"
+                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121F2F] text-slate-700 dark:text-slate-200 hover:bg-amber-400 hover:text-slate-950 hover:border-amber-400 dark:hover:bg-amber-400 dark:hover:text-slate-950 flex items-center justify-center transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer shadow-xs active:scale-95"
+                >
+                  <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Horizontally Slidable Notices Carousel Track */}
+          <div className="relative">
+            {/* Ambient left edge gradient mask when scrolled */}
+            {canScrollLeft && (
+              <div className="absolute left-0 top-0 bottom-4 w-12 bg-gradient-to-r from-slate-50 dark:from-[#07131F] to-transparent pointer-events-none z-10 hidden sm:block" />
+            )}
+            
+            {/* Ambient right edge gradient mask when more items exist */}
+            {canScrollRight && (
+              <div className="absolute right-0 top-0 bottom-4 w-12 bg-gradient-to-l from-slate-50 dark:from-[#07131F] to-transparent pointer-events-none z-10 hidden sm:block" />
+            )}
+
+            <div 
+              ref={eventsScrollRef}
+              className="flex gap-4 sm:gap-5 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory scroll-smooth no-scrollbar scroll-px-4 -mx-4 px-4 sm:mx-0 sm:px-0"
+            >
+              {filteredEvents.map((evt) => (
+                <div 
+                  key={evt.id} 
+                  className="w-[84vw] xs:w-[320px] sm:w-[350px] md:w-[370px] shrink-0 snap-start p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#0E1E31] border border-slate-200/90 dark:border-white/10 hover:border-amber-400 dark:hover:border-amber-400 shadow-xs hover:shadow-xl transition-all flex flex-col justify-between space-y-4 group relative"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <span className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider ${
+                          evt.type === 'academic' 
+                            ? 'bg-blue-50 text-[#002B66] dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/40' 
+                            : evt.type === 'sports' 
+                            ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800/40' 
+                            : 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/50 dark:border-amber-800/40'
+                        }`}>
+                          {evt.tag}
+                        </span>
+                        {evt.urgent && (
+                          <span className="inline-flex items-center gap-1 text-[9px] font-black px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 dark:bg-rose-950/50 dark:text-rose-400 border border-rose-200 dark:border-rose-900/50 uppercase">
+                            <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping" />
+                            Priority
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-xs font-mono font-bold text-amber-600 dark:text-amber-400 shrink-0">{evt.date}</span>
+                    </div>
+
+                    <div>
+                      <h4 className="font-bold text-base text-[#002B66] dark:text-white leading-snug group-hover:text-amber-500 transition-colors line-clamp-2">
+                        {evt.title}
+                      </h4>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 line-clamp-2 leading-relaxed">
+                        {evt.desc}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-slate-100 dark:border-white/10 space-y-2">
+                    <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                      <div className="flex items-center gap-2">
+                        <Clock className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                        <span className="truncate">{evt.time}</span>
+                      </div>
+                      <div className="flex items-center gap-1 text-slate-400 dark:text-slate-500 text-[11px]">
+                        <FileText className="w-3 h-3" />
+                        <span>Circular</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between pt-1">
+                      <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 min-w-0">
+                        <MapPin className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                        <span className="truncate">{evt.venue}</span>
+                      </div>
+                      <button 
+                        onClick={() => showToast(`Circular: "${evt.title}" - Official notice verified by Principal's Office.`, 'info')}
+                        className="text-[11px] font-bold text-[#002B66] dark:text-amber-400 hover:underline shrink-0 flex items-center gap-1 cursor-pointer"
+                      >
+                        <span>Details</span>
+                        <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {filteredEvents.map((evt) => (
-              <div 
-                key={evt.id} 
-                className="p-6 rounded-3xl bg-white dark:bg-[#0E1E31] border border-slate-200/90 dark:border-white/10 hover:border-amber-400 dark:hover:border-amber-400 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between space-y-4 group"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-extrabold px-3 py-1 rounded-full bg-blue-50 text-[#002B66] dark:bg-blue-950 dark:text-blue-300 uppercase tracking-wider">
-                      {evt.tag}
-                    </span>
-                    <span className="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">{evt.date}</span>
-                  </div>
-
-                  <h4 className="font-bold text-sm sm:text-base text-[#002B66] dark:text-white leading-snug group-hover:text-amber-500 transition-colors">
-                    {evt.title}
-                  </h4>
-                </div>
-
-                <div className="pt-4 border-t border-slate-100 dark:border-white/10 text-xs text-slate-500 dark:text-slate-400 space-y-1.5">
-                  <div className="flex items-center gap-2">
-                    <Clock className="w-3.5 h-3.5 text-amber-500" />
-                    <span>{evt.time}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-amber-500" />
-                    <span className="truncate">{evt.venue}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
+          {/* Carousel Footer Indicator & Swipe Prompt */}
+          <div className="flex items-center justify-between text-xs text-slate-400 dark:text-slate-500 pt-1 border-t border-slate-200/60 dark:border-white/5">
+            <span className="font-semibold">
+              Showing {filteredEvents.length} official {filteredEvents.length === 1 ? 'bulletin' : 'bulletins'}
+            </span>
+            <div className="flex items-center gap-2 text-[11px]">
+              <span className="hidden sm:inline">Use arrows or swipe to explore notices</span>
+              <span className="sm:hidden">Swipe to explore notices</span>
+              <ArrowRight className="w-3 h-3" />
+            </div>
           </div>
         </div>
       </section>

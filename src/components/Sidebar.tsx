@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import { 
   Building2, Users, GraduationCap, CheckCircle2, 
   Calendar, BookOpen, Bell, Settings, Award, 
-  ShieldAlert, UserCheck, Inbox, Image as ImageIcon,
-  BookMarked, Bus, ChevronRight, X, Pencil,
+  UserCheck, BookMarked, Bus, X, Pencil,
   Wallet, Clock, MessageSquare, FileWarning
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -24,7 +23,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onCloseMobile,
   onGoHome
 }) => {
-  const { currentUser, school } = useApp();
+  const { currentUser } = useApp();
   const [showEditModal, setShowEditModal] = useState<boolean>(false);
 
   // Role-based navigation items matching Vidyasetu & School Desk specs
@@ -60,12 +59,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
       case 'STUDENT':
         return [
           { id: 'dashboard', label: 'Dashboard', icon: Building2 },
+          { id: 'van_location', label: 'Van Tracking', icon: Bus },
+          { id: 'student_attendance', label: 'Attendance', icon: CheckCircle2 },
+          { id: 'student_fees', label: 'Fee Payments', icon: UserCheck },
           { id: 'student_homework', label: 'Assignments', icon: BookOpen },
           { id: 'materials', label: 'Study Notes', icon: BookMarked },
           { id: 'student_timetable', label: 'Timetable', icon: Calendar },
-          { id: 'student_attendance', label: 'Attendance', icon: CheckCircle2 },
           { id: 'student_results', label: 'Examinations', icon: Award },
-          { id: 'student_fees', label: 'Fees', icon: UserCheck },
           { id: 'chat', label: 'Messages', icon: MessageSquare },
           { id: 'announcements', label: 'Notices', icon: Bell },
           { id: 'student_dashboard', label: 'Academic Hub', icon: GraduationCap },
@@ -109,7 +109,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Brand Header with School Crest */}
         <div className="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between relative z-10 backdrop-blur-xs">
-          <div className="flex items-center gap-3">
+          <div 
+            onClick={onGoHome}
+            className={`flex items-center gap-3 ${onGoHome ? 'cursor-pointer hover:opacity-90 transition-opacity' : ''}`}
+            title={onGoHome ? 'Go to Home Landing' : undefined}
+          >
             <img 
               src="/assets/school_logo.jpg" 
               alt="School Logo" 

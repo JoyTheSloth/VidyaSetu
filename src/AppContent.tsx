@@ -29,6 +29,7 @@ const TeacherDashboard = lazy(() => import('./portals/teacher/TeacherDashboard')
 
 // Lazy Loaded Student Views
 const StudentDashboard = lazy(() => import('./portals/student/StudentDashboard').then(m => ({ default: m.StudentDashboard })));
+const VanTrackingView = lazy(() => import('./portals/student/VanTrackingView').then(m => ({ default: m.VanTrackingView })));
 
 // Lazy Loaded Shared Common Views
 const StudyNotesView = lazy(() => import('./portals/common/StudyNotesView').then(m => ({ default: m.StudyNotesView })));
@@ -115,7 +116,9 @@ export const AppContent: React.FC = () => {
       case 'student_results': return 'Published Exam Reports';
       case 'student_attendance': return 'My Attendance Record';
       case 'student_timetable': return 'Class Timetable Schedule';
-      case 'student_fees': return 'Fee Statement';
+      case 'student_fees': return 'Fee Statement & Installments';
+      case 'van_location': return 'School Van Live GPS Tracking';
+      case 'safe_pick': return 'Safe Pick Verification';
       default: return 'Vidyasetu Management System';
     }
   };
@@ -153,6 +156,8 @@ export const AppContent: React.FC = () => {
 
     // Student Views
     if (currentUser.role === 'STUDENT') {
+      if (currentTab === 'van_location') return <VanTrackingView defaultTab="tracking" onBack={() => setCurrentTab('dashboard')} />;
+      if (currentTab === 'safe_pick') return <VanTrackingView defaultTab="safe_pick" onBack={() => setCurrentTab('dashboard')} />;
       if (currentTab === 'materials' || currentTab === 'teacher_materials') return <StudyNotesView />;
       if (currentTab === 'chat') return <ChatView />;
       if (currentTab === 'announcements') return <AnnouncementsView />;

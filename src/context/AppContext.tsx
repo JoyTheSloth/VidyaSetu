@@ -186,10 +186,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const recordAttendance = (newRecords: AttendanceRecord[]) => {
     setAttendance(prev => {
-      // Overwrite any matching student + date record to prevent duplicates
-      const filtered = prev.filter(p => 
-        !newRecords.some(n => n.studentId === p.studentId && n.date === p.date)
-      );
+      // A record is uniquely identified by student + date + period, where an
+      // absent period is the full-day roll-call. Keying without period let a
+      // single-period save delete that day's full-day row and its other periods.
+      const keyOf = (r: AttendanceRecord) => `${r.studentId}|${r.date}|${r.period ?? ''}`;
+      const incoming = new Set(newRecords.map(keyOf));
+      const filtered = prev.filter(p => !incoming.has(keyOf(p)));
       return [...newRecords, ...filtered];
     });
   };

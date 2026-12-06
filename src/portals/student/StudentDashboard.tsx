@@ -1,14 +1,17 @@
 import React, { useState } from 'react';
 import { 
   Bell, CheckCircle2, BookOpen, Calendar, Award, 
-  ArrowRight, Clock, ChevronRight, CreditCard, Download, 
-  FileText, Check, X, Printer, AlertCircle, Share2,
-  TrendingUp, QrCode, ShieldCheck, Copy, CheckCheck, Zap, PieChart, Activity,
-  CalendarCheck, ClipboardList, CalendarDays, Megaphone, MessageSquare, Wifi
+  ArrowRight, ChevronRight, CreditCard, Download, 
+  FileText, Check, X, Printer, AlertCircle, 
+  ShieldCheck, Copy, CheckCheck, Zap,
+  CalendarCheck, ClipboardList, CalendarDays, Megaphone, MessageSquare, Wifi, Bus
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { ExamResult } from '../../types';
 import { printReport, downloadCSV } from '../../utils/download';
+import { MonthlyAttendanceCalendar } from '../../components/MonthlyAttendanceCalendar';
+import { FeeInstallmentModal } from '../../components/FeeInstallmentModal';
+import { VanTrackingModal } from '../../components/VanTrackingModal';
 
 interface StudentDashboardProps {
   initialSection?: 'all' | 'attendance' | 'homework' | 'results' | 'student_results' | 'fees' | 'schedule';
@@ -50,6 +53,8 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
   const [selectedExamId, setSelectedExamId] = useState<string>(reportCardExams[0]?.id ?? '');
   const [showFeeReceiptModal, setShowFeeReceiptModal] = useState<boolean>(false);
   const [showPaymentModal, setShowPaymentModal] = useState<boolean>(false);
+  const [showInstallmentModal, setShowInstallmentModal] = useState<boolean>(false);
+  const [showVanModal, setShowVanModal] = useState<boolean>(false);
   const [paymentMethod, setPaymentMethod] = useState<'upi' | 'card' | 'netbanking'>('upi');
   const [isPaymentProcessing, setIsPaymentProcessing] = useState<boolean>(false);
   const [isFeePaidSuccess, setIsFeePaidSuccess] = useState<boolean>(false);
@@ -146,6 +151,14 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
   ).length;
 
   const categories = [
+    {
+      id: 'van',
+      title: 'Van Tracking',
+      stat: 'Bus #04 • 7 min away',
+      icon: <Bus className="w-5 h-5" />,
+      grad: 'from-emerald-600 to-teal-700 shadow-emerald-700/25',
+      action: () => setShowVanModal(true)
+    },
     {
       id: 'attendance',
       title: 'My Attendance',
@@ -877,10 +890,32 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
     return standalonePage('My Assignments', homeworkSection);
   }
   if (view === 'attendance') {
-    return standalonePage('My Attendance', attendanceSection);
+    return (
+      <div className="space-y-6 pb-20 sm:pb-6 relative max-w-4xl mx-auto">
+        <MonthlyAttendanceCalendar onBack={onNavigate ? () => onNavigate('dashboard') : undefined} />
+        {attendanceSection}
+      </div>
+    );
   }
   if (view === 'fees') {
-    return standalonePage('Fees', feesSection);
+    return (
+      <div className="space-y-6 pb-20 sm:pb-6 relative max-w-4xl mx-auto">
+        <div className="flex items-center justify-between">
+          <h2 className="text-2xl font-black text-[#002B66] dark:text-white m-0 tracking-tight">
+            Fee Statement & Installments
+          </h2>
+          <button
+            onClick={() => setShowInstallmentModal(true)}
+            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition-all cursor-pointer flex items-center gap-1.5"
+          >
+            <CreditCard className="w-4 h-4" />
+            <span>Open Installment Breakdown</span>
+          </button>
+        </div>
+        {feesSection}
+        <FeeInstallmentModal isOpen={showInstallmentModal} onClose={() => setShowInstallmentModal(false)} />
+      </div>
+    );
   }
   if (view === 'results') {
     // Report card rendered inline as a full page: term selector, subject marks
@@ -1734,6 +1769,19 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
           </div>
         </div>
       )}
+
+      {/* Van Tracking & GPS Modal */}
+      <VanTrackingModal
+        isOpen={showVanModal}
+        onClose={() => setShowVanModal(false)}
+        defaultTab="tracking"
+      />
+
+      {/* Fee Installments Breakdown Modal */}
+      <FeeInstallmentModal
+        isOpen={showInstallmentModal}
+        onClose={() => setShowInstallmentModal(false)}
+      />
     </div>
   );
 };

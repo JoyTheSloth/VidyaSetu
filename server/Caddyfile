@@ -1,0 +1,22 @@
+{
+    admin off
+}
+
+:80 {
+    # Serve SPA static files
+    root * /var/www/html
+    try_files {path} /index.html
+    file_server
+
+    # Reverse proxy API requests to NestJS/Express backend
+    handle /api/* {
+        reverse_proxy api:4000
+    }
+
+    # Uploads volume
+    handle /uploads/* {
+        root * /data
+        file_server
+    }
+}
+

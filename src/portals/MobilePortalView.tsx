@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
 import { 
-  Menu, Search, Bell, Home, BookOpen, User, Send, 
-  ChevronDown, ChevronUp, ChevronRight, X, ArrowLeft,
-  Sparkles, CheckCircle2, Clock, Calendar, Check,
-  Video, ClipboardList, MessageSquare, Edit3, UserCheck,
+  Menu, Search, Bell, BookOpen, 
+  ChevronDown, ChevronUp, ChevronRight, X,
+  Calendar, ClipboardList, MessageSquare, Edit3, UserCheck,
   GraduationCap, Award, FileText, CreditCard, Target,
-  Sun, Moon, Shield
+  Sun, Moon, Shield, Bus, Video, Zap, User
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { Role } from '../types';
@@ -22,8 +21,8 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
   onGoHome,
   onToggleSidebar
 }) => {
-  const { currentUser, switchUser, school, announcements, theme, toggleTheme, students, attendance } = useApp();
-  const [isCategoryExpanded, setIsCategoryExpanded] = useState<boolean>(true);
+  const { currentUser, switchUser, announcements, theme, toggleTheme, students, attendance } = useApp();
+  const [isCategoryExpanded, setIsCategoryExpanded] = useState<boolean>(false);
   const [showSearchModal, setShowSearchModal] = useState<boolean>(false);
   const [showNotificationModal, setShowNotificationModal] = useState<boolean>(false);
   const [showEditProfileModal, setShowEditProfileModal] = useState<boolean>(false);
@@ -42,7 +41,7 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
     return currentUser.name || (currentUser.role === 'STUDENT' ? 'Anoop Awasthi' : currentUser.role === 'TEACHER' ? 'Mrs. Sunita Mukherjee' : 'Dr. Rajesh Sharma');
   };
 
-  // Role-adaptive categories matching the reference design in Picture 2
+  // Role-adaptive categories with soft pastel squircle tiles
   const getCategoryItems = () => {
     if (currentUser.role === 'STUDENT') {
       return [
@@ -51,8 +50,8 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
           title: 'Assignments',
           tab: 'student_homework',
           icon: (
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 via-blue-500 to-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-500/25">
-              <ClipboardList className="w-5 h-5" />
+            <div className="w-16 h-[52px] rounded-2xl bg-[#E0ECFF] dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-400 flex items-center justify-center shadow-2xs">
+              <ClipboardList className="w-6 h-6" />
             </div>
           ),
         },
@@ -61,8 +60,8 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
           title: 'Time Table',
           tab: 'student_timetable',
           icon: (
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-amber-600 text-white flex items-center justify-center shadow-md shadow-amber-500/25">
-              <Calendar className="w-5 h-5" />
+            <div className="w-16 h-[52px] rounded-2xl bg-[#FFEBD9] dark:bg-orange-950/60 text-[#EA580C] dark:text-orange-400 flex items-center justify-center shadow-2xs">
+              <Calendar className="w-6 h-6" />
             </div>
           ),
         },
@@ -71,18 +70,28 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
           title: 'My Attendance',
           tab: 'student_attendance',
           icon: (
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-400 via-purple-500 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/25">
-              <UserCheck className="w-5 h-5" />
+            <div className="w-16 h-[52px] rounded-2xl bg-[#FCE0F3] dark:bg-pink-950/60 text-[#C026D3] dark:text-pink-400 flex items-center justify-center shadow-2xs">
+              <UserCheck className="w-6 h-6" />
+            </div>
+          ),
+        },
+        {
+          id: 'van_tracking',
+          title: 'Van Tracking',
+          tab: 'van_location',
+          icon: (
+            <div className="w-16 h-[52px] rounded-2xl bg-[#D8F5EA] dark:bg-emerald-950/60 text-[#059669] dark:text-emerald-400 flex items-center justify-center shadow-2xs">
+              <Bus className="w-6 h-6" />
             </div>
           ),
         },
         {
           id: 'messages',
           title: 'Messages',
-          tab: 'announcements',
+          tab: 'chat',
           icon: (
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-400 via-indigo-500 to-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-500/25">
-              <MessageSquare className="w-5 h-5" />
+            <div className="w-16 h-[52px] rounded-2xl bg-[#EAE2FF] dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-400 flex items-center justify-center shadow-2xs">
+              <MessageSquare className="w-6 h-6" />
             </div>
           ),
         },
@@ -91,8 +100,8 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
           title: 'Report Card',
           tab: 'student_results',
           icon: (
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-400 via-fuchsia-500 to-purple-600 text-white flex items-center justify-center shadow-md shadow-pink-500/25">
-              <Award className="w-5 h-5" />
+            <div className="w-16 h-[52px] rounded-2xl bg-[#FFE0E3] dark:bg-rose-950/60 text-[#E11D48] dark:text-rose-400 flex items-center justify-center shadow-2xs">
+              <Award className="w-6 h-6" />
             </div>
           ),
         },
@@ -101,18 +110,8 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
           title: 'Fee Payment',
           tab: 'student_fees',
           icon: (
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 via-green-500 to-teal-600 text-white flex items-center justify-center shadow-md shadow-emerald-500/25">
-              <CreditCard className="w-5 h-5" />
-            </div>
-          ),
-        },
-        {
-          id: 'my_performance',
-          title: 'Performance',
-          tab: 'student_dashboard',
-          icon: (
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-red-500 via-rose-500 to-orange-500 text-white flex items-center justify-center shadow-md shadow-red-500/25">
-              <Target className="w-5 h-5" />
+            <div className="w-16 h-[52px] rounded-2xl bg-[#FFF3C4] dark:bg-amber-950/60 text-[#D97706] dark:text-amber-400 flex items-center justify-center shadow-2xs">
+              <CreditCard className="w-6 h-6" />
             </div>
           ),
         },
@@ -121,28 +120,28 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
           title: 'Study Notes',
           tab: 'materials',
           icon: (
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-teal-500 to-emerald-500 text-white flex items-center justify-center shadow-md shadow-teal-500/25">
-              <BookOpen className="w-5 h-5" />
+            <div className="w-16 h-[52px] rounded-2xl bg-[#EDE4FF] dark:bg-purple-950/60 text-[#7C3AED] dark:text-purple-400 flex items-center justify-center shadow-2xs">
+              <BookOpen className="w-6 h-6" />
             </div>
           ),
         },
         {
-          id: 'mark_entry',
-          title: 'Exam Roster',
-          tab: 'student_results',
+          id: 'my_performance',
+          title: 'Performance',
+          tab: 'student_dashboard',
           icon: (
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-400 via-red-500 to-rose-600 text-white flex items-center justify-center shadow-md shadow-rose-500/25 font-black text-xs">
-              A+
+            <div className="w-16 h-[52px] rounded-2xl bg-[#FFE0E3] dark:bg-rose-950/60 text-[#C8102E] dark:text-rose-400 flex items-center justify-center shadow-2xs">
+              <Target className="w-6 h-6" />
             </div>
           ),
         },
         {
           id: 'teacher_chat',
-          title: 'Teacher Chat',
+          title: 'Announcements',
           tab: 'announcements',
           icon: (
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-400 via-amber-500 to-orange-500 text-white flex items-center justify-center shadow-md shadow-amber-500/25">
-              <Edit3 className="w-5 h-5" />
+            <div className="w-16 h-[52px] rounded-2xl bg-[#FFF3C4] dark:bg-amber-950/60 text-[#D97706] dark:text-amber-400 flex items-center justify-center shadow-2xs">
+              <Bell className="w-6 h-6" />
             </div>
           ),
         },
@@ -151,23 +150,27 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
           title: 'My Profile',
           tab: 'student_dashboard',
           icon: (
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-500 via-indigo-500 to-purple-600 text-white flex items-center justify-center shadow-md shadow-purple-500/25">
-              <GraduationCap className="w-5 h-5" />
+            <div className="w-16 h-[52px] rounded-2xl bg-[#D8F5EA] dark:bg-emerald-950/60 text-[#059669] dark:text-emerald-400 flex items-center justify-center shadow-2xs">
+              <GraduationCap className="w-6 h-6" />
             </div>
           ),
         },
       ];
     }
 
-    // Default / Admin & Teacher Categories
+    // Admin & Teacher Categories (exact 8-tile solid-filled 3D-style icons matching reference)
     return [
       {
         id: 'teacher_panel',
         title: 'Teacher Panel',
         tab: currentUser.role === 'TEACHER' ? 'teacher_attendance' : 'teachers',
         icon: (
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-500 via-indigo-500 to-purple-600 text-white flex items-center justify-center shadow-md shadow-purple-500/25">
-            <Video className="w-5 h-5" />
+          <div className="w-16 h-[52px] rounded-2xl bg-[#E9D8FD] dark:bg-purple-950/60 flex items-center justify-center shadow-2xs">
+            <svg viewBox="0 0 36 36" className="w-8 h-8 drop-shadow-sm" fill="none">
+              <rect x="4" y="9" width="20" height="18" rx="5" fill="#6D28D9" />
+              <path d="M24 14.5L31 10.5C31.8 10 32.5 10.6 32.5 11.5V24.5C32.5 25.4 31.8 26 31 25.5L24 21.5V14.5Z" fill="#5B21B6" />
+              <path d="M12.5 14.5L17.5 18L12.5 21.5V14.5Z" fill="#FFFFFF" />
+            </svg>
           </div>
         ),
       },
@@ -176,8 +179,17 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
         title: 'Assignments',
         tab: currentUser.role === 'TEACHER' ? 'teacher_homework' : 'student_homework',
         icon: (
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 via-blue-500 to-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-500/25">
-            <ClipboardList className="w-5 h-5" />
+          <div className="w-16 h-[52px] rounded-2xl bg-[#D6E4FF] dark:bg-blue-950/60 flex items-center justify-center shadow-2xs">
+            <svg viewBox="0 0 36 36" className="w-8 h-8 drop-shadow-sm" fill="none">
+              <rect x="8" y="6" width="20" height="25" rx="4" fill="#2563EB" />
+              <rect x="13" y="4" width="10" height="4.5" rx="2.2" fill="#1D4ED8" />
+              <circle cx="13" cy="14.5" r="1.5" fill="#FFFFFF" />
+              <rect x="16.5" y="13.5" width="7.5" height="2" rx="1" fill="#FFFFFF" />
+              <circle cx="13" cy="19.5" r="1.5" fill="#FFFFFF" />
+              <rect x="16.5" y="18.5" width="7.5" height="2" rx="1" fill="#FFFFFF" />
+              <circle cx="13" cy="24.5" r="1.5" fill="#FFFFFF" />
+              <rect x="16.5" y="23.5" width="5.5" height="2" rx="1" fill="#FFFFFF" />
+            </svg>
           </div>
         ),
       },
@@ -186,18 +198,32 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
         title: 'Time Table',
         tab: currentUser.role === 'TEACHER' ? 'teacher_schedule' : 'timetable',
         icon: (
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-amber-600 text-white flex items-center justify-center shadow-md shadow-amber-500/25">
-            <Calendar className="w-5 h-5" />
+          <div className="w-16 h-[52px] rounded-2xl bg-[#FFE4CC] dark:bg-orange-950/60 flex items-center justify-center shadow-2xs">
+            <svg viewBox="0 0 36 36" className="w-8 h-8 drop-shadow-sm" fill="none">
+              <rect x="6" y="7" width="24" height="23" rx="4.5" fill="#F97316" />
+              <rect x="11" y="4" width="3" height="5" rx="1.5" fill="#EA580C" />
+              <rect x="22" y="4" width="3" height="5" rx="1.5" fill="#EA580C" />
+              <rect x="9" y="14" width="18" height="13" rx="2.5" fill="#FFFFFF" />
+              <rect x="12" y="17" width="3" height="3" rx="0.8" fill="#F97316" />
+              <rect x="16.5" y="17" width="3" height="3" rx="0.8" fill="#F97316" />
+              <rect x="21" y="17" width="3" height="3" rx="0.8" fill="#F97316" />
+              <rect x="12" y="21.5" width="3" height="3" rx="0.8" fill="#F97316" />
+              <rect x="16.5" y="21.5" width="3" height="3" rx="0.8" fill="#F97316" />
+            </svg>
           </div>
         ),
       },
       {
         id: 'messages',
         title: 'Messages',
-        tab: 'announcements',
+        tab: 'chat',
         icon: (
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-400 via-indigo-500 to-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-500/25">
-            <MessageSquare className="w-5 h-5" />
+          <div className="w-16 h-[52px] rounded-2xl bg-[#E5DBFF] dark:bg-indigo-950/60 flex items-center justify-center shadow-2xs">
+            <svg viewBox="0 0 36 36" className="w-8 h-8 drop-shadow-sm" fill="none">
+              <path d="M6 10C6 7.8 7.8 6 10 6H26C28.2 6 30 7.8 30 10V22C30 24.2 28.2 26 26 26H14L8 31V26H10C7.8 26 6 24.2 6 22V10Z" fill="#5B21B6" />
+              <rect x="11.5" y="12.5" width="13" height="2.5" rx="1.25" fill="#FFFFFF" />
+              <rect x="11.5" y="17.5" width="9.5" height="2.5" rx="1.25" fill="#FFFFFF" />
+            </svg>
           </div>
         ),
       },
@@ -206,8 +232,12 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
         title: 'Mark Attendance',
         tab: currentUser.role === 'TEACHER' ? 'teacher_attendance' : 'attendance',
         icon: (
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-400 via-amber-500 to-orange-500 text-white flex items-center justify-center shadow-md shadow-amber-500/25">
-            <Edit3 className="w-5 h-5" />
+          <div className="w-16 h-[52px] rounded-2xl bg-[#FFEBB3] dark:bg-amber-950/60 flex items-center justify-center shadow-2xs">
+            <svg viewBox="0 0 36 36" className="w-8 h-8 drop-shadow-sm" fill="none">
+              <path d="M23.5 6.5L29.5 12.5L14.5 27.5H8.5V21.5L23.5 6.5Z" fill="#F59E0B" />
+              <path d="M21 9L27 15" stroke="#FFFFFF" strokeWidth="2" />
+              <rect x="8.5" y="29" width="19" height="2.5" rx="1.25" fill="#D97706" />
+            </svg>
           </div>
         ),
       },
@@ -216,18 +246,27 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
         title: 'My Attendance',
         tab: 'attendance',
         icon: (
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-400 via-purple-500 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/25">
-            <UserCheck className="w-5 h-5" />
+          <div className="w-16 h-[52px] rounded-2xl bg-[#FFD6EE] dark:bg-pink-950/60 flex items-center justify-center shadow-2xs">
+            <svg viewBox="0 0 36 36" className="w-8 h-8 drop-shadow-sm" fill="none">
+              <circle cx="14.5" cy="12" r="4.5" fill="#C026D3" />
+              <path d="M6.5 26C6.5 21.6 10.1 18 14.5 18C18.9 18 22.5 21.6 22.5 26V28H6.5V26Z" fill="#C026D3" />
+              <circle cx="24" cy="13.5" r="3.5" fill="#A21CAF" />
+              <path d="M21.5 28H29.5V26C29.5 22.7 27.1 20 24 19.5" fill="#A21CAF" />
+            </svg>
           </div>
         ),
       },
       {
         id: 'student_attendance',
-        title: 'Student Attendance',
+        title: 'Student Directory',
         tab: 'students',
         icon: (
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-teal-500 to-emerald-500 text-white flex items-center justify-center shadow-md shadow-teal-500/25">
-            <GraduationCap className="w-5 h-5" />
+          <div className="w-16 h-[52px] rounded-2xl bg-[#C6F6E5] dark:bg-emerald-950/60 flex items-center justify-center shadow-2xs">
+            <svg viewBox="0 0 36 36" className="w-8 h-8 drop-shadow-sm" fill="none">
+              <path d="M18 7L4 14L18 21L32 14L18 7Z" fill="#059669" />
+              <path d="M9 17.5V24.5C9 26.8 13 29 18 29C23 29 27 26.8 27 24.5V17.5L18 22L9 17.5Z" fill="#047857" />
+              <rect x="29.5" y="15" width="2" height="9" rx="1" fill="#047857" />
+            </svg>
           </div>
         ),
       },
@@ -236,8 +275,10 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
         title: 'Mark Entry',
         tab: currentUser.role === 'TEACHER' ? 'teacher_marks' : 'academics',
         icon: (
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-400 via-red-500 to-rose-600 text-white flex items-center justify-center shadow-md shadow-rose-500/25 font-black text-xs">
-            A+
+          <div className="w-16 h-[52px] rounded-2xl bg-[#FFD1D6] dark:bg-rose-950/60 flex items-center justify-center shadow-2xs">
+            <div className="w-9 h-9 rounded-xl bg-[#E11D48] text-white flex items-center justify-center font-black text-sm shadow-sm">
+              A+
+            </div>
           </div>
         ),
       },
@@ -246,25 +287,25 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
         title: 'Assessment',
         tab: 'academics',
         icon: (
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-400 via-fuchsia-500 to-purple-600 text-white flex items-center justify-center shadow-md shadow-pink-500/25">
-            <Award className="w-5 h-5" />
+          <div className="w-16 h-[52px] rounded-2xl bg-[#FCE0F3] dark:bg-pink-950/60 text-[#DB2777] dark:text-pink-400 flex items-center justify-center shadow-2xs">
+            <Award className="w-6 h-6" />
           </div>
         ),
       },
       {
         id: 'my_performance',
-        title: 'My Performance',
+        title: 'Performance',
         tab: 'dashboard',
         icon: (
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-red-500 via-rose-500 to-orange-500 text-white flex items-center justify-center shadow-md shadow-red-500/25">
-            <Target className="w-5 h-5" />
+          <div className="w-16 h-[52px] rounded-2xl bg-[#FFE0E3] dark:bg-rose-950/60 text-[#E11D48] dark:text-rose-400 flex items-center justify-center shadow-2xs">
+            <Target className="w-6 h-6" />
           </div>
         ),
       },
     ];
   };
 
-  // Student header metrics, resolved from the same records the desktop portal uses
+  // Student header metrics
   const studentRec =
     students.find((s) => s.name === currentUser.name) ||
     students.find((s) => `${s.class}-${s.section}` === `${currentUser.details?.classId}-${currentUser.details?.section}`);
@@ -287,10 +328,10 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
 
   // Alerts — live announcements scoped to the signed-in role, newest first
   const alertStyles = {
-    Notice: { border: 'border-l-orange-500', text: 'text-orange-500', tile: 'bg-orange-50 dark:bg-orange-500/15', Icon: FileText },
-    Event: { border: 'border-l-purple-500', text: 'text-purple-500', tile: 'bg-purple-50 dark:bg-purple-500/15', Icon: Calendar },
-    Holiday: { border: 'border-l-emerald-500', text: 'text-emerald-500', tile: 'bg-emerald-50 dark:bg-emerald-500/15', Icon: Sun },
-    Emergency: { border: 'border-l-rose-500', text: 'text-rose-500', tile: 'bg-rose-50 dark:bg-rose-500/15', Icon: Shield },
+    Notice: { text: 'text-[#C8102E]', tile: 'bg-[#FFE4E6] dark:bg-rose-950/50', Icon: FileText },
+    Event: { text: 'text-[#EA580C]', tile: 'bg-[#FFEDD5] dark:bg-orange-950/50', Icon: FileText },
+    Holiday: { text: 'text-[#7C3AED]', tile: 'bg-[#EDE9FE] dark:bg-purple-950/50', Icon: Calendar },
+    Emergency: { text: 'text-[#E11D48]', tile: 'bg-[#FFE4E6] dark:bg-rose-950/50', Icon: Shield },
   } as const;
 
   const alertsList = announcements
@@ -313,7 +354,6 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
           month: 'short',
           year: 'numeric',
         }),
-        borderColor: style.border,
         badgeColor: style.text,
         tileColor: style.tile,
         Icon: style.Icon,
@@ -323,44 +363,50 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
   const visibleCategories = isCategoryExpanded ? categoryItems : categoryItems.slice(0, 8);
 
   return (
-    <div className="min-h-screen bg-[#F4F7FC] dark:bg-[#07131F] text-slate-800 dark:text-slate-100 pb-36 select-none transition-colors duration-200">
+    <div className="min-h-screen bg-[#FDF5F6] dark:bg-[#0F0A0C] text-slate-800 dark:text-slate-100 pb-36 select-none transition-colors duration-200">
       
-      {/* 1. Curved Blue Hero Header */}
-      <div className="bg-gradient-to-b from-[#183B7A] via-[#1E4EB8] to-[#2B63E2] text-white pt-4 pb-14 px-4 sm:px-6 rounded-b-[36px] shadow-lg relative overflow-hidden">
-        {/* Geometric Hexagon / Dot Overlay Pattern */}
-        <div 
-          className="absolute inset-0 opacity-[0.08] pointer-events-none"
-          style={{
-            backgroundImage: `radial-gradient(#FFFFFF 1.5px, transparent 1.5px)`,
-            backgroundSize: '16px 16px',
-          }}
+      {/* 1. Curved Crimson Hero Header */}
+      <div className="bg-gradient-to-b from-[#9B0A1E] via-[#C8102E] to-[#DC142C] text-white pt-4 pb-16 px-4 sm:px-6 rounded-b-[36px] shadow-lg relative overflow-hidden">
+        {/* Blended School Building Silhouette on Right */}
+        <img
+          src="/assets/campus_building.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute right-0 bottom-0 h-44 w-64 object-cover opacity-20 mix-blend-luminosity pointer-events-none select-none"
+          style={{ maskImage: 'linear-gradient(to left, rgba(0,0,0,0.85), transparent)', WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,0.85), transparent)' }}
         />
-        <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
 
         {/* Top App Bar */}
         <div className="flex items-center justify-between relative z-10 gap-2">
-          {/* Left: Hamburger Button */}
-          <div className="flex items-center">
+          {/* Left: Hamburger Button + School Crest */}
+          <div className="flex items-center gap-2">
             <button
               onClick={onToggleSidebar}
-              className="p-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md text-white transition-all active:scale-90 cursor-pointer shadow-xs"
+              className="w-9 h-9 rounded-full bg-black/20 hover:bg-black/30 backdrop-blur-md text-white flex items-center justify-center transition-all active:scale-90 cursor-pointer border border-white/15"
               aria-label="Open portal navigation drawer"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4 h-4" />
+            </button>
+            <button
+              onClick={onGoHome}
+              className="w-9 h-9 rounded-full bg-white p-0.5 flex items-center justify-center transition-all active:scale-90 cursor-pointer shadow-sm"
+              title="Return to School Website"
+            >
+              <img src="/assets/school_logo.jpg" alt="Vidyasetu" className="w-full h-full rounded-full object-cover" />
             </button>
           </div>
 
-          {/* Center: Admin, Teacher, Student Role Pill (Center Aligned) */}
+          {/* Center: Admin, Teacher, Student Role Pill */}
           <div className="flex-1 flex items-center justify-center">
-            <div className="flex items-center bg-black/25 backdrop-blur-md rounded-full p-0.5 border border-white/20 shadow-inner">
+            <div className="flex items-center bg-black/25 backdrop-blur-md rounded-full p-0.5 border border-white/15 shadow-inner">
               {(['ADMIN', 'TEACHER', 'STUDENT'] as Role[]).map((r) => (
                 <button
                   key={r}
                   onClick={() => switchUser(r)}
-                  className={`px-2.5 py-0.5 text-[10px] font-extrabold rounded-full transition-all duration-200 cursor-pointer active:scale-90 hover:scale-[1.04] ${
+                  className={`px-3 py-1 text-[11px] font-bold rounded-full transition-all duration-200 cursor-pointer active:scale-95 ${
                     currentUser.role === r
-                      ? 'bg-amber-400 text-slate-950 shadow-xs scale-[1.02]'
-                      : 'text-white/80 hover:text-white hover:bg-white/10'
+                      ? 'bg-[#E11D38] text-white shadow-sm'
+                      : 'text-white/80 hover:text-white'
                   }`}
                 >
                   {r === 'ADMIN' ? 'Admin' : r === 'TEACHER' ? 'Teacher' : 'Student'}
@@ -369,71 +415,67 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
             </div>
           </div>
 
-          {/* Right: Night Mode / Dark Theme Toggle + Search + Notifications */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            {/* Theme Toggle Button (Light / Night Mode) */}
+          {/* Right: Theme Toggle + Search + Notifications */}
+          <div className="flex items-center gap-1.5">
             <button
               onClick={toggleTheme}
               aria-label="Toggle color theme"
-              className="p-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md text-white transition-all active:scale-90 cursor-pointer shadow-xs"
-              title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} mode`}
+              className="w-9 h-9 rounded-full bg-black/20 hover:bg-black/30 backdrop-blur-md text-white flex items-center justify-center transition-all active:scale-90 cursor-pointer border border-white/15"
             >
               {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-amber-300 transition-transform duration-300 hover:rotate-45" />
+                <Sun className="w-4 h-4 text-amber-300" />
               ) : (
-                <Moon className="w-4 h-4 text-white transition-transform duration-300 hover:-rotate-12" />
+                <Moon className="w-4 h-4 text-white" />
               )}
             </button>
 
-            {/* Search Button */}
             <button
               onClick={() => setShowSearchModal(true)}
-              className="p-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md text-white transition-all active:scale-90 cursor-pointer shadow-xs"
+              className="w-9 h-9 rounded-full bg-black/20 hover:bg-black/30 backdrop-blur-md text-white flex items-center justify-center transition-all active:scale-90 cursor-pointer border border-white/15"
               aria-label="Search portal"
             >
               <Search className="w-4 h-4" />
             </button>
 
-            {/* Notification Bell with Badge */}
             <button
               onClick={() => setShowNotificationModal(true)}
-              className="p-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md text-white transition-all active:scale-90 cursor-pointer shadow-xs relative"
+              className="w-9 h-9 rounded-full bg-black/20 hover:bg-black/30 backdrop-blur-md text-white flex items-center justify-center transition-all active:scale-90 cursor-pointer border border-white/15 relative"
               aria-label="View notifications"
             >
               <Bell className="w-4 h-4" />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-blue-600 animate-pulse"></span>
+              <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-rose-300 ring-2 ring-[#C8102E]"></span>
             </button>
           </div>
         </div>
 
         {/* User Greeting Area with Photo Avatar */}
-        <div className="mt-5 relative z-10 flex items-center justify-between gap-3">
+        <div className="mt-6 relative z-10 flex items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl sm:text-2xl font-black text-white m-0 tracking-tight leading-tight">
+            <h1 className="text-[22px] sm:text-2xl font-black text-white m-0 tracking-tight leading-tight">
               Hi, {getUserDisplayName()}
             </h1>
-            <p className="text-xs text-blue-100 font-medium mt-0.5 opacity-90">
+            <p className="text-xs text-rose-100/95 font-medium mt-1">
               {getGreeting()} • {currentUser.role === 'TEACHER' ? 'Faculty' : currentUser.role === 'STUDENT' ? studentClassLabel : 'Administrator'}
             </p>
           </div>
 
-          {/* Photo Avatar with Edit Profile trigger */}
+          {/* Photo Avatar with Yellow Edit Profile Badge */}
           <div 
             onClick={() => setShowEditProfileModal(true)}
             className="flex flex-col items-center cursor-pointer group shrink-0"
-            title="Edit Faculty Profile & Photo"
+            title="Edit Profile & Photo"
           >
             <div className="relative">
               <img
                 src={currentUser.avatarUrl || (currentUser.role === 'TEACHER' ? '/assets/teacher_sunita.jpg' : '/assets/anoop_avatar.jpg')}
                 alt={currentUser.name}
-                className="w-12 h-12 rounded-2xl object-cover object-top border-2 border-amber-400 shadow-lg group-hover:scale-105 transition-transform"
+                className="w-12 h-12 rounded-2xl object-cover object-top border-2 border-white/80 shadow-lg group-hover:scale-105 transition-transform"
               />
-              <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow-xs">
+              <span className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow-sm border-2 border-[#C8102E]">
                 <Edit3 className="w-2.5 h-2.5" />
               </span>
             </div>
-            <span className="text-[9px] font-bold text-amber-300 mt-0.5">Edit Profile</span>
+            <span className="text-[10px] font-bold text-white/95 mt-1">Edit Profile</span>
           </div>
         </div>
 
@@ -451,11 +493,11 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
             <div className="flex items-center gap-2 font-bold text-[11px]">
               {studentAttendance != null && (
                 <>
-                  <span className="text-emerald-300">{studentAttendance}% Attd</span>
+                  <span className="text-emerald-200">{studentAttendance}% Attd</span>
                   <span>•</span>
                 </>
               )}
-              <span className={studentFeeDue > 0 ? 'text-rose-200' : 'text-emerald-300'}>
+              <span className={studentFeeDue > 0 ? 'text-amber-200' : 'text-emerald-200'}>
                 {studentFeeDue > 0 ? `₹${studentFeeDue.toLocaleString('en-IN')} Due` : 'Fees Cleared'}
               </span>
             </div>
@@ -463,44 +505,47 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
         )}
       </div>
 
-      {/* 2. Floating White Card: "Category" with 4-Column Grid */}
-      <div className="px-3.5 -mt-8 relative z-20">
-        <div className="bg-white dark:bg-[#0E1E31] rounded-[28px] p-4 sm:p-5 shadow-xl shadow-blue-900/10 dark:shadow-black/40 border border-slate-100 dark:border-white/10 relative">
+      {/* 2. Floating White Card with Protruding Crimson "Quick Menu" Folder Tab */}
+      <div className="px-3.5 -mt-9 relative z-20">
+        <div className="bg-white dark:bg-[#1A1114] rounded-[28px] pt-10 pb-6 px-4 sm:px-5 shadow-xl shadow-rose-950/8 dark:shadow-black/50 border border-rose-100/80 dark:border-white/10 relative">
           
-          {/* Card Title */}
-          <div className="flex items-center justify-between mb-3.5 px-1">
-            <h2 className="text-sm font-bold text-slate-800 dark:text-white tracking-tight m-0">
-              Quick Menu
-            </h2>
-            <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-              {currentUser.role === 'ADMIN' ? 'Administrator' : currentUser.role === 'TEACHER' ? 'Faculty' : 'Student'}
+          {/* Protruding Crimson Folder Tab on Top-Left */}
+          <div className="absolute top-0 left-0 bg-gradient-to-r from-[#B90E25] to-[#DC142C] text-white px-5 py-2.5 rounded-tl-[28px] rounded-br-[24px] shadow-sm flex items-center gap-2 z-10">
+            <Zap className="w-3.5 h-3.5 fill-white text-white" />
+            <span className="text-[13px] font-extrabold tracking-tight">Quick Menu</span>
+          </div>
+
+          {/* Top-Right Role Label */}
+          <div className="absolute top-3 right-5">
+            <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+              {currentUser.role === 'ADMIN' ? 'ADMINISTRATOR' : currentUser.role === 'TEACHER' ? 'FACULTY' : 'STUDENT'}
             </span>
           </div>
 
-          {/* 4-column Grid */}
-          <div className="grid grid-cols-4 gap-y-3.5 gap-x-2">
+          {/* 4-column Pastel Squircle Grid */}
+          <div className="grid grid-cols-4 gap-y-4 gap-x-2 mt-1">
             {visibleCategories.map((item) => (
               <button
                 key={item.id}
                 onClick={() => onNavigate(item.tab)}
-                className="flex flex-col items-center text-center group cursor-pointer active:scale-92 transition-transform"
+                className="flex flex-col items-center text-center group cursor-pointer active:scale-95 transition-transform"
               >
-                <div className="transition-transform duration-200 group-hover:scale-108 group-active:scale-95">
+                <div className="transition-transform duration-200 group-hover:scale-105">
                   {item.icon}
                 </div>
-                <span className="text-[10px] sm:text-[11px] font-semibold text-slate-700 dark:text-slate-200 mt-1.5 leading-tight tracking-tight line-clamp-2 max-w-[68px]">
+                <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-200 mt-1.5 leading-tight tracking-tight line-clamp-2 max-w-[72px]">
                   {item.title}
                 </span>
               </button>
             ))}
           </div>
 
-          {/* Orange Down Chevron Button */}
-          <div className="flex justify-center -mb-8 mt-2">
+          {/* Crimson Down/Up Chevron Button */}
+          <div className="flex justify-center -mb-10 mt-4">
             <button
               onClick={() => setIsCategoryExpanded(prev => !prev)}
               aria-label={isCategoryExpanded ? "Collapse categories" : "Expand categories"}
-              className="w-7 h-7 rounded-full bg-gradient-to-r from-orange-400 to-amber-500 text-white flex items-center justify-center shadow-md shadow-orange-500/30 border-2 border-white dark:border-[#0E1E31] cursor-pointer active:scale-90 transition-transform"
+              className="w-8 h-8 rounded-full bg-[#C8102E] hover:bg-[#A60D26] text-white flex items-center justify-center shadow-md shadow-rose-600/30 border-2 border-white dark:border-[#1A1114] cursor-pointer active:scale-90 transition-transform"
             >
               {isCategoryExpanded ? (
                 <ChevronUp className="w-4 h-4 stroke-[3]" />
@@ -513,15 +558,18 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
         </div>
       </div>
 
-      {/* 3. Alerts Section */}
-      <div className="mt-9 px-4 sm:px-6">
-        <div className="flex items-center justify-between mb-3 px-0.5">
-          <h3 className="text-sm font-black text-slate-800 dark:text-white tracking-tight m-0">
-            Alerts
-          </h3>
+      {/* 3. Alerts & Circulars Section */}
+      <div className="mt-10 px-4 sm:px-6">
+        <div className="flex items-center justify-between mb-3.5 px-0.5">
+          <div className="flex items-center gap-2">
+            <span className="w-1 h-4 bg-[#C8102E] rounded-full inline-block" />
+            <h3 className="text-[15px] font-black text-slate-900 dark:text-white tracking-tight m-0">
+              Alerts & Circulars
+            </h3>
+          </div>
           <button
             onClick={() => onNavigate('announcements')}
-            className="text-xs font-bold text-blue-600 dark:text-amber-400 hover:underline flex items-center gap-0.5 cursor-pointer"
+            className="text-xs font-bold text-[#C8102E] dark:text-rose-400 hover:underline flex items-center gap-0.5 cursor-pointer"
           >
             <span>See All</span>
             <ChevronRight className="w-3.5 h-3.5" />
@@ -531,7 +579,7 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
         {/* List of Alert Cards */}
         <div className="space-y-2.5">
           {alertsList.length === 0 && (
-            <div className="bg-white dark:bg-[#0E1E31] rounded-2xl p-3 text-[11px] text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-white/10">
+            <div className="bg-white dark:bg-[#1A1114] rounded-2xl p-3 text-xs text-slate-500 dark:text-slate-400 border border-rose-100/70 dark:border-white/10">
               No new circulars for your role right now.
             </div>
           )}
@@ -539,39 +587,41 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
             <div
               key={alert.id}
               onClick={() => onNavigate('announcements')}
-              className={`bg-white dark:bg-[#0E1E31] rounded-2xl p-3 shadow-xs hover:shadow-md border border-slate-100 dark:border-white/10 ${alert.borderColor} border-l-[3.5px] flex items-center gap-3 transition-all duration-150 active:scale-98 cursor-pointer group`}
+              className="bg-white dark:bg-[#1A1114] rounded-2xl p-3.5 shadow-xs hover:shadow-md border border-rose-100/60 dark:border-white/10 flex items-center gap-3.5 transition-all duration-150 active:scale-98 cursor-pointer group"
             >
-              {/* Category marker */}
-              <div className={`w-9 h-9 rounded-xl ${alert.tileColor} ${alert.badgeColor} flex items-center justify-center shrink-0`}>
+              {/* Pastel Category Tile */}
+              <div className={`w-10 h-10 rounded-xl ${alert.tileColor} ${alert.badgeColor} flex items-center justify-center shrink-0`}>
                 <alert.Icon className="w-4 h-4" />
               </div>
 
-              {/* Title, author & date */}
+              {/* Title, date & author */}
               <div className="flex-1 min-w-0">
-                <div className="text-xs font-extrabold text-slate-800 dark:text-white truncate group-hover:text-blue-600 dark:group-hover:text-amber-400 transition-colors">
+                <div className="text-[13px] font-extrabold text-slate-900 dark:text-white truncate group-hover:text-[#C8102E] dark:group-hover:text-rose-400 transition-colors">
                   {alert.title}
                 </div>
-                <div className="text-[10px] font-mono text-slate-400 mt-0.5 truncate">
-                  {alert.date} • {alert.author}
+                <div className="flex items-center gap-1.5 text-[11px] text-slate-400 mt-0.5 truncate">
+                  <Calendar className="w-3 h-3 shrink-0" />
+                  <span>{alert.date}</span>
+                  <span>•</span>
+                  <User className="w-3 h-3 shrink-0" />
+                  <span className="truncate">{alert.author}</span>
                 </div>
               </div>
 
               {/* Chevron icon */}
-              <ChevronRight className="w-4 h-4 text-slate-300 dark:text-slate-600 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+              <ChevronRight className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0 group-hover:translate-x-0.5 transition-transform" />
             </div>
           ))}
         </div>
       </div>
 
-
-
-      {/* 5. Search Modal Dialog */}
+      {/* 4. Search Modal Dialog */}
       {showSearchModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-start justify-center p-4 pt-16 animate-in fade-in duration-150">
-          <div className="bg-white dark:bg-[#0E1E31] rounded-2xl w-full max-w-sm p-4 shadow-2xl border border-slate-200 dark:border-white/10 space-y-3">
+          <div className="bg-white dark:bg-[#1A1114] rounded-2xl w-full max-w-sm p-4 shadow-2xl border border-slate-200 dark:border-white/10 space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-white/10">
               <span className="font-extrabold text-xs text-slate-800 dark:text-white">Quick Search</span>
-              <button onClick={() => setShowSearchModal(false)} className="p-1 text-slate-400 hover:text-slate-600">
+              <button onClick={() => setShowSearchModal(false)} className="p-1 text-slate-400 hover:text-slate-600 cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -583,7 +633,7 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search students, exams, circulars..."
-                className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-[#132235] border border-slate-200 dark:border-white/10 outline-none text-slate-800 dark:text-white"
+                className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 outline-none text-slate-800 dark:text-white"
               />
             </div>
             <div className="space-y-1 pt-1">
@@ -595,7 +645,7 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
                     setShowSearchModal(false);
                     onNavigate(cat.tab);
                   }}
-                  className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 flex items-center justify-between"
+                  className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-rose-50 dark:hover:bg-white/5 flex items-center justify-between cursor-pointer"
                 >
                   <span>{cat.title}</span>
                   <ChevronRight className="w-3 h-3 text-slate-400" />
@@ -606,16 +656,16 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
         </div>
       )}
 
-      {/* 6. Notification Center Modal */}
+      {/* 5. Notification Center Modal */}
       {showNotificationModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-start justify-center p-4 pt-16 animate-in fade-in duration-150">
-          <div className="bg-white dark:bg-[#0E1E31] rounded-2xl w-full max-w-sm p-4 shadow-2xl border border-slate-200 dark:border-white/10 space-y-3">
+          <div className="bg-white dark:bg-[#1A1114] rounded-2xl w-full max-w-sm p-4 shadow-2xl border border-slate-200 dark:border-white/10 space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-white/10">
               <div className="flex items-center gap-1.5 font-extrabold text-xs text-slate-800 dark:text-white">
-                <Bell className="w-3.5 h-3.5 text-amber-500" />
+                <Bell className="w-3.5 h-3.5 text-[#C8102E]" />
                 <span>Urgent Circulars & Alerts</span>
               </div>
-              <button onClick={() => setShowNotificationModal(false)} className="p-1 text-slate-400 hover:text-slate-600">
+              <button onClick={() => setShowNotificationModal(false)} className="p-1 text-slate-400 hover:text-slate-600 cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -627,10 +677,10 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
                     setShowNotificationModal(false);
                     onNavigate('announcements');
                   }}
-                  className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/5 text-left cursor-pointer hover:border-blue-300"
+                  className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/5 text-left cursor-pointer hover:border-rose-300"
                 >
                   <div className="flex items-center justify-between text-[9px] text-slate-400 mb-0.5">
-                    <span className="font-bold text-amber-600 dark:text-amber-400">{ann.category}</span>
+                    <span className="font-bold text-[#C8102E] dark:text-rose-400">{ann.category}</span>
                     <span>{ann.publishedDate}</span>
                   </div>
                   <div className="text-xs font-bold text-slate-800 dark:text-white">{ann.title}</div>
@@ -641,7 +691,7 @@ export const MobilePortalView: React.FC<MobilePortalViewProps> = ({
         </div>
       )}
 
-      {/* Edit Faculty Profile Modal */}
+      {/* 6. Edit Faculty / Student Profile Modal */}
       <EditProfileModal 
         isOpen={showEditProfileModal} 
         onClose={() => setShowEditProfileModal(false)} 

@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { 
   X, Download, ZoomIn, ZoomOut, ChevronLeft, ChevronRight, 
-  FileText, BookOpen, Printer, Share2, Sparkles, CheckCircle2,
-  Bookmark, Highlighter, Search
+  BookOpen, Sparkles, CheckCircle2
 } from 'lucide-react';
 import { StudyNote } from '../types';
 import { useApp } from '../context/AppContext';

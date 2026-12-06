@@ -65,10 +65,10 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           className="absolute -top-5 z-20 pointer-events-none transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] -translate-x-1/2"
           style={{ left: `${scoopCenterPercent}%` }}
         >
-          <div className="w-13 h-13 rounded-full bg-white dark:bg-slate-900 p-1 shadow-[0_8px_20px_rgba(99,102,241,0.35)] ring-4 ring-slate-100/60 dark:ring-slate-800/80 flex items-center justify-center">
-            <div className="w-full h-full rounded-full bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center text-white shadow-inner transform transition-transform duration-300 scale-100">
+          <div className="w-13 h-13 rounded-full bg-white dark:bg-[#1A0D10] p-1 shadow-[0_8px_20px_rgba(200,16,46,0.38)] ring-4 ring-rose-100/70 dark:ring-rose-950/60 flex items-center justify-center">
+            <div className="w-full h-full rounded-full bg-gradient-to-tr from-[#B90E25] via-[#DC142C] to-[#E11D38] flex items-center justify-center text-white shadow-inner transform transition-transform duration-300 scale-100">
               {React.createElement(navItems[resolvedIndex].icon, {
-                className: "w-5 h-5 stroke-[2.4] text-white drop-shadow-sm animate-pulse-subtle"
+                className: "w-5 h-5 stroke-[2.4] text-white drop-shadow-sm"
               })}
             </div>
           </div>
