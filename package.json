@@ -4,24 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "npm run dev:portal",
-    "dev:landing": "npm run dev --prefix landing",
-    "dev:portal": "npm run dev --prefix portal",
-    "dev:server": "npm start --prefix server",
-    "build": "npm run build:landing && npm run build:portal",
-    "build:landing": "npm run build --prefix landing",
-    "build:portal": "npm run build --prefix portal",
-    "build:server": "npm run build --prefix server",
-    "build:all": "npm run build:landing && npm run build:portal",
+    "dev": "vite",
+    "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview:landing": "npm run preview --prefix landing",
-    "preview:portal": "npm run preview --prefix portal"
+    "preview": "vite preview"
   },
-  "workspaces": [
-    "landing",
-    "portal",
-    "server"
-  ],
   "dependencies": {
     "autoprefixer": "^10.6.1",
     "clsx": "^2.1.1",
