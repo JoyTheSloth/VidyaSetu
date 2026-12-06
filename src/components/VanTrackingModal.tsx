@@ -80,11 +80,11 @@ export const VanTrackingModal: React.FC<VanTrackingModalProps> = ({
       <div className="relative w-full max-w-lg bg-white dark:bg-[#0D1A2B] rounded-3xl shadow-2xl border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col max-h-[92vh]">
         
         {/* Top Header bar with School Van Branding */}
-        <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white p-4 sm:p-5 flex items-center justify-between shadow-md relative">
+        <div className="bg-[#6B1D2F] text-white p-4 sm:p-5 flex items-center justify-between shadow-md relative">
           <div className="flex items-center gap-3">
             <button 
               onClick={onClose}
-              className="hidden md:block p-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition-all text-white cursor-pointer"
+              className="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition-all text-white cursor-pointer"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
@@ -169,7 +169,7 @@ export const VanTrackingModal: React.FC<VanTrackingModalProps> = ({
               </div>
 
               {/* Simulated Map / Live Radar Card */}
-              <div className="relative rounded-2xl overflow-hidden bg-linear-to-br from-[#082216] via-[#0F3524] to-[#0A1A14] text-white p-4 border border-emerald-500/30 shadow-lg">
+              <div className="relative rounded-2xl overflow-hidden bg-[#6B1D2F] text-white p-4 border border-emerald-500/30 shadow-lg">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
                     <div className="w-3 h-3 rounded-full bg-emerald-400 animate-ping" />
@@ -217,7 +217,7 @@ export const VanTrackingModal: React.FC<VanTrackingModalProps> = ({
                   {/* Progress bar with animated van icon */}
                   <div className="relative w-full h-3 bg-emerald-950/80 rounded-full overflow-hidden border border-emerald-600/40">
                     <div 
-                      className="h-full bg-linear-to-r from-emerald-500 via-teal-400 to-amber-400 transition-all duration-700"
+                      className="h-full bg-[#6B1D2F] transition-all duration-700"
                       style={{ width: `${Math.min(95, 100 - (currentDistance / 2.5) * 100)}%` }}
                     />
                   </div>
@@ -232,7 +232,7 @@ export const VanTrackingModal: React.FC<VanTrackingModalProps> = ({
               {/* Driver & Bus Info Card */}
               <div className="bg-slate-50 dark:bg-white/5 rounded-2xl p-3.5 border border-slate-200/80 dark:border-white/10 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-2xl bg-linear-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-extrabold text-sm shadow-md">
+                  <div className="w-11 h-11 rounded-2xl bg-[#6B1D2F] text-white flex items-center justify-center font-extrabold text-sm shadow-md">
                     RS
                   </div>
                   <div>
@@ -315,7 +315,7 @@ export const VanTrackingModal: React.FC<VanTrackingModalProps> = ({
           ) : (
             <>
               {/* Safe Pick QR & Daily OTP */}
-              <div className="bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-950/40 dark:to-teal-950/30 rounded-3xl p-5 border border-emerald-200 dark:border-emerald-800/40 text-center space-y-3">
+              <div className="bg-[#6B1D2F] dark:from-emerald-950/40 dark:to-teal-950/30 rounded-3xl p-5 border border-emerald-200 dark:border-emerald-800/40 text-center space-y-3">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold shadow-xs">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>Verified Safe Pick Security</span>

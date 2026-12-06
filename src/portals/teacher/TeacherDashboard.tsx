@@ -101,33 +101,33 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigate }
   ];
 
   const statCards = [
-    { label: 'Assigned Classes', value: assignedClasses.length, sub: assignedClasses.join(', ') || 'No classes yet', icon: <Users className="w-6 h-6" />, grad: 'from-[#2563EB] to-[#1D4ED8] shadow-blue-500/25' },
-    { label: "Today's Periods", value: todayPeriods.length, sub: `${today} · ${classId || 'General'}`, icon: <CalendarDays className="w-6 h-6" />, grad: 'from-[#159D96] to-[#0F7A73] shadow-teal-500/25' },
-    { label: 'Active Assignments', value: activeAssignments, sub: 'Homework to review', icon: <ClipboardList className="w-6 h-6" />, grad: 'from-[#D97706] to-[#B45309] shadow-amber-700/25' },
-    { label: 'My Attendance', value: attendanceStat.rate === null ? '—' : `${attendanceStat.rate}%`, sub: attendanceStat.total ? `${attendanceStat.present}/${attendanceStat.total} present` : 'No records yet', icon: <CheckCircle2 className="w-6 h-6" />, grad: 'from-[#059669] to-[#047857] shadow-emerald-700/25' },
-    { label: 'Leave Requests', value: pendingLeaves, sub: pendingLeaves ? 'Pending approval' : 'Nothing pending', icon: <Clock className="w-6 h-6" />, grad: 'from-[#E11D48] to-[#BE123C] shadow-rose-700/25' },
+    { label: 'Assigned Classes', value: assignedClasses.length, sub: assignedClasses.join(', ') || 'No classes yet', icon: <Users className="w-6 h-6" />, tile: 'bg-[#FFF0F2] text-[#6B1D2F] dark:bg-rose-950/60 dark:text-rose-300' },
+    { label: "Today's Periods", value: todayPeriods.length, sub: `${today} · ${classId || 'General'}`, icon: <CalendarDays className="w-6 h-6" />, tile: 'bg-[#D8F5EA] text-[#059669] dark:bg-emerald-950/60 dark:text-emerald-300' },
+    { label: 'Active Assignments', value: activeAssignments, sub: 'Homework to review', icon: <ClipboardList className="w-6 h-6" />, tile: 'bg-[#FFF3C4] text-[#B45309] dark:bg-amber-950/60 dark:text-amber-300' },
+    { label: 'My Attendance', value: attendanceStat.rate === null ? '—' : `${attendanceStat.rate}%`, sub: attendanceStat.total ? `${attendanceStat.present}/${attendanceStat.total} present` : 'No records yet', icon: <CheckCircle2 className="w-6 h-6" />, tile: 'bg-[#E0ECFF] text-[#2563EB] dark:bg-blue-950/60 dark:text-blue-300' },
+    { label: 'Leave Requests', value: pendingLeaves, sub: pendingLeaves ? 'Pending approval' : 'Nothing pending', icon: <Clock className="w-6 h-6" />, tile: 'bg-[#FFE4CC] text-[#EA580C] dark:bg-orange-950/60 dark:text-orange-300' },
   ];
 
   return (
     <div className="space-y-6">
-      {/* Welcome Hero Band */}
-      <div className="bg-gradient-to-r from-[#159D96] via-[#11847e] to-[#0f7a73] dark:from-[#0f6b66] dark:via-[#11847e] dark:to-[#0d5a56] rounded-xl p-5 sm:p-6 text-white shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border border-white/10">
+      {/* Clean Open Welcome Header (Directly on Background) */}
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 px-1 pt-1">
         <div>
-          <div className="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/15 text-white border border-white/20 mb-2">
+          <div className="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-[#6B1D2F]/10 text-[#6B1D2F] dark:bg-rose-950/50 dark:text-rose-300 mb-2">
             Faculty Portal
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white m-0">
-            Welcome back, {teacherName}
+          <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white m-0">
+            Welcome back, <span className="italic font-serif font-semibold">{teacherName}</span>
           </h2>
-          <p className="text-white/85 text-xs sm:text-sm mt-1 max-w-xl">
-            {classId ? <>Class teacher of <span className="font-semibold">{classId}</span></> : 'Your teaching overview'}
+          <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-1 max-w-xl italic">
+            {classId ? <>Class teacher of <span className="font-semibold not-italic text-slate-700 dark:text-slate-200">{classId}</span></> : 'Your teaching overview'}
             {subjects.length > 0 && <>{classId ? ' · ' : ''}Subjects: {subjects.join(', ')}</>}
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <div className="bg-white/10 dark:bg-black/20 backdrop-blur-xs px-4 py-2.5 rounded-lg border border-white/10 text-center">
-            <div className="text-xs text-white/80">Today</div>
-            <div className="text-lg sm:text-xl font-bold text-white">{today}</div>
+          <div className="bg-white dark:bg-[#1A1114] px-5 py-3 rounded-2xl border border-rose-100 dark:border-[#2E1A20] shadow-2xs text-center">
+            <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Today</div>
+            <div className="text-base sm:text-lg font-black text-slate-900 dark:text-white">{today}</div>
           </div>
         </div>
       </div>
@@ -137,14 +137,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigate }
         {statCards.map((card) => (
           <div
             key={card.label}
-            className={`bg-gradient-to-br ${card.grad} rounded-xl p-5 shadow-md flex items-start justify-between transition-all hover:scale-[1.02] hover:shadow-lg`}
+            className="bg-white dark:bg-[#1A1114] border border-rose-100/80 dark:border-[#2E1A20] rounded-3xl p-5 shadow-xs hover:shadow-md flex items-center justify-between gap-3 transition-all"
           >
-            <div>
-              <span className="text-xs font-semibold text-white/75 uppercase tracking-wider">{card.label}</span>
-              <div className="text-2xl font-bold text-white mt-1">{card.value}</div>
-              <span className="text-[11px] text-white/75 mt-1 block">{card.sub}</span>
+            <div className="min-w-0">
+              <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">{card.label}</div>
+              <div className="text-2xl font-black text-slate-900 dark:text-white mt-0.5">{card.value}</div>
+              <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate mt-0.5">{card.sub}</div>
             </div>
-            <div className="w-11 h-11 rounded-lg bg-white/15 text-white flex items-center justify-center shrink-0">
+            <div className={`w-12 h-12 rounded-2xl ${card.tile} flex items-center justify-center shrink-0`}>
               {card.icon}
             </div>
           </div>
@@ -152,9 +152,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigate }
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
+      <div className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
         <div className="mb-4">
-          <h3 className="text-xl font-bold text-[#17324D] dark:text-slate-100 m-0">Quick Actions</h3>
+          <h3 className="text-xl font-bold text-[#6B1D2F] dark:text-slate-100 m-0">Quick Actions</h3>
           <p className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">Jump to any module as its own page</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -170,7 +170,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigate }
             >
               <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${a.accent}`}>{a.icon}</div>
               <div className="min-w-0">
-                <div className="font-semibold text-sm text-[#17324D] dark:text-slate-100 truncate">{a.label}</div>
+                <div className="font-semibold text-sm text-[#6B1D2F] dark:text-slate-100 truncate">{a.label}</div>
                 <div className="text-[11px] text-[#687789] dark:text-slate-400 truncate">{a.desc}</div>
               </div>
             </button>
@@ -181,10 +181,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigate }
       {/* Two-column: Today's Schedule + Notices/Messages */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Today's Schedule */}
-        <div className="lg:col-span-2 bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
+        <div className="lg:col-span-2 bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-xl font-bold text-[#17324D] dark:text-slate-100 m-0">Today's Schedule</h3>
+              <h3 className="text-xl font-bold text-[#6B1D2F] dark:text-slate-100 m-0">Today's Schedule</h3>
               <p className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">{today}{todayPeriods.length ? ` · ${todayPeriods.length} periods` : ''}</p>
             </div>
             <button
@@ -211,7 +211,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigate }
                     <span className="text-sm font-bold leading-none">{p?.period}</span>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="font-semibold text-sm text-[#17324D] dark:text-slate-100 truncate">{p?.subject}</div>
+                    <div className="font-semibold text-sm text-[#6B1D2F] dark:text-slate-100 truncate">{p?.subject}</div>
                     <div className="text-[11px] text-[#687789] dark:text-slate-400 truncate">
                       Class {p?.class}-{p?.section} · {p?.room}
                     </div>
@@ -227,9 +227,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigate }
 
         {/* Notices & Messages */}
         <div className="space-y-6">
-          <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
+          <div className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="font-bold text-base text-[#17324D] dark:text-slate-100 m-0">Unread Messages</h3>
+              <h3 className="font-bold text-base text-[#6B1D2F] dark:text-slate-100 m-0">Unread Messages</h3>
               <button
                 type="button"
                 onClick={() => onNavigate?.('chat')}
@@ -243,16 +243,16 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigate }
             ) : (
               <div className="flex items-center gap-3 p-3 rounded-lg bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200/60 dark:border-white/10">
                 <MessageSquare className="w-5 h-5 text-cyan-600 dark:text-cyan-400 shrink-0" />
-                <div className="text-sm text-[#17324D] dark:text-slate-100">
+                <div className="text-sm text-[#6B1D2F] dark:text-slate-100">
                   <span className="font-bold">{unreadMessages}</span> unread {unreadMessages === 1 ? 'message' : 'messages'} waiting
                 </div>
               </div>
             )}
           </div>
 
-          <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
+          <div className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="font-bold text-base text-[#17324D] dark:text-slate-100 m-0">Recent Notices</h3>
+              <h3 className="font-bold text-base text-[#6B1D2F] dark:text-slate-100 m-0">Recent Notices</h3>
               <button
                 type="button"
                 onClick={() => onNavigate?.('announcements')}
@@ -277,7 +277,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigate }
                       </span>
                       <span>{ann?.publishedDate}</span>
                     </div>
-                    <div className="font-semibold text-sm text-[#17324D] dark:text-slate-100 line-clamp-1">{ann?.title}</div>
+                    <div className="font-semibold text-sm text-[#6B1D2F] dark:text-slate-100 line-clamp-1">{ann?.title}</div>
                     <p className="text-xs text-[#687789] dark:text-slate-300 mt-1 line-clamp-2">{ann?.content}</p>
                   </div>
                 ))}

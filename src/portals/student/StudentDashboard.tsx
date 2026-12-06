@@ -12,6 +12,7 @@ import { printReport, downloadCSV } from '../../utils/download';
 import { MonthlyAttendanceCalendar } from '../../components/MonthlyAttendanceCalendar';
 import { FeeInstallmentModal } from '../../components/FeeInstallmentModal';
 import { VanTrackingModal } from '../../components/VanTrackingModal';
+import { StudentFeeTable } from '../../components/StudentFeeTable';
 
 interface StudentDashboardProps {
   initialSection?: 'all' | 'attendance' | 'homework' | 'results' | 'student_results' | 'fees' | 'schedule';
@@ -152,16 +153,8 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
 
   const categories = [
     {
-      id: 'van',
-      title: 'Van Tracking',
-      stat: 'Bus #04 • 7 min away',
-      icon: <Bus className="w-5 h-5" />,
-      grad: 'from-emerald-600 to-teal-700 shadow-emerald-700/25',
-      action: () => setShowVanModal(true)
-    },
-    {
       id: 'attendance',
-      title: 'My Attendance',
+      title: 'Attendance',
       stat: `${studentInfo.attendancePercent}% Present`,
       icon: <CalendarCheck className="w-5 h-5" />,
       grad: 'from-emerald-600 to-emerald-700 shadow-emerald-700/25',
@@ -175,45 +168,15 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
       title: 'Assignments',
       stat: pendingAssignments ? `${pendingAssignments} Pending` : 'Nothing Pending',
       icon: <ClipboardList className="w-5 h-5" />,
-      grad: 'from-blue-600 to-blue-700 shadow-blue-700/25',
-    },
-    {
-      id: 'timetable',
-      title: 'Time Table',
-      stat: todaysPeriods ? `${todaysPeriods} Periods Today` : 'No Periods Today',
-      icon: <CalendarDays className="w-5 h-5" />,
-      grad: 'from-teal-600 to-teal-700 shadow-teal-700/25',
-    },
-    {
-      id: 'results',
-      title: 'Report Card',
-      stat: activeExam ? `${activeExam.term} Published` : 'Awaiting Results',
-      icon: <Award className="w-5 h-5" />,
-      grad: 'from-amber-600 to-amber-700 shadow-amber-700/25',
-      action: () => setShowReportCardModal(true)
-    },
-    {
-      id: 'fees',
-      title: 'Fee Overview',
-      stat: studentInfo.feesDue > 0 ? `₹${studentInfo.feesDue.toLocaleString('en-IN')} Due` : 'Fully Paid',
-      icon: <CreditCard className="w-5 h-5" />,
-      grad: 'from-rose-600 to-rose-700 shadow-rose-700/25',
+      grad: 'from-blue-600 to-blue-700 shadow-rose-700/25',
       action: () => {
-        const el = document.getElementById('student-fees-analytics');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (onNavigate) onNavigate('student_homework');
       }
     },
     {
-      id: 'notices',
-      title: 'Circulars',
-      stat: `${circularsForStudents} Posted`,
-      icon: <Megaphone className="w-5 h-5" />,
-      grad: 'from-orange-600 to-orange-700 shadow-orange-700/25',
-    },
-    {
       id: 'materials',
-      title: 'Study Notes',
-      stat: `${studyNotes.length} PDFs`,
+      title: 'Resources',
+      stat: `${studyNotes.length} Study PDFs`,
       icon: <BookOpen className="w-5 h-5" />,
       grad: 'from-indigo-600 to-indigo-700 shadow-indigo-700/25',
       action: () => {
@@ -221,11 +184,22 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
       }
     },
     {
-      id: 'feedback',
-      title: 'Teacher Chat',
-      stat: 'Ask a Teacher',
-      icon: <MessageSquare className="w-5 h-5" />,
-      grad: 'from-violet-600 to-violet-700 shadow-violet-700/25',
+      id: 'student_id',
+      title: 'Student ID',
+      stat: `Adm: ${studentInfo.admissionNo}`,
+      icon: <ShieldCheck className="w-5 h-5" />,
+      grad: 'from-rose-600 to-rose-700 shadow-rose-700/25',
+      action: () => setShowReportCardModal(true)
+    },
+    {
+      id: 'notices',
+      title: 'Notices',
+      stat: `${circularsForStudents} Posted`,
+      icon: <Megaphone className="w-5 h-5" />,
+      grad: 'from-orange-600 to-orange-700 shadow-orange-700/25',
+      action: () => {
+        if (onNavigate) onNavigate('announcements');
+      }
     },
   ];
 
@@ -285,10 +259,36 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
     { period: 3, time: '09:45 AM - 10:30 AM', subject: 'Mathematics', teacher: 'Mr. A. Kumar', room: 'Room 202', status: 'Live Now' },
     { period: 4, time: '10:30 AM - 11:15 AM', subject: 'English Core', teacher: 'Ms. S. Nair', room: 'Room 105', status: 'Upcoming' },
     { period: 5, time: '11:15 AM - 12:00 PM', subject: 'Computer Science', teacher: 'Mr. V. Sharma', room: 'Lab 1', status: 'Upcoming' },
+    { isBreak: true, time: '12:00 PM - 12:30 PM', label: 'Midday Lunch Break' },
+    { period: 6, time: '12:30 PM - 01:15 PM', subject: 'Biology & Practicals', teacher: 'Dr. M. Sen', room: 'Bio Lab', status: 'Upcoming' },
+    { period: 7, time: '01:15 PM - 02:00 PM', subject: 'Physical Education', teacher: 'Coach R. Das', room: 'Sports Ground', status: 'Upcoming' },
   ];
 
+  const [submittingHwId, setSubmittingHwId] = useState<string | null>(null);
+  const [submissionFile, setSubmissionFile] = useState<File | null>(null);
+  const [submissionNote, setSubmissionNote] = useState<string>('');
+
   const handleToggleSubmit = (id: string) => {
-    setSubmittedHw((prev: Record<string, boolean>) => ({ ...prev, [id]: !prev[id] }));
+    if (submittedHw[id]) {
+      setSubmittedHw((prev: Record<string, boolean>) => ({ ...prev, [id]: false }));
+      return;
+    }
+    setSubmittingHwId(id);
+    setSubmissionFile(null);
+    setSubmissionNote('');
+  };
+
+  const handleConfirmHomeworkSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!submittingHwId) return;
+    setSubmittedHw((prev: Record<string, boolean>) => ({ ...prev, [submittingHwId]: true }));
+    showToast(
+      submissionFile
+        ? `Submitted "${submissionFile.name}" successfully!`
+        : 'Assignment submitted successfully!',
+      'success'
+    );
+    setSubmittingHwId(null);
   };
 
   // ============================================================
@@ -301,16 +301,16 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
   const attendanceSection = (
     <div 
       id="student-attendance-analytics" 
-      className="bg-white/90 dark:bg-[#121F2F]/90 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-[#1E3146] shadow-sm hover:shadow-md transition-all duration-200 scroll-mt-20"
+      className="space-y-4 scroll-mt-20 pt-2"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100 dark:border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-rose-200/60 dark:border-white/10">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-white shadow-md shadow-emerald-500/25">
+          <div className="w-10 h-10 rounded-2xl bg-[#6B1D2F] flex items-center justify-center text-white shadow-xs">
             <Calendar className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="font-extrabold text-base sm:text-lg text-[#002B66] dark:text-white m-0">
+              <h3 className="font-extrabold text-base sm:text-lg text-[#6B1D2F] dark:text-white m-0">
                 Attendance Intelligence & Biometric Log
               </h3>
               <span className={`hidden xs:inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${
@@ -347,7 +347,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
         
         {/* Radial SVG Donut Gauge (4 cols) */}
-        <div className="md:col-span-5 flex flex-col sm:flex-row md:flex-col items-center justify-center p-4 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/50 dark:from-[#0B1A2C] dark:to-[#0B1A2C]/50 border border-slate-100 dark:border-white/5 gap-4">
+        <div className="md:col-span-5 flex flex-col sm:flex-row md:flex-col items-center justify-center p-6 rounded-3xl bg-white dark:bg-[#1A1114] border border-rose-100/80 dark:border-[#2E1A20] shadow-xs gap-5">
           {/* SVG Donut */}
           <div className="relative w-40 h-40 flex items-center justify-center">
             <svg className="w-full h-full -rotate-90 transform" viewBox="0 0 120 120">
@@ -356,11 +356,11 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
                 cx="60"
                 cy="60"
                 r="48"
-                className="stroke-slate-200 dark:stroke-slate-800"
+                className="stroke-rose-100 dark:stroke-white/10"
                 strokeWidth="10"
                 fill="transparent"
               />
-              {/* Absent segment — the remainder of the attendance ring */}
+              {/* Absent segment */}
               {absentArc > 1 && (
                 <circle
                   cx="60"
@@ -372,7 +372,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
                   strokeDashoffset={-presentArc}
                   strokeLinecap="round"
                   fill="transparent"
-                  className="opacity-70"
+                  className="opacity-40"
                 />
               )}
               {/* Attendance ring */}
@@ -380,25 +380,19 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
                 cx="60"
                 cy="60"
                 r="48"
-                stroke="url(#attendanceGradient)"
+                stroke="#6B1D2F"
                 strokeWidth="11"
                 strokeDasharray={RING_CIRCUMFERENCE}
                 strokeDashoffset={RING_CIRCUMFERENCE - presentArc}
                 strokeLinecap="round"
                 fill="transparent"
-                className="transition-all duration-1000 ease-out drop-shadow-sm"
+                className="transition-all duration-1000 ease-out"
               />
-              <defs>
-                <linearGradient id="attendanceGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#10B981" />
-                  <stop offset="100%" stopColor="#06B6D4" />
-                </linearGradient>
-              </defs>
             </svg>
 
             {/* Center Donut Info */}
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="text-3xl font-black text-[#002B66] dark:text-white tracking-tight">
+              <span className="text-3xl font-black text-[#6B1D2F] dark:text-white tracking-tight">
                 {studentInfo.attendancePercent}%
               </span>
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
@@ -428,7 +422,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
         </div>
 
         {/* Weekly Interactive Bar Graph & CBSE Threshold (7 cols) */}
-        <div className="md:col-span-7 flex flex-col justify-between space-y-4">
+        <div className="md:col-span-7 bg-white dark:bg-[#1A1114] border border-rose-100/80 dark:border-[#2E1A20] rounded-3xl p-6 shadow-xs flex flex-col justify-between space-y-5">
           
           {/* Header of Chart */}
           <div className="flex items-center justify-between">
@@ -470,8 +464,8 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
                   <div 
                     className={`w-full ${item.height} rounded-lg transition-all duration-300 flex items-center justify-center text-[10px] font-bold text-white shadow-xs ${
                       item.status === 'present'
-                        ? 'bg-gradient-to-t from-emerald-600 to-teal-400 group-hover:scale-y-105'
-                        : 'bg-gradient-to-t from-amber-500 to-yellow-400'
+                        ? 'bg-[#6B1D2F] group-hover:scale-y-105'
+                        : 'bg-[#6B1D2F]'
                     }`}
                   >
                     <span className="transform -rotate-90 sm:rotate-0">
@@ -506,8 +500,8 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
               <div
                 className={`h-full rounded-full transition-all duration-500 ${
                   meetsCbse
-                    ? 'bg-gradient-to-r from-emerald-500 to-teal-400'
-                    : 'bg-gradient-to-r from-amber-500 to-rose-500'
+                    ? 'bg-[#6B1D2F]'
+                    : 'bg-[#6B1D2F]'
                 }`}
                 style={{ width: `${attPct}%` }}
               />
@@ -530,11 +524,11 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
 
   // Homework & assignments card
   const homeworkSection = (
-    <div className="bg-white/90 dark:bg-[#121F2F]/90 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-[#1E3146] shadow-sm transition-all duration-200 hover:shadow-md">
+    <div className="bg-white/90 dark:bg-[#1A1114]/90 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-[#2E1A20] shadow-sm transition-all duration-200 hover:shadow-md">
       <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100 dark:border-white/10">
         <div className="flex items-center gap-2">
           <BookOpen className="w-5 h-5 text-blue-600 dark:text-amber-400" />
-          <h3 className="font-extrabold text-base text-[#002B66] dark:text-white m-0">
+          <h3 className="font-extrabold text-base text-[#6B1D2F] dark:text-white m-0">
             Assigned Homework & Submissions
           </h3>
         </div>
@@ -549,7 +543,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
           return (
             <div 
               key={hw.id} 
-              className="p-4 rounded-2xl bg-slate-50/70 dark:bg-[#0B1A2C]/60 border border-slate-200/80 dark:border-[#1E3146] hover:border-blue-400/80 dark:hover:border-amber-400/60 transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
+              className="p-4 rounded-2xl bg-slate-50/70 dark:bg-[#0B1A2C]/60 border border-slate-200/80 dark:border-[#2E1A20] hover:border-blue-400/80 dark:hover:border-amber-400/60 transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
             >
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
@@ -560,7 +554,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
                     Due: {hw.dueDate}
                   </span>
                 </div>
-                <div className="font-bold text-sm text-[#002B66] dark:text-white group-hover:text-blue-600 dark:group-hover:text-amber-300 transition-colors">
+                <div className="font-bold text-sm text-[#6B1D2F] dark:text-white group-hover:text-blue-600 dark:group-hover:text-amber-300 transition-colors">
                   {hw.title}
                 </div>
                 <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
@@ -573,7 +567,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-all duration-150 shrink-0 cursor-pointer flex items-center justify-center gap-1.5 active:scale-95 shadow-xs ${
                   isDone
                     ? 'bg-emerald-600 text-white shadow-emerald-500/20'
-                    : 'bg-[#002B66] dark:bg-amber-500 text-white dark:text-slate-950 hover:opacity-90'
+                    : 'bg-[#6B1D2F] dark:bg-amber-500 text-white dark:text-slate-950 hover:opacity-90'
                 }`}
               >
                 {isDone ? (
@@ -597,11 +591,11 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
 
   // Published report card summary card (used inside the combined dashboard)
   const reportCardSection = (
-    <div className="bg-white/90 dark:bg-[#121F2F]/90 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-[#1E3146] shadow-sm transition-all duration-200 hover:shadow-md">
+    <div className="bg-white/90 dark:bg-[#1A1114]/90 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-[#2E1A20] shadow-sm transition-all duration-200 hover:shadow-md">
       <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100 dark:border-white/10">
         <div className="flex items-center gap-2">
           <Award className="w-5 h-5 text-purple-600" />
-          <h3 className="font-extrabold text-base text-[#002B66] dark:text-white m-0">
+          <h3 className="font-extrabold text-base text-[#6B1D2F] dark:text-white m-0">
             Published Report Card
           </h3>
         </div>
@@ -643,7 +637,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
           {reportMarks.map((sub, idx) => (
             <div key={`${sub.subject}-${idx}`} className="p-3 rounded-xl border border-slate-100 dark:border-white/5 bg-slate-50/60 dark:bg-[#0B1A2C]/60 flex items-center justify-between">
               <div>
-                <div className="font-bold text-xs text-[#002B66] dark:text-white">{sub.subject}</div>
+                <div className="font-bold text-xs text-[#6B1D2F] dark:text-white">{sub.subject}</div>
                 <div className="text-[10px] text-slate-400">{sub.percent.toFixed(1)}% of {sub.max} marks</div>
               </div>
               <div className="flex items-center gap-2.5">
@@ -694,12 +688,12 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
   const feesSection = (
     <div 
       id="student-fees-analytics" 
-      className="bg-white/90 dark:bg-[#121F2F]/90 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-[#1E3146] shadow-sm hover:shadow-md transition-all duration-200 scroll-mt-20"
+      className="bg-white/90 dark:bg-[#1A1114]/90 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-[#2E1A20] shadow-sm hover:shadow-md transition-all duration-200 scroll-mt-20"
     >
       <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100 dark:border-white/10">
         <div className="flex items-center gap-2">
           <CreditCard className="w-5 h-5 text-emerald-600" />
-          <h3 className="font-extrabold text-base text-[#002B66] dark:text-white m-0">
+          <h3 className="font-extrabold text-base text-[#6B1D2F] dark:text-white m-0">
             Fee Statement & Digital Pass
           </h3>
         </div>
@@ -713,7 +707,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
       </div>
 
       {/* Neo-Banking Holographic Metallic Fee Card */}
-      <div className="relative rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-[#0A2244] via-[#103A70] to-[#081830] text-white shadow-xl shadow-blue-950/40 border border-amber-400/30 overflow-hidden mb-4 group transition-transform duration-300 hover:scale-[1.01]">
+      <div className="relative rounded-2xl p-4 sm:p-5 bg-[#6B1D2F] text-white shadow-xl shadow-rose-950/40 border border-amber-400/30 overflow-hidden mb-4 group transition-transform duration-300 hover:scale-[1.01]">
         {/* Card Ambient Glow & Holographic Shine */}
         <div className="absolute top-0 right-0 w-36 h-36 bg-amber-400/10 rounded-full blur-2xl pointer-events-none" />
         <div className="absolute -bottom-8 -left-8 w-32 h-32 bg-blue-500/15 rounded-full blur-2xl pointer-events-none" />
@@ -723,7 +717,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
         <div className="flex items-center justify-between relative z-10 mb-3">
           <div className="flex items-center gap-2">
             {/* Metallic EMV Gold Chip Icon */}
-            <div className="w-8 h-6 rounded-md bg-gradient-to-br from-amber-300 via-amber-400 to-yellow-600 border border-amber-200 shadow-inner flex items-center justify-center p-0.5">
+            <div className="w-8 h-6 rounded-md bg-[#6B1D2F] border border-amber-200 shadow-inner flex items-center justify-center p-0.5">
               <div className="w-full h-full border border-yellow-700/60 rounded-xs flex flex-col justify-around py-0.5">
                 <div className="w-full h-px bg-yellow-800/40" />
                 <div className="w-full h-px bg-yellow-800/40" />
@@ -787,12 +781,12 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
         <div className="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden flex shadow-inner">
           <div 
             style={{ width: `${(studentInfo.feesPaid / studentInfo.feesTotal) * 100}%` }}
-            className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-700"
+            className="h-full bg-[#6B1D2F] transition-all duration-700"
             title={`Paid: ₹${studentInfo.feesPaid.toLocaleString('en-IN')}`}
           />
           <div 
             style={{ width: `${(studentInfo.feesDue / studentInfo.feesTotal) * 100}%` }}
-            className="h-full bg-gradient-to-r from-rose-500 to-orange-400 transition-all duration-700"
+            className="h-full bg-[#6B1D2F] transition-all duration-700"
             title={`Due: ₹${studentInfo.feesDue.toLocaleString('en-IN')}`}
           />
         </div>
@@ -853,7 +847,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
           className={`flex-1 py-3 px-4 font-bold text-xs rounded-xl shadow-md flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer ${
             studentInfo.feesDue === 0
               ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-              : 'bg-linear-to-r from-[#002B66] to-[#0047A5] hover:from-[#001D45] hover:to-[#002B66] text-white shadow-blue-900/20'
+              : 'bg-[#6B1D2F] hover:from-[#6B1D2F] hover:to-[#6B1D2F] text-white shadow-rose-900/20'
           }`}
         >
           <Zap className="w-4 h-4 text-amber-400" />
@@ -874,7 +868,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
   // ---- Standalone page shell for a focused view (h1 title + content only) ----
   const standalonePage = (title: string, content: React.ReactNode) => (
     <div className="space-y-5 pb-20 sm:pb-6 relative">
-      <h2 className="text-2xl font-black text-[#002B66] dark:text-white m-0 tracking-tight">
+      <h2 className="text-2xl font-black text-[#6B1D2F] dark:text-white m-0 tracking-tight">
         {title}
       </h2>
       {content}
@@ -891,42 +885,77 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
   }
   if (view === 'attendance') {
     return (
-      <div className="space-y-6 pb-20 sm:pb-6 relative max-w-4xl mx-auto">
-        <MonthlyAttendanceCalendar onBack={onNavigate ? () => onNavigate('dashboard') : undefined} />
-        {attendanceSection}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pb-20 sm:pb-6">
+        <div className="lg:col-span-7">
+          <MonthlyAttendanceCalendar onBack={onNavigate ? () => onNavigate('dashboard') : undefined} />
+        </div>
+        <div className="lg:col-span-5 bg-white dark:bg-[#1A1114] border border-rose-100/80 dark:border-[#2E1A20] rounded-3xl p-6 shadow-xs space-y-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="font-extrabold text-base text-[#6B1D2F] dark:text-white m-0">Attendance Summary</h3>
+              <p className="text-xs text-slate-400 mt-0.5">Term 2026-27 • CBSE Compliance</p>
+            </div>
+            <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400">
+              {meetsCbse ? `≥${CBSE_CUTOFF}% Compliant` : `Below ${CBSE_CUTOFF}%`}
+            </span>
+          </div>
+
+          <div className="relative w-40 h-40 mx-auto flex items-center justify-center">
+            <svg className="w-full h-full -rotate-90 transform" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="48" className="stroke-rose-100 dark:stroke-white/10" strokeWidth="10" fill="transparent" />
+              <circle
+                cx="60" cy="60" r="48" stroke="#6B1D2F" strokeWidth="11"
+                strokeDasharray={RING_CIRCUMFERENCE} strokeDashoffset={RING_CIRCUMFERENCE - presentArc}
+                strokeLinecap="round" fill="transparent"
+              />
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span className="text-3xl font-black text-[#6B1D2F] dark:text-white">{studentInfo.attendancePercent}%</span>
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Present</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2.5 text-center">
+            <div className="p-3 rounded-2xl bg-[#FAF7F5] dark:bg-white/5">
+              <div className="text-[10px] text-slate-400 font-semibold">Present</div>
+              <div className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">22 Days</div>
+            </div>
+            <div className="p-3 rounded-2xl bg-[#FAF7F5] dark:bg-white/5">
+              <div className="text-[10px] text-slate-400 font-semibold">Absent</div>
+              <div className="text-sm font-extrabold text-rose-500 mt-0.5">1 Day</div>
+            </div>
+            <div className="p-3 rounded-2xl bg-[#FAF7F5] dark:bg-white/5">
+              <div className="text-[10px] text-slate-400 font-semibold">Leave</div>
+              <div className="text-sm font-extrabold text-amber-500 mt-0.5">1 Day</div>
+            </div>
+          </div>
+
+          <div className="pt-3 border-t border-rose-100/60 dark:border-white/10 space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold text-slate-600 dark:text-slate-300">CBSE Threshold</span>
+              <span className="font-bold text-emerald-600 dark:text-emerald-400">{studentInfo.attendancePercent}% / {CBSE_CUTOFF}% required</span>
+            </div>
+            <div className="h-2 w-full rounded-full bg-rose-100 dark:bg-white/10 overflow-hidden">
+              <div className="h-full rounded-full bg-[#6B1D2F]" style={{ width: `${Math.min(100, studentInfo.attendancePercent)}%` }} />
+            </div>
+          </div>
+        </div>
       </div>
     );
   }
   if (view === 'fees') {
-    return (
-      <div className="space-y-6 pb-20 sm:pb-6 relative max-w-4xl mx-auto">
-        <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-black text-[#002B66] dark:text-white m-0 tracking-tight">
-            Fee Statement & Installments
-          </h2>
-          <button
-            onClick={() => setShowInstallmentModal(true)}
-            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition-all cursor-pointer flex items-center gap-1.5"
-          >
-            <CreditCard className="w-4 h-4" />
-            <span>Open Installment Breakdown</span>
-          </button>
-        </div>
-        {feesSection}
-        <FeeInstallmentModal isOpen={showInstallmentModal} onClose={() => setShowInstallmentModal(false)} />
-      </div>
-    );
+    return <StudentFeeTable />;
   }
   if (view === 'results') {
     // Report card rendered inline as a full page: term selector, subject marks
     // table, totals/percentage/grade and the Download / CSV actions.
     return standalonePage(
       'Report Card',
-      <div className="bg-white/90 dark:bg-[#121F2F]/90 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-[#1E3146] shadow-sm">
+      <div className="bg-white/90 dark:bg-[#1A1114]/90 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-[#2E1A20] shadow-sm">
         <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100 dark:border-white/10">
           <div className="flex items-center gap-2">
             <Award className="w-5 h-5 text-purple-600" />
-            <h3 className="font-extrabold text-base text-[#002B66] dark:text-white m-0">
+            <h3 className="font-extrabold text-base text-[#6B1D2F] dark:text-white m-0">
               {reportExamLabel}
             </h3>
           </div>
@@ -966,7 +995,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
         {/* Subject marks table */}
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border border-[#E3EAF0] dark:border-white/10 rounded-xl">
-            <thead className="bg-[#002B66] text-white">
+            <thead className="bg-[#6B1D2F] text-white">
               <tr>
                 <th className="p-2.5">#</th>
                 <th className="p-2.5">Subject</th>
@@ -980,7 +1009,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
               {reportMarks.map((g, i) => (
                 <tr key={`${g.subject}-${i}`} className="hover:bg-slate-50 dark:hover:bg-white/5">
                   <td className="p-2.5 font-mono text-slate-400">{i + 1}</td>
-                  <td className="p-2.5 font-bold text-[#002B66] dark:text-white">{g.subject}</td>
+                  <td className="p-2.5 font-bold text-[#6B1D2F] dark:text-white">{g.subject}</td>
                   <td className="p-2.5 text-center">{g.max}</td>
                   <td className="p-2.5 text-center font-bold text-blue-700 dark:text-blue-300">{g.total}</td>
                   <td className="p-2.5 text-center text-slate-500 dark:text-slate-400">{g.percent.toFixed(1)}%</td>
@@ -1031,7 +1060,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
         <div className="flex gap-2 mt-4">
           <button
             onClick={handlePrintMarksheet}
-            className="flex-1 py-2.5 bg-[#002B66] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer"
+            className="flex-1 py-2.5 bg-[#6B1D2F] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download Official CBSE Marksheet</span>
@@ -1052,84 +1081,62 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
   return (
     <div className="space-y-6 pb-20 sm:pb-6 relative">
       
-      {/* 1. Glassmorphic Hero Banner with Ambient Glow */}
-      <div className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-[#002B66]/95 via-[#0c438c]/90 to-[#002B66]/95 text-white backdrop-blur-xl border border-white/20 shadow-2xl transition-all duration-300 hover:shadow-[#002B66]/30">
-        
-        {/* Ambient Glow Orbs */}
-        <div className="absolute top-[-50px] right-[-50px] w-64 h-64 rounded-full bg-amber-400/20 blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-[-50px] left-[20%] w-64 h-64 rounded-full bg-blue-400/20 blur-3xl pointer-events-none"></div>
-
-        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          
-          {/* Avatar and Student Data */}
-          <div className="flex items-center gap-4 sm:gap-5">
-            <div className="relative group shrink-0">
-              <img 
-                src="/assets/anoop_avatar.jpg" 
-                alt={studentInfo.name} 
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-amber-300 shadow-xl transition-transform duration-300 group-hover:scale-105"
-              />
-              <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-[#002B66] ring-2 ring-emerald-400/30 animate-pulse"></span>
-            </div>
-
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl sm:text-3xl font-black text-white m-0 tracking-tight">
-                  {studentInfo.name}
-                </h1>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 shadow-xs">
-                  CBSE Science
-                </span>
-              </div>
-              <div className="text-xs text-slate-200 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span className="font-bold text-amber-300">{studentInfo.class}</span>
-                <span>•</span>
-                <span className="font-mono">Adm: {studentInfo.admissionNo}</span>
-                <span>•</span>
-                <span>Roll #{studentInfo.rollNo}</span>
-              </div>
-              <div className="text-[11px] text-slate-300 mt-1 font-medium">
-                {studentInfo.schoolName}
-              </div>
-            </div>
+      {/* 1. Clean Open Student Header (Directly on Background, Matching Admin & Faculty) */}
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 px-1 pt-1">
+        {/* Avatar and Student Data */}
+        <div className="flex items-center gap-4 sm:gap-5">
+          <div className="relative group shrink-0">
+            <img 
+              src="/assets/anoop_avatar.jpg" 
+              alt={studentInfo.name} 
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-[#6B1D2F]/20 shadow-sm transition-transform duration-300 group-hover:scale-105"
+            />
+            <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-[#FAF7F5] dark:border-[#0F0A0C]"></span>
           </div>
 
-          {/* Glowing Metric Pills */}
-          <div className="flex items-center gap-3 w-full md:w-auto">
-            <div className="flex-1 md:flex-initial bg-white/10 hover:bg-white/15 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/20 text-center transition-all duration-200 hover:scale-105 cursor-pointer shadow-sm">
-              <div className="text-[10px] text-slate-300 font-semibold uppercase tracking-wider">Attendance</div>
-              <div className="text-lg sm:text-xl font-black text-amber-300 mt-0.5">
-                {studentInfo.attendancePercent}%
-              </div>
-              <div className="text-[9px] text-emerald-300 font-bold">{studentInfo.presentDays}/{studentInfo.totalDays} Days</div>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white m-0 tracking-tight">
+                {studentInfo.name}
+              </h1>
+              <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#6B1D2F]/10 text-[#6B1D2F] dark:bg-rose-950/50 dark:text-rose-300">
+                CBSE Science
+              </span>
             </div>
-
-            <div 
-              onClick={() => setShowReportCardModal(true)}
-              className="flex-1 md:flex-initial bg-white/10 hover:bg-white/15 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/20 text-center transition-all duration-200 hover:scale-105 cursor-pointer shadow-sm group"
-            >
-              <div className="text-[10px] text-slate-300 font-semibold uppercase tracking-wider">Aggregate Grade</div>
-              <div className="text-lg sm:text-xl font-black text-white mt-0.5 group-hover:text-amber-300 transition-colors">
-                {reportMarks.length > 0 ? `${reportPercent.toFixed(1)}% • ${reportGrade}` : 'Awaiting Results'}
-              </div>
-              <div className="text-[9px] text-amber-300 font-bold flex items-center justify-center gap-0.5">
-                <span>View Marks</span>
-                <ArrowRight className="w-2.5 h-2.5" />
-              </div>
+            <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="font-bold text-[#6B1D2F] dark:text-rose-400">{studentInfo.class}</span>
+              <span>•</span>
+              <span className="font-mono">Adm: {studentInfo.admissionNo}</span>
+              <span>•</span>
+              <span>Roll #{studentInfo.rollNo}</span>
             </div>
+            <div className="text-[11px] text-slate-400 dark:text-slate-500 mt-1 font-medium italic">
+              {studentInfo.schoolName}
+            </div>
+          </div>
+        </div>
 
-            <div 
-              onClick={() => setShowFeeReceiptModal(true)}
-              className="flex-1 md:flex-initial bg-white/10 hover:bg-white/15 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/20 text-center transition-all duration-200 hover:scale-105 cursor-pointer shadow-sm group"
-            >
-              <div className="text-[10px] text-slate-300 font-semibold uppercase tracking-wider">Fee Balance</div>
-              <div className="text-lg sm:text-xl font-black text-rose-300 mt-0.5">
-                ₹{studentInfo.feesDue.toLocaleString('en-IN')}
-              </div>
-              <div className="text-[9px] text-rose-200 font-bold flex items-center justify-center gap-0.5">
-                <span>Get Receipt</span>
-                <ArrowRight className="w-2.5 h-2.5" />
-              </div>
+        {/* Clean White Metric Pills */}
+        <div className="flex items-center gap-3 w-full md:w-auto">
+          <div className="flex-1 md:flex-initial bg-white dark:bg-[#1A1114] px-4 py-3 rounded-2xl border border-rose-100 dark:border-[#2E1A20] text-center shadow-2xs">
+            <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Attendance</div>
+            <div className="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-0.5">
+              {studentInfo.attendancePercent}%
+            </div>
+            <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">{studentInfo.presentDays}/{studentInfo.totalDays} Days</div>
+          </div>
+
+          <div 
+            onClick={() => setShowFeeReceiptModal(true)}
+            className="flex-1 md:flex-initial bg-white dark:bg-[#1A1114] hover:border-[#6B1D2F]/30 px-4 py-3 rounded-2xl border border-rose-100 dark:border-[#2E1A20] text-center transition-all cursor-pointer shadow-2xs group"
+          >
+            <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Fee Balance</div>
+            <div className="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-0.5">
+              ₹{studentInfo.feesDue.toLocaleString('en-IN')}
+            </div>
+            <div className="text-[10px] text-[#6B1D2F] dark:text-rose-400 font-bold flex items-center justify-center gap-0.5">
+              <span>Get Receipt</span>
+              <ArrowRight className="w-2.5 h-2.5" />
             </div>
           </div>
         </div>
@@ -1138,7 +1145,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
       {/* 2. Quick access tiles */}
       <div>
         <div className="flex items-center justify-between mb-3 px-1">
-          <h2 className="text-sm sm:text-base font-bold text-[#002B66] dark:text-white m-0">
+          <h2 className="text-sm sm:text-base font-bold text-[#6B1D2F] dark:text-white m-0">
             Quick Access
           </h2>
           <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold">
@@ -1146,48 +1153,150 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-          {categories.map((cat) => (
-            <div
-              key={cat.id}
-              onClick={() => {
-                setActiveCategory(cat.id);
-                if (cat.action) cat.action();
-              }}
-              className={`p-3.5 rounded-xl bg-gradient-to-br ${cat.grad} text-white shadow-md transition-all duration-200 cursor-pointer flex flex-col items-center text-center gap-2 active:scale-95 hover:scale-[1.03] hover:shadow-lg group ${
-                activeCategory === cat.id ? 'ring-2 ring-amber-400 ring-offset-2 ring-offset-white dark:ring-offset-[#0B131E]' : ''
-              }`}
-            >
-              <div className="w-9 h-9 rounded-lg bg-white/15 group-hover:bg-white/25 flex items-center justify-center transition-colors">
-                {cat.icon}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {categories.map((cat, idx) => {
+            const pastelStyles = [
+              'bg-[#D8F5EA] text-[#059669]',
+              'bg-[#FCE0F3] text-[#C026D3]',
+              'bg-[#D6E4FF] text-[#2563EB]',
+              'bg-[#FFE4CC] text-[#EA580C]',
+              'bg-[#FFF3C4] text-[#D97706]',
+              'bg-[#FFD1D6] text-[#6B1D2F]',
+              'bg-[#FFEBD9] text-[#EA580C]',
+              'bg-[#E9D8FD] text-[#7C3AED]',
+              'bg-[#E5DBFF] text-[#5B21B6]',
+            ];
+            const tileClass = pastelStyles[idx % pastelStyles.length];
+            return (
+              <div
+                key={cat.id}
+                onClick={() => {
+                  setActiveCategory(cat.id);
+                  if (cat.action) cat.action();
+                }}
+                className={`p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#1A1114] border border-rose-100/80 dark:border-[#2E1A20] shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 active:scale-98 group ${
+                  activeCategory === cat.id ? 'ring-2 ring-[#6B1D2F] ring-offset-2 ring-offset-[#FAF7F5] dark:ring-offset-[#0F0A0C]' : ''
+                }`}
+              >
+                <div className="min-w-0">
+                  <div className="font-bold text-sm text-slate-900 dark:text-white leading-tight truncate group-hover:text-[#6B1D2F] dark:group-hover:text-rose-400 transition-colors">
+                    {cat.title}
+                  </div>
+                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate mt-1">
+                    {cat.stat}
+                  </div>
+                </div>
+                <div className={`w-12 h-12 rounded-2xl ${tileClass} dark:bg-white/10 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105`}>
+                  {cat.icon}
+                </div>
               </div>
-              <div className="font-semibold text-xs leading-tight line-clamp-1">{cat.title}</div>
-              <div className="text-[10px] font-medium leading-none truncate max-w-full text-white/75">
-                {cat.stat}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
-      {/* 2.5 Unique Modern Attendance Visual Analytics & Donut Gauge */}
-      {attendanceSection}
+      {/* 2.5 Equal-Height 3-Column Row: Attendance | Fees | Notices */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        {/* 1. Attendance Card (Donut Gauge Only, No Biometric Check-ins) */}
+        <div id="student-attendance-analytics" className="bg-white dark:bg-[#1A1114] border border-rose-100/80 dark:border-[#2E1A20] rounded-3xl p-6 shadow-xs flex flex-col justify-between gap-4 scroll-mt-20">
+          <div className="flex items-center justify-between">
+            <h3 className="font-extrabold text-base text-[#6B1D2F] dark:text-white m-0">Attendance</h3>
+            <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400">
+              {meetsCbse ? 'CBSE Compliant' : 'Below Cutoff'}
+            </span>
+          </div>
+          <div className="relative w-36 h-36 mx-auto flex items-center justify-center">
+            <svg className="w-full h-full -rotate-90 transform" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="48" className="stroke-rose-100 dark:stroke-white/10" strokeWidth="10" fill="transparent" />
+              <circle
+                cx="60" cy="60" r="48" stroke="#6B1D2F" strokeWidth="11"
+                strokeDasharray={RING_CIRCUMFERENCE} strokeDashoffset={RING_CIRCUMFERENCE - presentArc}
+                strokeLinecap="round" fill="transparent"
+              />
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span className="text-2xl font-black text-[#6B1D2F] dark:text-white">{studentInfo.attendancePercent}%</span>
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Present</span>
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-2 text-center">
+            <div className="p-2 rounded-xl bg-[#FAF7F5] dark:bg-white/5">
+              <div className="text-[10px] text-slate-400 font-semibold">Present</div>
+              <div className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">22 Days</div>
+            </div>
+            <div className="p-2 rounded-xl bg-[#FAF7F5] dark:bg-white/5">
+              <div className="text-[10px] text-slate-400 font-semibold">Absent</div>
+              <div className="text-xs font-extrabold text-rose-500">1 Day</div>
+            </div>
+            <div className="p-2 rounded-xl bg-[#FAF7F5] dark:bg-white/5">
+              <div className="text-[10px] text-slate-400 font-semibold">Leave</div>
+              <div className="text-xs font-extrabold text-amber-500">1 Day</div>
+            </div>
+          </div>
+        </div>
 
-      {/* 3. Main Dashboard Responsive Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        {/* Left Column (7 cols): Homework & Schedule */}
-        <div className="lg:col-span-7 space-y-6">
-          
-          {/* Homework & Tasks Card */}
+        {/* 2. Fees Card */}
+        <div id="student-fees-analytics" className="bg-white dark:bg-[#1A1114] border border-rose-100/80 dark:border-[#2E1A20] rounded-3xl p-6 shadow-xs flex flex-col justify-between gap-4 scroll-mt-20">
+          <div className="flex items-center justify-between">
+            <h3 className="font-extrabold text-base text-[#6B1D2F] dark:text-white m-0">Fee Overview</h3>
+            <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${studentInfo.feesDue > 0 ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700'}`}>
+              {studentInfo.feesDue > 0 ? 'Due' : 'Cleared'}
+            </span>
+          </div>
+          <div className="text-center py-4">
+            <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Balance Due</div>
+            <div className="text-3xl font-black text-slate-900 dark:text-white mt-1">
+              ₹{studentInfo.feesDue.toLocaleString('en-IN')}
+            </div>
+            <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">Academic Session {studentInfo.session}</div>
+          </div>
+          <button
+            onClick={() => setShowInstallmentModal(true)}
+            className="w-full py-2.5 rounded-xl bg-[#6B1D2F] hover:bg-[#541524] text-white text-xs font-bold transition-colors cursor-pointer"
+          >
+            View Fee Installments
+          </button>
+        </div>
+
+        {/* 3. Notices Card */}
+        <div className="bg-white dark:bg-[#1A1114] border border-rose-100/80 dark:border-[#2E1A20] rounded-3xl p-6 shadow-xs flex flex-col justify-between gap-4">
+          <div className="flex items-center justify-between">
+            <h3 className="font-extrabold text-base text-[#6B1D2F] dark:text-white m-0">Notices</h3>
+            <button
+              onClick={() => onNavigate?.('announcements')}
+              className="text-xs font-bold text-[#6B1D2F] dark:text-rose-400 hover:underline cursor-pointer"
+            >
+              See All →
+            </button>
+          </div>
+          <div className="space-y-2.5 flex-1">
+            {announcements.slice(0, 3).map((ann) => (
+              <div
+                key={ann.id}
+                onClick={() => onNavigate?.('announcements')}
+                className="p-3 rounded-2xl bg-[#FAF7F5] dark:bg-white/5 hover:bg-rose-50/70 dark:hover:bg-white/10 transition-colors cursor-pointer"
+              >
+                <div className="text-xs font-bold text-slate-800 dark:text-white line-clamp-1">{ann.title}</div>
+                <div className="text-[10px] text-slate-400 mt-0.5">{ann.publishedDate} • {ann.category}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* 3. Side-by-Side Equal-Height Row: Assignments & Daily Timetable */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        {/* Left Column: Assignments */}
+        <div className="flex flex-col [&>*]:flex-1">
           {homeworkSection}
+        </div>
 
-          {/* Live Schedule with 'Live Now' Badge */}
-          <div className="bg-white/90 dark:bg-[#121F2F]/90 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-[#1E3146] shadow-sm transition-all duration-200 hover:shadow-md">
+        {/* Right Column: Daily Timetable */}
+        <div className="bg-white dark:bg-[#1A1114] rounded-3xl p-5 sm:p-6 border border-rose-100/80 dark:border-[#2E1A20] shadow-xs flex flex-col justify-between transition-all duration-200 hover:shadow-md">
             <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100 dark:border-white/10">
               <div className="flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-amber-500" />
-                <h3 className="font-extrabold text-base text-[#002B66] dark:text-white m-0">
+                <h3 className="font-extrabold text-base text-[#6B1D2F] dark:text-white m-0">
                   Daily Timetable (Thursday)
                 </h3>
               </div>
@@ -1208,7 +1317,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
                     className={`p-3.5 rounded-xl border transition-all flex items-center justify-between ${
                       slot.status === 'Live Now'
                         ? 'bg-blue-50/90 dark:bg-blue-950/40 border-blue-400 ring-2 ring-blue-400/20 shadow-xs'
-                        : 'bg-slate-50/70 dark:bg-[#0B1A2C]/60 border-slate-200/80 dark:border-[#1E3146]'
+                        : 'bg-slate-50/70 dark:bg-[#0B1A2C]/60 border-slate-200/80 dark:border-[#2E1A20]'
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -1221,7 +1330,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
                       </span>
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-xs sm:text-sm text-[#002B66] dark:text-white">{slot.subject}</span>
+                          <span className="font-bold text-xs sm:text-sm text-[#6B1D2F] dark:text-white">{slot.subject}</span>
                           {slot.status === 'Live Now' && (
                             <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-500 text-white animate-pulse">
                               Live Now
@@ -1237,46 +1346,6 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
               ))}
             </div>
           </div>
-        </div>
-
-        {/* Right Column (5 cols): Report Card, Fee & Circulars */}
-        <div className="lg:col-span-5 space-y-6">
-          
-          {/* Published Report Card with Term Selector & Export */}
-          {reportCardSection}
-
-          {/* ======================================================== */}
-          {/* UNIQUE MODERN NEO-BANKING FEE CARD & PAYMENT GATEWAY     */}
-          {/* ======================================================== */}
-          {feesSection}
-
-          {/* School Alerts & Circulars */}
-          <div className="bg-white/90 dark:bg-[#121F2F]/90 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-[#1E3146] shadow-sm">
-            <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100 dark:border-white/10">
-              <div className="flex items-center gap-2">
-                <Bell className="w-5 h-5 text-amber-500" />
-                <h3 className="font-extrabold text-base text-[#002B66] dark:text-white m-0">
-                  School Alerts & Circulars
-                </h3>
-              </div>
-            </div>
-
-            <div className="space-y-2.5">
-              {announcements.slice(0, 3).map((ann) => (
-                <div key={ann.id} className="p-3.5 rounded-xl bg-slate-50/70 dark:bg-[#0B1A2C]/60 border border-slate-200/80 dark:border-[#1E3146] hover:border-amber-400/50 transition-all">
-                  <div className="flex items-center justify-between text-[10px] mb-1">
-                    <span className="px-2 py-0.5 rounded font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-                      {ann.category}
-                    </span>
-                    <span className="text-slate-400 font-mono">{ann.publishedDate}</span>
-                  </div>
-                  <div className="font-bold text-xs text-[#002B66] dark:text-white">{ann.title}</div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">{ann.content}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
       </div>
 
       {/* ======================================================== */}
@@ -1290,12 +1359,12 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
             <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50 rounded-t-3xl">
               <div className="flex items-center gap-2">
                 <Award className="w-5 h-5 text-purple-600" />
-                <span className="font-extrabold text-base text-[#002B66]">Official CBSE Progress Report Card</span>
+                <span className="font-extrabold text-base text-[#6B1D2F]">Official CBSE Progress Report Card</span>
               </div>
               <div className="flex items-center gap-2">
                 <button 
                   onClick={handlePrintMarksheet}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#002B66] text-white hover:bg-[#00204d] transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#6B1D2F] text-white hover:bg-[#00204d] transition-colors cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Print</span>
@@ -1326,7 +1395,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
                   alt="School Emblem" 
                   className="w-16 h-16 mx-auto rounded-full object-contain mb-2"
                 />
-                <h2 className="text-lg sm:text-xl font-black text-[#002B66] uppercase tracking-tight m-0">
+                <h2 className="text-lg sm:text-xl font-black text-[#6B1D2F] uppercase tracking-tight m-0">
                   {studentInfo.schoolName}
                 </h2>
                 <div className="text-xs text-amber-700 font-serif font-bold">
@@ -1378,7 +1447,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
               {/* Subject Marks Table */}
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border border-slate-200">
-                  <thead className="bg-[#002B66] text-white">
+                  <thead className="bg-[#6B1D2F] text-white">
                     <tr>
                       <th className="p-2.5">#</th>
                       <th className="p-2.5">Subject</th>
@@ -1467,12 +1536,12 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
             <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50 rounded-t-3xl">
               <div className="flex items-center gap-2">
                 <CreditCard className="w-5 h-5 text-emerald-600" />
-                <span className="font-extrabold text-base text-[#002B66]">Official Fee Payment Receipt</span>
+                <span className="font-extrabold text-base text-[#6B1D2F]">Official Fee Payment Receipt</span>
               </div>
               <div className="flex items-center gap-2">
                 <button 
                   onClick={() => window.print()}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#002B66] text-white hover:bg-[#00204d] transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#6B1D2F] text-white hover:bg-[#00204d] transition-colors cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Print</span>
@@ -1489,7 +1558,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
             <div className="p-6 space-y-5">
               
               <div className="text-center pb-3 border-b border-slate-200">
-                <h3 className="font-black text-base text-[#002B66] uppercase m-0">
+                <h3 className="font-black text-base text-[#6B1D2F] uppercase m-0">
                   {studentInfo.schoolName}
                 </h3>
                 <div className="text-[11px] text-slate-500 font-mono mt-0.5">
@@ -1531,7 +1600,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
                   <span className="font-bold">₹ 4,000</span>
                 </div>
                 <div className="flex justify-between py-2 text-sm font-black border-t-2 border-slate-900">
-                  <span className="text-[#002B66]">Total Amount Paid:</span>
+                  <span className="text-[#6B1D2F]">Total Amount Paid:</span>
                   <span className="text-emerald-700">₹ 24,500</span>
                 </div>
                 <div className="flex justify-between py-1 text-xs text-rose-600 font-bold">
@@ -1556,16 +1625,16 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
       {/* ======================================================== */}
       {showPaymentModal && (
         <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-[#0E1E31] text-slate-900 dark:text-white rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-white/10">
+          <div className="bg-white dark:bg-[#1A1114] text-slate-900 dark:text-white rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-white/10">
             
             {/* Modal Header */}
             <div className="p-5 border-b border-slate-100 dark:border-white/10 flex items-center justify-between bg-slate-50 dark:bg-[#122236] rounded-t-3xl">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-[#002B66] text-white flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-[#6B1D2F] text-white flex items-center justify-center">
                   <CreditCard className="w-4 h-4 text-amber-400" />
                 </div>
                 <div>
-                  <h4 className="font-extrabold text-sm text-[#002B66] dark:text-white m-0">
+                  <h4 className="font-extrabold text-sm text-[#6B1D2F] dark:text-white m-0">
                     <span className="font-vidyasetu text-base font-bold">Vidyasetu</span> Instant Pay
                   </h4>
                   <div className="text-[10px] text-slate-400">256-bit SSL Secure Payment Gateway</div>
@@ -1601,7 +1670,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
                         setShowPaymentModal(false);
                         setShowFeeReceiptModal(true);
                       }}
-                      className="flex-1 py-2.5 rounded-xl bg-[#002B66] text-white text-xs font-bold hover:bg-[#001D45] transition-all cursor-pointer"
+                      className="flex-1 py-2.5 rounded-xl bg-[#6B1D2F] text-white text-xs font-bold hover:bg-[#6B1D2F] transition-all cursor-pointer"
                     >
                       View Receipt
                     </button>
@@ -1619,7 +1688,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
                   <div className="p-4 rounded-2xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-900/40 flex items-center justify-between">
                     <div>
                       <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">Total Due (Term 3)</span>
-                      <span className="text-2xl font-black text-[#002B66] dark:text-white">₹12,000.00</span>
+                      <span className="text-2xl font-black text-[#6B1D2F] dark:text-white">₹12,000.00</span>
                     </div>
                     <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 text-[10px] font-bold">
                       Verified Invoice
@@ -1632,7 +1701,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
                       onClick={() => setPaymentMethod('upi')}
                       className={`flex-1 py-2 rounded-lg transition-all ${
                         paymentMethod === 'upi'
-                          ? 'bg-white dark:bg-[#122236] text-[#002B66] dark:text-white shadow-xs font-black'
+                          ? 'bg-white dark:bg-[#122236] text-[#6B1D2F] dark:text-white shadow-xs font-black'
                           : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -1642,7 +1711,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
                       onClick={() => setPaymentMethod('card')}
                       className={`flex-1 py-2 rounded-lg transition-all ${
                         paymentMethod === 'card'
-                          ? 'bg-white dark:bg-[#122236] text-[#002B66] dark:text-white shadow-xs font-black'
+                          ? 'bg-white dark:bg-[#122236] text-[#6B1D2F] dark:text-white shadow-xs font-black'
                           : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -1652,7 +1721,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
                       onClick={() => setPaymentMethod('netbanking')}
                       className={`flex-1 py-2 rounded-lg transition-all ${
                         paymentMethod === 'netbanking'
-                          ? 'bg-white dark:bg-[#122236] text-[#002B66] dark:text-white shadow-xs font-black'
+                          ? 'bg-white dark:bg-[#122236] text-[#6B1D2F] dark:text-white shadow-xs font-black'
                           : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -1749,7 +1818,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
                         setIsFeePaidSuccess(true);
                       }, 1200);
                     }}
-                    className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition-all active:scale-98 cursor-pointer"
+                    className="w-full py-3.5 rounded-2xl bg-[#6B1D2F] hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition-all active:scale-98 cursor-pointer"
                   >
                     {isPaymentProcessing ? (
                       <>
@@ -1782,6 +1851,75 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialSecti
         isOpen={showInstallmentModal}
         onClose={() => setShowInstallmentModal(false)}
       />
+
+      {/* Assignment Submission Modal */}
+      {submittingHwId && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <form
+            onSubmit={handleConfirmHomeworkSubmit}
+            className="bg-white dark:bg-[#1A1114] border border-rose-100 dark:border-[#2E1A20] rounded-3xl w-full max-w-md p-6 shadow-2xl space-y-5"
+          >
+            <div className="flex items-center justify-between pb-3 border-b border-rose-100/70 dark:border-white/10">
+              <div>
+                <h3 className="text-base font-black text-slate-900 dark:text-white m-0">Submit Assignment</h3>
+                <p className="text-xs text-slate-400 mt-0.5">Attach your PDF/document and optional notes for your teacher.</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSubmittingHwId(null)}
+                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <label className="block border-2 border-dashed border-rose-200 dark:border-[#2E1A20] rounded-2xl p-5 text-center cursor-pointer hover:border-[#6B1D2F] transition-colors bg-[#FAF7F5] dark:bg-white/5">
+              <input
+                type="file"
+                accept=".pdf,.doc,.docx,.jpg,.png"
+                onChange={(e) => setSubmissionFile(e.target.files?.[0] || null)}
+                className="hidden"
+              />
+              <FileText className="w-7 h-7 text-[#6B1D2F] dark:text-rose-400 mx-auto mb-2" />
+              <div className="text-xs font-bold text-slate-800 dark:text-white">
+                {submissionFile ? submissionFile.name : 'Click to attach PDF, DOCX, or Image'}
+              </div>
+              <div className="text-[11px] text-slate-400 mt-0.5">
+                {submissionFile ? `${(submissionFile.size / 1024).toFixed(1)} KB` : 'Max file size 10 MB'}
+              </div>
+            </label>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">
+                Submission Notes (Optional)
+              </label>
+              <textarea
+                rows={3}
+                value={submissionNote}
+                onChange={(e) => setSubmissionNote(e.target.value)}
+                placeholder="Add any comments or answers for your teacher..."
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F5] dark:bg-white/5 border border-rose-100 dark:border-[#2E1A20] text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#6B1D2F]"
+              />
+            </div>
+
+            <div className="flex items-center justify-end gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => setSubmittingHwId(null)}
+                className="px-4 py-2.5 rounded-xl border border-rose-200 dark:border-[#2E1A20] text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-5 py-2.5 rounded-xl bg-[#6B1D2F] hover:bg-[#541524] text-white text-xs font-bold shadow-sm cursor-pointer"
+              >
+                Submit Assignment
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 };

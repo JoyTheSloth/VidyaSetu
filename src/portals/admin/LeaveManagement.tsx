@@ -64,9 +64,9 @@ export const LeaveManagement: React.FC = () => {
   };
 
   const StatTile: React.FC<{ label: string; value: number; accent: string }> = ({ label, value, accent }) => (
-    <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
+    <div className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
       <div className={`text-xs font-semibold ${accent} uppercase tracking-wider`}>{label}</div>
-      <div className="text-2xl font-bold text-[#17324D] dark:text-white mt-1">{value}</div>
+      <div className="text-2xl font-bold text-[#6B1D2F] dark:text-white mt-1">{value}</div>
     </div>
   );
 
@@ -75,14 +75,14 @@ export const LeaveManagement: React.FC = () => {
       {/* Header */}
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-[#17324D] dark:text-white m-0">Leave Management</h2>
+          <h2 className="text-xl font-bold text-[#6B1D2F] dark:text-white m-0">Leave Management</h2>
           <p className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">
             Review, approve or reject staff leave applications • {counts.All} total applications
           </p>
         </div>
-        <div className="hidden sm:flex items-center gap-2 text-xs text-[#687789] dark:text-slate-400 bg-white dark:bg-[#121F2F] border border-[#E3EAF0] dark:border-white/10 rounded-lg px-3 py-2 shadow-xs">
+        <div className="hidden sm:flex items-center gap-2 text-xs text-[#687789] dark:text-slate-400 bg-white dark:bg-[#1A1114] border border-[#E3EAF0] dark:border-white/10 rounded-lg px-3 py-2 shadow-xs">
           <FileText className="w-4 h-4 text-[#159D96]" />
-          Reviewing as <span className="font-semibold text-[#17324D] dark:text-white">{currentUser.name}</span>
+          Reviewing as <span className="font-semibold text-[#6B1D2F] dark:text-white">{currentUser.name}</span>
         </div>
       </div>
 
@@ -95,7 +95,7 @@ export const LeaveManagement: React.FC = () => {
       </div>
 
       {/* Filter tabs + search */}
-      <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-4 shadow-xs flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+      <div className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-4 shadow-xs flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
         <div className="flex items-center gap-1 flex-wrap">
           {TABS.map(t => {
             const active = filter === t;
@@ -131,7 +131,7 @@ export const LeaveManagement: React.FC = () => {
 
       {/* Applications list */}
       {filtered.length === 0 ? (
-        <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-10 text-center shadow-xs">
+        <div className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-10 text-center shadow-xs">
           <Inbox className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto mb-2" />
           <p className="text-sm text-[#687789] dark:text-slate-400 m-0">No leave applications in this view.</p>
         </div>
@@ -140,12 +140,12 @@ export const LeaveManagement: React.FC = () => {
           {filtered.map(l => {
             const pending = l.status === 'Pending';
             return (
-              <div key={l.id} className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
+              <div key={l.id} className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
                 <div className="flex flex-col lg:flex-row gap-3 lg:items-start lg:justify-between">
                   {/* Details */}
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-base font-bold text-[#17324D] dark:text-white">{l.staffName}</span>
+                      <span className="text-base font-bold text-[#6B1D2F] dark:text-white">{l.staffName}</span>
                       <span className={`px-2 py-0.5 text-[10px] font-bold rounded border ${TYPE_PILL[l.leaveType] || TYPE_PILL.Other}`}>
                         {l.leaveType} Leave
                       </span>
@@ -156,7 +156,7 @@ export const LeaveManagement: React.FC = () => {
                     </div>
                     <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-xs text-[#687789] dark:text-slate-400">
                       <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> {l.fromDate} → {l.toDate}</span>
-                      <span><b className="text-[#17324D] dark:text-white">{l.days}</b> {l.days === 1 ? 'day' : 'days'}</span>
+                      <span><b className="text-[#6B1D2F] dark:text-white">{l.days}</b> {l.days === 1 ? 'day' : 'days'}</span>
                       <span>Applied: {l.appliedDate}</span>
                     </div>
                     {l.reason && (
@@ -215,20 +215,20 @@ export const LeaveManagement: React.FC = () => {
       {/* Reject modal with optional note */}
       {rejectTarget && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#121F2F] rounded-xl shadow-xl w-full max-w-lg border border-[#E3EAF0] dark:border-white/10 overflow-hidden">
+          <div className="bg-white dark:bg-[#1A1114] rounded-xl shadow-xl w-full max-w-lg border border-[#E3EAF0] dark:border-white/10 overflow-hidden">
             <div className="p-5 border-b border-[#E3EAF0] dark:border-white/10 bg-[#F7F9FC] dark:bg-[#0B1A2C] flex items-center justify-between">
-              <h3 className="font-bold text-base text-[#17324D] dark:text-white m-0">Reject Leave Application</h3>
+              <h3 className="font-bold text-base text-[#6B1D2F] dark:text-white m-0">Reject Leave Application</h3>
               <button onClick={() => setRejectTarget(null)} className="text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 cursor-pointer" aria-label="Close">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <div className="p-5 space-y-4">
               <p className="text-sm text-[#687789] dark:text-slate-400 m-0">
-                Reject <b className="text-[#17324D] dark:text-white">{rejectTarget.staffName}</b>'s{' '}
+                Reject <b className="text-[#6B1D2F] dark:text-white">{rejectTarget.staffName}</b>'s{' '}
                 {rejectTarget.leaveType.toLowerCase()} leave ({rejectTarget.fromDate} → {rejectTarget.toDate}).
               </p>
               <div>
-                <label className="text-xs font-semibold text-[#17324D] dark:text-white block mb-1">Reason / note (optional)</label>
+                <label className="text-xs font-semibold text-[#6B1D2F] dark:text-white block mb-1">Reason / note (optional)</label>
                 <textarea
                   value={rejectNote}
                   onChange={(e) => setRejectNote(e.target.value)}

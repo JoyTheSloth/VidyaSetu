@@ -39,7 +39,7 @@ export const AnnouncementsView: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-xl font-bold text-[#17324D] dark:text-white m-0">Institutional Notices & Circulars</h2>
+          <h2 className="text-xl font-bold text-[#6B1D2F] dark:text-white m-0">Institutional Notices & Circulars</h2>
           <p className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">Publish circulars targeted to staff, parents, or specific grades</p>
         </div>
         {currentUser.role === 'ADMIN' && (
@@ -55,7 +55,7 @@ export const AnnouncementsView: React.FC = () => {
 
       <div className="space-y-4">
         {announcements.map((ann) => (
-          <div key={ann.id} className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs relative">
+          <div key={ann.id} className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs relative">
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold px-2 py-0.5 rounded bg-teal-50 text-[#159D96] border border-teal-200">
@@ -79,7 +79,7 @@ export const AnnouncementsView: React.FC = () => {
               </div>
             </div>
 
-            <h3 className="font-bold text-base text-[#17324D] dark:text-white m-0 flex items-center gap-2">
+            <h3 className="font-bold text-base text-[#6B1D2F] dark:text-white m-0 flex items-center gap-2">
               {ann.title}
               {ann.isPinned && <Pin className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />}
             </h3>
@@ -96,9 +96,9 @@ export const AnnouncementsView: React.FC = () => {
 
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#121F2F] rounded-xl shadow-xl w-full max-w-lg border border-[#E3EAF0] dark:border-white/10 overflow-hidden">
+          <div className="bg-white dark:bg-[#1A1114] rounded-xl shadow-xl w-full max-w-lg border border-[#E3EAF0] dark:border-white/10 overflow-hidden">
             <div className="p-5 border-b border-[#E3EAF0] flex items-center justify-between bg-[#F7F9FC] dark:bg-[#0E1A29]">
-              <h3 className="font-bold text-base text-[#17324D] dark:text-white m-0">Publish New Notice</h3>
+              <h3 className="font-bold text-base text-[#6B1D2F] dark:text-white m-0">Publish New Notice</h3>
               <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300">
                 <X className="w-5 h-5" />
               </button>

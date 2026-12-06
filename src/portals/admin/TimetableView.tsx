@@ -27,7 +27,7 @@ const inputCls =
   'w-full px-3 py-2 text-sm border border-[#E3EAF0] rounded-lg focus:outline-hidden focus:border-[#159D96] dark:bg-[#0B1826] dark:border-white/10 dark:text-slate-100';
 
 const cardCls =
-  'bg-white rounded-xl border border-[#E3EAF0] p-5 shadow-xs dark:bg-[#121F2F] dark:border-white/10';
+  'bg-white rounded-xl border border-[#E3EAF0] p-5 shadow-xs dark:bg-[#1A1114] dark:border-white/10';
 
 const primaryBtnCls =
   'px-4 py-2 bg-[#159D96] hover:bg-[#11847e] text-white rounded-lg text-sm font-semibold cursor-pointer';
@@ -262,7 +262,7 @@ export const TimetableView: React.FC<{ role?: 'ADMIN' | 'TEACHER' | 'STUDENT' }>
         className="bg-[#F7F9FC] rounded-lg border border-[#E3EAF0] p-3 text-left dark:bg-[#0B1826] dark:border-white/10"
       >
         <div className="flex items-start justify-between gap-2">
-          <p className="text-sm font-bold text-[#17324D] m-0 dark:text-slate-100">
+          <p className="text-sm font-bold text-[#6B1D2F] m-0 dark:text-slate-100">
             {slot.subject}
           </p>
           {conflicted && <ConflictBadge />}
@@ -311,17 +311,56 @@ export const TimetableView: React.FC<{ role?: 'ADMIN' | 'TEACHER' | 'STUDENT' }>
       filteredSlots.filter((t) => t.day === day && t.period === period);
 
     return (
-      <div className="overflow-x-auto">
+      <>
+        {/* Mobile Compact Card List (Desktop Untouched) */}
+        <div className="md:hidden space-y-4">
+          {DAYS.map((day) => {
+            const dayPeriods = periods.flatMap((p) =>
+              cellSlots(day, p).map((slot) => ({ ...slot, periodNum: p }))
+            );
+            if (dayPeriods.length === 0) return null;
+            return (
+              <div key={day} className="space-y-2">
+                <div className="text-xs font-black text-[#6B1D2F] dark:text-rose-300 uppercase tracking-wider px-1">
+                  {day}
+                </div>
+                <div className="space-y-2">
+                  {dayPeriods.map((slot) => (
+                    <div
+                      key={slot.id}
+                      className="p-3 rounded-2xl bg-white dark:bg-[#1A1114] border border-rose-100/80 dark:border-[#2E1A20] shadow-2xs flex items-center justify-between gap-3"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                          {slot.subject}
+                        </div>
+                        <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                          {slot.teacherName} • {slot.room}
+                        </div>
+                      </div>
+                      <span className="px-2.5 py-1 rounded-xl bg-[#6B1D2F]/10 text-[#6B1D2F] dark:bg-rose-950/50 dark:text-rose-300 text-[10px] font-bold shrink-0">
+                        P{slot.periodNum}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop Table (Completely Untouched) */}
+        <div className="hidden md:block overflow-x-auto">
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr>
-              <th className="p-2 text-left text-xs font-bold text-[#17324D] border border-[#E3EAF0] bg-[#F7F9FC] w-24 dark:text-slate-100 dark:bg-[#0B1826] dark:border-white/10">
+              <th className="p-2 text-left text-xs font-bold text-[#6B1D2F] border border-[#E3EAF0] bg-[#F7F9FC] w-24 dark:text-slate-100 dark:bg-[#0B1826] dark:border-white/10">
                 Period
               </th>
               {DAYS.map((d) => (
                 <th
                   key={d}
-                  className="p-2 text-left text-xs font-bold text-[#17324D] border border-[#E3EAF0] bg-[#F7F9FC] dark:text-slate-100 dark:bg-[#0B1826] dark:border-white/10"
+                  className="p-2 text-left text-xs font-bold text-[#6B1D2F] border border-[#E3EAF0] bg-[#F7F9FC] dark:text-slate-100 dark:bg-[#0B1826] dark:border-white/10"
                 >
                   {d.slice(0, 3)}
                 </th>
@@ -355,7 +394,8 @@ export const TimetableView: React.FC<{ role?: 'ADMIN' | 'TEACHER' | 'STUDENT' }>
             ))}
           </tbody>
         </table>
-      </div>
+        </div>
+      </>
     );
   };
 
@@ -399,7 +439,7 @@ export const TimetableView: React.FC<{ role?: 'ADMIN' | 'TEACHER' | 'STUDENT' }>
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <h3 className="font-bold text-base text-[#17324D] m-0 dark:text-slate-100">
+                  <h3 className="font-bold text-base text-[#6B1D2F] m-0 dark:text-slate-100">
                     {slot.subject}
                   </h3>
                   {conflictIds.has(slot.id) && <ConflictBadge />}
@@ -409,7 +449,7 @@ export const TimetableView: React.FC<{ role?: 'ADMIN' | 'TEACHER' | 'STUDENT' }>
                 </p>
                 <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs dark:border-white/10">
                   <span className="text-slate-500 font-medium dark:text-slate-400">Faculty:</span>
-                  <span className="font-semibold text-[#17324D] dark:text-slate-100">
+                  <span className="font-semibold text-[#6B1D2F] dark:text-slate-100">
                     {slot.teacherName}
                   </span>
                 </div>
@@ -528,7 +568,7 @@ export const TimetableView: React.FC<{ role?: 'ADMIN' | 'TEACHER' | 'STUDENT' }>
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-xl font-bold text-[#17324D] m-0 dark:text-slate-100">
+          <h2 className="text-xl font-bold text-[#6B1D2F] m-0 dark:text-slate-100">
             Master Class Timetable &amp; Scheduling
           </h2>
           <p className="text-xs text-[#687789] mt-0.5 dark:text-slate-400">
@@ -557,9 +597,9 @@ export const TimetableView: React.FC<{ role?: 'ADMIN' | 'TEACHER' | 'STUDENT' }>
       {/* Add / Edit Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl shadow-xl w-full max-w-lg border border-[#E3EAF0] dark:bg-[#121F2F] dark:border-white/10">
+          <div className="bg-white rounded-xl shadow-xl w-full max-w-lg border border-[#E3EAF0] dark:bg-[#1A1114] dark:border-white/10">
             <div className="flex items-center justify-between p-5 border-b border-[#E3EAF0] dark:border-white/10">
-              <h3 className="text-lg font-bold text-[#17324D] m-0 dark:text-slate-100">
+              <h3 className="text-lg font-bold text-[#6B1D2F] m-0 dark:text-slate-100">
                 {editingId ? 'Edit Timetable Slot' : 'Add Timetable Slot'}
               </h3>
               <button

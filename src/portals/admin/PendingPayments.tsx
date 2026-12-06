@@ -117,7 +117,7 @@ export const PendingPayments: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-xl font-bold text-[#17324D] dark:text-white m-0">Pending Payments</h2>
+          <h2 className="text-xl font-bold text-[#6B1D2F] dark:text-white m-0">Pending Payments</h2>
           <p className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">
             Unpaid salaries for teaching &amp; non-teaching staff • as of {TODAY.toLocaleDateString('en-IN')}
           </p>
@@ -132,28 +132,28 @@ export const PendingPayments: React.FC = () => {
 
       {/* Top summary */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
+        <div className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
           <div className="flex items-center gap-2 text-xs font-semibold text-[#687789] dark:text-slate-400">
             <Clock className="w-4 h-4 text-amber-500" /> Total Pending
           </div>
-          <div className="text-2xl font-bold text-[#17324D] dark:text-white mt-2">{inr(typeTotals.total.amount)}</div>
+          <div className="text-2xl font-bold text-[#6B1D2F] dark:text-white mt-2">{inr(typeTotals.total.amount)}</div>
           <div className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">{typeTotals.total.count} records</div>
         </div>
-        <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
+        <div className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
           <div className="flex items-center gap-2 text-xs font-semibold text-[#687789] dark:text-slate-400">
             <Users className="w-4 h-4 text-[#159D96]" /> Teaching
           </div>
-          <div className="text-2xl font-bold text-[#17324D] dark:text-white mt-2">{inr(typeTotals.teaching.amount)}</div>
+          <div className="text-2xl font-bold text-[#6B1D2F] dark:text-white mt-2">{inr(typeTotals.teaching.amount)}</div>
           <div className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">{typeTotals.teaching.count} staff</div>
         </div>
-        <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
+        <div className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
           <div className="flex items-center gap-2 text-xs font-semibold text-[#687789] dark:text-slate-400">
             <Building2 className="w-4 h-4 text-sky-500" /> Non-Teaching
           </div>
-          <div className="text-2xl font-bold text-[#17324D] dark:text-white mt-2">{inr(typeTotals.nonTeaching.amount)}</div>
+          <div className="text-2xl font-bold text-[#6B1D2F] dark:text-white mt-2">{inr(typeTotals.nonTeaching.amount)}</div>
           <div className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">{typeTotals.nonTeaching.count} staff</div>
         </div>
-        <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
+        <div className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
           <div className="flex items-center gap-2 text-xs font-semibold text-[#687789] dark:text-slate-400">
             <AlertTriangle className="w-4 h-4 text-rose-500" /> Overdue
           </div>
@@ -163,7 +163,7 @@ export const PendingPayments: React.FC = () => {
       </div>
 
       {/* Controls */}
-      <div className="bg-white dark:bg-[#121F2F] p-4 rounded-xl border border-[#E3EAF0] dark:border-white/10 shadow-xs flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+      <div className="bg-white dark:bg-[#1A1114] p-4 rounded-xl border border-[#E3EAF0] dark:border-white/10 shadow-xs flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
           <span className="text-xs font-semibold text-[#687789] dark:text-slate-400">Staff type:</span>
           <select
@@ -176,7 +176,7 @@ export const PendingPayments: React.FC = () => {
             <option value="Non-Teaching">Non-Teaching</option>
           </select>
         </div>
-        <label className="flex items-center gap-2 text-sm text-[#17324D] dark:text-slate-200 cursor-pointer">
+        <label className="flex items-center gap-2 text-sm text-[#6B1D2F] dark:text-slate-200 cursor-pointer">
           <input
             type="checkbox"
             checked={sortByDue}
@@ -189,17 +189,17 @@ export const PendingPayments: React.FC = () => {
 
       {/* Grouped aggregate */}
       {groups.length > 0 && (
-        <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
-          <h3 className="text-sm font-bold text-[#17324D] dark:text-white m-0">Department / Type-wise Dues</h3>
+        <div className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
+          <h3 className="text-sm font-bold text-[#6B1D2F] dark:text-white m-0">Department / Type-wise Dues</h3>
           <p className="text-xs text-[#687789] dark:text-slate-400 mt-0.5 mb-4">Grouped aggregate of outstanding salary payable</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {groups.map((g) => (
               <div key={g.key} className="border border-[#E3EAF0] dark:border-white/10 rounded-lg p-4 bg-[#F7F9FC] dark:bg-white/5">
                 <div className="text-xs font-semibold text-[#687789] dark:text-slate-400">{g.type}</div>
-                <div className="text-sm font-bold text-[#17324D] dark:text-white">{g.department}</div>
+                <div className="text-sm font-bold text-[#6B1D2F] dark:text-white">{g.department}</div>
                 <div className="mt-2 flex items-end justify-between">
                   <div>
-                    <div className="text-lg font-bold text-[#17324D] dark:text-white">{inr(g.amount)}</div>
+                    <div className="text-lg font-bold text-[#6B1D2F] dark:text-white">{inr(g.amount)}</div>
                     <div className="text-[11px] text-[#687789] dark:text-slate-400">{g.count} staff</div>
                   </div>
                   {g.overdue > 0 && (
@@ -215,9 +215,9 @@ export const PendingPayments: React.FC = () => {
       )}
 
       {/* Individual unpaid list */}
-      <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 shadow-xs overflow-hidden">
+      <div className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 shadow-xs overflow-hidden">
         <div className="px-5 py-4 border-b border-[#E3EAF0] dark:border-white/10">
-          <h3 className="text-sm font-bold text-[#17324D] dark:text-white m-0">Individual Pending Dues</h3>
+          <h3 className="text-sm font-bold text-[#6B1D2F] dark:text-white m-0">Individual Pending Dues</h3>
           <p className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">Staff-level breakdown with due-date tracking</p>
         </div>
         <div className="overflow-x-auto">
@@ -239,12 +239,12 @@ export const PendingPayments: React.FC = () => {
                 return (
                   <tr key={p.id} className="hover:bg-slate-50/70 dark:hover:bg-white/5 transition-colors">
                     <td className="px-4 py-3.5">
-                      <div className="font-semibold text-[#17324D] dark:text-white">{p.staffName}</div>
+                      <div className="font-semibold text-[#6B1D2F] dark:text-white">{p.staffName}</div>
                       <div className="text-[11px] text-[#687789] dark:text-slate-400">{p.employeeId} • {p.designation}</div>
                     </td>
                     <td className="px-4 py-3.5 text-xs text-slate-600 dark:text-slate-300">{p.employeeType}</td>
                     <td className="px-4 py-3.5 text-slate-700 dark:text-slate-300">{p.department}</td>
-                    <td className="px-4 py-3.5 text-right font-semibold text-[#17324D] dark:text-white">{inr(p.netSalary)}</td>
+                    <td className="px-4 py-3.5 text-right font-semibold text-[#6B1D2F] dark:text-white">{inr(p.netSalary)}</td>
                     <td className="px-4 py-3.5 font-mono text-xs text-slate-600 dark:text-slate-300">{p.dueDate}</td>
                     <td className="px-4 py-3.5">
                       {dod > 0 ? (
@@ -281,16 +281,16 @@ export const PendingPayments: React.FC = () => {
       </div>
 
       {/* Payment history */}
-      <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 shadow-xs overflow-hidden">
+      <div className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 shadow-xs overflow-hidden">
         <div className="px-5 py-4 border-b border-[#E3EAF0] dark:border-white/10 flex items-center gap-2">
           <History className="w-4 h-4 text-[#159D96]" />
-          <h3 className="text-sm font-bold text-[#17324D] dark:text-white m-0">Recent Payment History</h3>
+          <h3 className="text-sm font-bold text-[#6B1D2F] dark:text-white m-0">Recent Payment History</h3>
         </div>
         <div className="divide-y divide-[#E3EAF0] dark:divide-white/10">
           {history.map((p) => (
             <div key={p.id} className="px-5 py-3 flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <div className="font-semibold text-[#17324D] dark:text-white text-sm truncate">{p.staffName}</div>
+                <div className="font-semibold text-[#6B1D2F] dark:text-white text-sm truncate">{p.staffName}</div>
                 <div className="text-[11px] text-[#687789] dark:text-slate-400">{p.month} {p.year} • {p.department}</div>
               </div>
               <div className="text-right shrink-0">
@@ -308,9 +308,9 @@ export const PendingPayments: React.FC = () => {
       {/* Pay modal */}
       {payTarget && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#121F2F] rounded-xl shadow-xl w-full max-w-lg border border-[#E3EAF0] dark:border-white/10 overflow-hidden">
+          <div className="bg-white dark:bg-[#1A1114] rounded-xl shadow-xl w-full max-w-lg border border-[#E3EAF0] dark:border-white/10 overflow-hidden">
             <div className="p-5 border-b border-[#E3EAF0] dark:border-white/10 flex items-center justify-between bg-[#F7F9FC] dark:bg-white/5">
-              <h3 className="font-bold text-base text-[#17324D] dark:text-white m-0">Record Payment — {payTarget.staffName}</h3>
+              <h3 className="font-bold text-base text-[#6B1D2F] dark:text-white m-0">Record Payment — {payTarget.staffName}</h3>
               <button onClick={() => setPayTarget(null)} className="text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 cursor-pointer">
                 <X className="w-5 h-5" />
               </button>

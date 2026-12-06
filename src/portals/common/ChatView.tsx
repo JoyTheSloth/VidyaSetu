@@ -129,7 +129,7 @@ export const ChatView: React.FC = () => {
           <MessageSquare className="w-5 h-5" />
         </div>
         <div>
-          <h2 className="text-xl font-bold text-[#17324D] dark:text-white m-0">Messages</h2>
+          <h2 className="text-xl font-bold text-[#6B1D2F] dark:text-white m-0">Messages</h2>
           <p className="text-xs text-[#687789] m-0">
             Chats between teachers, students and administrators
           </p>
@@ -137,7 +137,7 @@ export const ChatView: React.FC = () => {
       </div>
 
       {/* Two-pane card */}
-      <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 overflow-hidden grid grid-cols-1 md:grid-cols-[340px_1fr] h-[70vh] min-h-[480px]">
+      <div className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 overflow-hidden grid grid-cols-1 md:grid-cols-[340px_1fr] h-[70vh] min-h-[480px]">
         {/* Left pane: conversation list */}
         <div
           className={`flex-col min-w-0 border-[#E3EAF0] dark:border-white/10 md:border-r ${
@@ -153,7 +153,7 @@ export const ChatView: React.FC = () => {
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Search conversations…"
-                className="w-full pl-9 pr-3 py-2 text-sm border border-[#E3EAF0] rounded-lg focus:outline-hidden focus:border-[#159D96] bg-white dark:bg-[#0B1A2C] text-[#17324D] dark:text-white placeholder:text-[#687789] dark:border-white/10"
+                className="w-full pl-9 pr-3 py-2 text-sm border border-[#E3EAF0] rounded-lg focus:outline-hidden focus:border-[#159D96] bg-white dark:bg-[#0B1A2C] text-[#6B1D2F] dark:text-white placeholder:text-[#687789] dark:border-white/10"
               />
             </div>
           </div>
@@ -182,12 +182,12 @@ export const ChatView: React.FC = () => {
                         : 'hover:bg-[#F7F9FC] dark:hover:bg-white/5'
                     }`}
                   >
-                    <div className="w-10 h-10 rounded-full bg-[#17324D] text-white flex items-center justify-center text-sm font-bold shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-[#6B1D2F] text-white flex items-center justify-center text-sm font-bold shrink-0">
                       {getInitials(name)}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-bold text-[#17324D] dark:text-white truncate">
+                        <span className="text-sm font-bold text-[#6B1D2F] dark:text-white truncate">
                           {name}
                         </span>
                         {last && (
@@ -227,7 +227,7 @@ export const ChatView: React.FC = () => {
               <div className="w-14 h-14 rounded-2xl bg-[#159D96]/10 text-[#159D96] flex items-center justify-center">
                 <MessageSquare className="w-7 h-7" />
               </div>
-              <h3 className="text-xl font-bold text-[#17324D] dark:text-white m-0">
+              <h3 className="text-xl font-bold text-[#6B1D2F] dark:text-white m-0">
                 Select a conversation
               </h3>
               <p className="text-xs text-[#687789] max-w-xs m-0">
@@ -240,16 +240,16 @@ export const ChatView: React.FC = () => {
               <div className="flex items-center gap-3 p-3 border-b border-[#E3EAF0] dark:border-white/10">
                 <button
                   onClick={handleBack}
-                  className="hidden p-2 -ml-1 rounded-lg text-[#17324D] dark:text-white hover:bg-[#F7F9FC] dark:hover:bg-white/5 cursor-pointer"
+                  className="md:hidden p-2 -ml-1 rounded-lg text-[#6B1D2F] dark:text-white hover:bg-[#F7F9FC] dark:hover:bg-white/5 cursor-pointer"
                   aria-label="Back to conversations"
                 >
                   <ArrowLeft className="w-5 h-5" />
                 </button>
-                <div className="w-9 h-9 rounded-full bg-[#17324D] text-white flex items-center justify-center text-xs font-bold shrink-0">
+                <div className="w-9 h-9 rounded-full bg-[#6B1D2F] text-white flex items-center justify-center text-xs font-bold shrink-0">
                   {getInitials(otherParticipantName(activeConversation, currentUser.id))}
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-sm font-bold text-[#17324D] dark:text-white m-0 truncate">
+                  <h3 className="text-sm font-bold text-[#6B1D2F] dark:text-white m-0 truncate">
                     {otherParticipantName(activeConversation, currentUser.id)}
                   </h3>
                   <p className="text-xs text-[#687789] m-0 truncate">
@@ -275,7 +275,7 @@ export const ChatView: React.FC = () => {
                       <React.Fragment key={m.id}>
                         {newDay && (
                           <div className="flex justify-center my-3">
-                            <span className="text-[11px] font-semibold text-[#687789] bg-white dark:bg-[#121F2F] border border-[#E3EAF0] dark:border-white/10 rounded-full px-3 py-1">
+                            <span className="text-[11px] font-semibold text-[#687789] bg-white dark:bg-[#1A1114] border border-[#E3EAF0] dark:border-white/10 rounded-full px-3 py-1">
                               {formatDayDivider(m.timestamp)}
                             </span>
                           </div>
@@ -284,7 +284,7 @@ export const ChatView: React.FC = () => {
                         <div className={`flex items-end gap-2 ${own ? 'flex-row-reverse' : ''} ${sameSenderRun ? 'mt-1' : 'mt-3'}`}>
                           {/* Avatar (only at the start of a sender run) */}
                           {!sameSenderRun && !own ? (
-                            <div className="w-8 h-8 rounded-full bg-[#17324D] text-white flex items-center justify-center text-[11px] font-bold shrink-0">
+                            <div className="w-8 h-8 rounded-full bg-[#6B1D2F] text-white flex items-center justify-center text-[11px] font-bold shrink-0">
                               {getInitials(m.senderName)}
                             </div>
                           ) : !sameSenderRun && own ? (
@@ -305,7 +305,7 @@ export const ChatView: React.FC = () => {
                               className={`px-3.5 py-2 rounded-2xl text-sm break-words ${
                                 own
                                   ? 'bg-[#159D96] text-white rounded-br-sm'
-                                  : 'bg-white text-[#17324D] border border-[#E3EAF0] rounded-bl-sm dark:bg-[#121F2F] dark:text-white dark:border-white/10'
+                                  : 'bg-white text-[#6B1D2F] border border-[#E3EAF0] rounded-bl-sm dark:bg-[#1A1114] dark:text-white dark:border-white/10'
                               }`}
                             >
                               <span className="whitespace-pre-wrap">{m.text}</span>
@@ -328,14 +328,14 @@ export const ChatView: React.FC = () => {
               {/* Composer */}
               <form
                 onSubmit={handleSend}
-                className="flex items-center gap-2 p-3 border-t border-[#E3EAF0] dark:border-white/10 bg-white dark:bg-[#121F2F]"
+                className="flex items-center gap-2 p-3 border-t border-[#E3EAF0] dark:border-white/10 bg-white dark:bg-[#1A1114]"
               >
                 <input
                   type="text"
                   value={draft}
                   onChange={e => setDraft(e.target.value)}
                   placeholder="Type a message…"
-                  className="flex-1 px-3 py-2 text-sm border border-[#E3EAF0] rounded-lg focus:outline-hidden focus:border-[#159D96] bg-white dark:bg-[#0B1A2C] text-[#17324D] dark:text-white placeholder:text-[#687789] dark:border-white/10"
+                  className="flex-1 px-3 py-2 text-sm border border-[#E3EAF0] rounded-lg focus:outline-hidden focus:border-[#159D96] bg-white dark:bg-[#0B1A2C] text-[#6B1D2F] dark:text-white placeholder:text-[#687789] dark:border-white/10"
                 />
                 <button
                   type="submit"

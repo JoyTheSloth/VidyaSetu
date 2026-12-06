@@ -24,18 +24,18 @@ export const ReportCardModal: React.FC<ReportCardModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/70 backdrop-blur-md animate-fade-in overflow-y-auto">
-      <div className="relative w-full max-w-lg bg-white dark:bg-[#0E1E31] rounded-3xl shadow-2xl border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col min-h-[460px] max-h-[92vh]">
+      <div className="relative w-full max-w-lg bg-white dark:bg-[#1A1114] rounded-3xl shadow-2xl border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col min-h-[460px] max-h-[92vh]">
         
         {/* Header Matching Screenshot 05 */}
         <div className="flex items-center justify-between p-4 sm:p-5 border-b border-slate-100 dark:border-white/10">
           <div className="flex items-center gap-3">
             <button
               onClick={onClose}
-              className="hidden md:block p-1.5 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 text-slate-700 dark:text-white transition-all cursor-pointer"
+              className="p-1.5 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 text-slate-700 dark:text-white transition-all cursor-pointer"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
-            <h2 className="text-base sm:text-lg font-extrabold text-[#002B66] dark:text-white m-0">
+            <h2 className="text-base sm:text-lg font-extrabold text-[#6B1D2F] dark:text-white m-0">
               Report Card
             </h2>
           </div>

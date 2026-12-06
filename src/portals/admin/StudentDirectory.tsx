@@ -103,7 +103,7 @@ export const StudentDirectory: React.FC = () => {
       {/* Header with Search and Action */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-xl font-bold text-[#17324D] dark:text-white m-0">Student Directory & Admissions</h2>
+          <h2 className="text-xl font-bold text-[#6B1D2F] dark:text-white m-0">Student Directory & Admissions</h2>
           <p className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">Manage admissions, fee records, sections and active profiles</p>
         </div>
         <div className="flex items-center gap-3">
@@ -138,7 +138,7 @@ export const StudentDirectory: React.FC = () => {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white dark:bg-[#121F2F] p-4 rounded-xl border border-[#E3EAF0] dark:border-white/10 shadow-xs flex flex-col sm:flex-row gap-3 items-center justify-between">
+      <div className="bg-white dark:bg-[#1A1114] p-4 rounded-xl border border-[#E3EAF0] dark:border-white/10 shadow-xs flex flex-col sm:flex-row gap-3 items-center justify-between">
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
@@ -167,7 +167,7 @@ export const StudentDirectory: React.FC = () => {
       </div>
 
       {/* Students Data Table */}
-      <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 shadow-xs overflow-hidden">
+      <div className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="bg-[#F7F9FC] dark:bg-[#0E1A29] text-xs font-semibold text-[#687789] dark:text-slate-400 uppercase border-b border-[#E3EAF0] dark:border-white/10">
@@ -189,7 +189,7 @@ export const StudentDirectory: React.FC = () => {
                     {s.admissionNo}
                   </td>
                   <td className="px-5 py-3.5">
-                    <div className="font-semibold text-[#17324D] dark:text-white">{s.name}</div>
+                    <div className="font-semibold text-[#6B1D2F] dark:text-white">{s.name}</div>
                     <div className="text-[11px] text-[#687789] dark:text-slate-400">{s.gender} • Roll No: {s.rollNo}</div>
                   </td>
                   <td className="px-5 py-3.5 font-medium">
@@ -263,9 +263,9 @@ export const StudentDirectory: React.FC = () => {
       {/* Add / Edit Student Modal */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#121F2F] rounded-xl shadow-xl w-full max-w-lg border border-[#E3EAF0] dark:border-white/10 overflow-hidden">
+          <div className="bg-white dark:bg-[#1A1114] rounded-xl shadow-xl w-full max-w-lg border border-[#E3EAF0] dark:border-white/10 overflow-hidden">
             <div className="p-5 border-b border-[#E3EAF0] flex items-center justify-between bg-[#F7F9FC] dark:bg-[#0E1A29]">
-              <h3 className="font-bold text-base text-[#17324D] dark:text-white m-0">
+              <h3 className="font-bold text-base text-[#6B1D2F] dark:text-white m-0">
                 {editingStudent ? `Edit Student: ${editingStudent.name}` : 'Admit New Student'}
               </h3>
               <button onClick={() => setIsAddModalOpen(false)} className="text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300">

@@ -118,7 +118,7 @@ export const TeacherDirectory: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-xl font-bold text-[#17324D] dark:text-white m-0">Faculty & Staff Directory</h2>
+          <h2 className="text-xl font-bold text-[#6B1D2F] dark:text-white m-0">Faculty & Staff Directory</h2>
           <p className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">Manage teaching staff allocations, subject assignments & profiles</p>
         </div>
         <button
@@ -139,14 +139,14 @@ export const TeacherDirectory: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {teachers.map((t) => (
-          <div key={t.id} className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs hover:border-teal-300 transition-all space-y-4 relative group">
+          <div key={t.id} className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs hover:border-teal-300 transition-all space-y-4 relative group">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center font-bold text-base text-[#159D96]">
                   {t.name.split(' ').map(n => n[0]).slice(0, 2).join('')}
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-[#17324D] dark:text-white m-0">{t.name}</h3>
+                  <h3 className="font-bold text-sm text-[#6B1D2F] dark:text-white m-0">{t.name}</h3>
                   <div className="text-[11px] text-teal-700 font-semibold">{t.designation}</div>
                   <div className="text-[10px] text-slate-400 font-mono mt-0.5">{t.employeeId}</div>
                 </div>
@@ -218,9 +218,9 @@ export const TeacherDirectory: React.FC = () => {
 
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white dark:bg-[#121F2F] rounded-xl shadow-xl w-full max-w-lg border border-[#E3EAF0] dark:border-white/10 overflow-hidden my-auto">
+          <div className="bg-white dark:bg-[#1A1114] rounded-xl shadow-xl w-full max-w-lg border border-[#E3EAF0] dark:border-white/10 overflow-hidden my-auto">
             <div className="p-5 border-b border-[#E3EAF0] dark:border-white/10 flex items-center justify-between bg-[#F7F9FC] dark:bg-[#0E1A29]">
-              <h3 className="font-bold text-base text-[#17324D] dark:text-white m-0">
+              <h3 className="font-bold text-base text-[#6B1D2F] dark:text-white m-0">
                 {editingTeacher ? `Edit Faculty: ${editingTeacher.name}` : 'Add Faculty Member'}
               </h3>
               <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 cursor-pointer">

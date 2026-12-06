@@ -22,94 +22,97 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
 
   return (
     <div className="space-y-6">
-      {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-[#17324D] via-[#1b3d5e] to-[#204a70] dark:from-[#0d1d2d] dark:via-[#13283c] dark:to-[#17324D] rounded-xl p-5 sm:p-6 text-white shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border border-white/5">
+      {/* Clean Open Welcome Header (Directly on Background) */}
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 px-1 pt-1">
         <div>
-          <div className="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-500/20 text-teal-300 border border-teal-500/30 mb-2">
-            Academic Year {school.academicYear}
+          <div className="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-[#6B1D2F]/10 text-[#6B1D2F] dark:bg-rose-950/50 dark:text-rose-300 mb-2">
+            Academic Year: {school.academicYear}
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white m-0">
-            Welcome to {school.name}
+          <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white m-0">
+            Welcome to <span className="italic font-serif font-semibold text-[#6B1D2F] dark:text-rose-400">{school.name}</span>
           </h2>
-          <p className="text-slate-300 text-xs sm:text-sm mt-1 max-w-xl">
+          <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-1 max-w-xl italic">
             Real-time management dashboard for student enrollments, faculty allocation, attendance tracking, and examination schedules.
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <div className="bg-white/10 dark:bg-black/20 backdrop-blur-xs px-4 py-2.5 rounded-lg border border-white/10 text-center">
-            <div className="text-xs text-slate-300">Total Enrolled</div>
-            <div className="text-lg sm:text-xl font-bold text-white">{totalStudents} Students</div>
+          <div className="bg-white dark:bg-[#1A1114] px-5 py-3 rounded-2xl border border-rose-100 dark:border-[#2E1A20] shadow-2xs text-left">
+            <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+              <Users className="w-3.5 h-3.5 text-[#6B1D2F] dark:text-rose-400" />
+              <span>Total Enrolled</span>
+            </div>
+            <div className="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-0.5">{totalStudents} Students</div>
           </div>
         </div>
       </div>
 
-      {/* Metric Cards Grid - Fully Clickable */}
+      {/* Metric Cards Grid - Pastel Cards Matching Desktop Reference */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Students Card */}
         <div 
           onClick={() => onNavigate?.('students')}
-          className="bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] p-5 rounded-xl shadow-md shadow-blue-500/25 flex items-center justify-between transition-all hover:scale-[1.02] hover:shadow-lg cursor-pointer"
+          className="bg-[#FFF0F2] dark:bg-[#1A1114] p-5 rounded-2xl border border-rose-100 dark:border-white/10 shadow-xs flex items-center gap-4 transition-all hover:shadow-md cursor-pointer"
         >
-          <div>
-            <span className="text-xs font-semibold text-blue-100 uppercase tracking-wider">Total Students</span>
-            <div className="text-2xl font-bold text-white mt-1">{totalStudents}</div>
-            <span className="text-xs text-blue-100 font-medium flex items-center gap-0.5 mt-1">
-              <ArrowUpRight className="w-3.5 h-3.5" /> View Directory →
-            </span>
+          <div className="w-12 h-12 rounded-2xl bg-[#6B1D2F] text-white flex items-center justify-center shrink-0 shadow-sm">
+            <Users className="w-6 h-6" />
           </div>
-          <div className="w-12 h-12 rounded-lg bg-white/15 text-white flex items-center justify-center">
-            <GraduationCap className="w-6 h-6" />
+          <div>
+            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Total Students</span>
+            <div className="text-2xl font-black text-slate-900 dark:text-white mt-0.5">{totalStudents}</div>
+            <span className="text-xs text-[#6B1D2F] dark:text-rose-400 font-semibold flex items-center gap-0.5 mt-0.5">
+              View Directory →
+            </span>
           </div>
         </div>
 
         {/* Faculty Staff Card */}
         <div 
           onClick={() => onNavigate?.('teachers')}
-          className="bg-gradient-to-br from-[#159D96] to-[#0F7A73] p-5 rounded-xl shadow-md shadow-teal-500/25 flex items-center justify-between transition-all hover:scale-[1.02] hover:shadow-lg cursor-pointer"
+          className="bg-[#FFF9E6] dark:bg-[#1A1114] p-5 rounded-2xl border border-amber-100 dark:border-white/10 shadow-xs flex items-center gap-4 transition-all hover:shadow-md cursor-pointer"
         >
-          <div>
-            <span className="text-xs font-semibold text-teal-100 uppercase tracking-wider">Faculty Staff</span>
-            <div className="text-2xl font-bold text-white mt-1">{totalTeachers}</div>
-            <span className="text-xs text-teal-100 font-medium flex items-center gap-0.5 mt-1">
-              <ArrowUpRight className="w-3.5 h-3.5" /> View Faculty →
-            </span>
-          </div>
-          <div className="w-12 h-12 rounded-lg bg-white/15 text-white flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl bg-[#FDE68A] dark:bg-amber-950/60 text-[#B45309] dark:text-amber-400 flex items-center justify-center shrink-0">
             <Users className="w-6 h-6" />
+          </div>
+          <div>
+            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Faculty Staff</span>
+            <div className="text-2xl font-black text-slate-900 dark:text-white mt-0.5">{totalTeachers}</div>
+            <span className="text-xs text-[#B45309] dark:text-amber-400 font-semibold flex items-center gap-0.5 mt-0.5">
+              View Faculty →
+            </span>
           </div>
         </div>
 
         {/* Attendance Card */}
         <div 
           onClick={() => onNavigate?.('attendance')}
-          className="bg-gradient-to-br from-[#059669] to-[#047857] p-5 rounded-xl shadow-md shadow-emerald-700/25 flex items-center justify-between transition-all hover:scale-[1.02] hover:shadow-lg cursor-pointer"
+          className="bg-[#FFF0F2] dark:bg-[#1A1114] p-5 rounded-2xl border border-rose-100 dark:border-white/10 shadow-xs flex items-center gap-4 transition-all hover:shadow-md cursor-pointer"
         >
-          <div>
-            <span className="text-xs font-semibold text-emerald-100 uppercase tracking-wider">Average Attendance</span>
-            <div className="text-2xl font-bold text-white mt-1">{avgAttendance}%</div>
-            <span className="text-xs text-emerald-100 font-medium flex items-center gap-0.5 mt-1">
-              <ArrowUpRight className="w-3.5 h-3.5" /> Take Attendance →
-            </span>
+          <div className="w-12 h-12 rounded-2xl bg-[#6B1D2F] text-white flex items-center justify-center shrink-0 shadow-sm">
+            <Calendar className="w-6 h-6" />
           </div>
-          <div className="w-12 h-12 rounded-lg bg-white/15 text-white flex items-center justify-center">
-            <CheckCircle2 className="w-6 h-6" />
+          <div>
+            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Average Attendance</span>
+            <div className="text-2xl font-black text-slate-900 dark:text-white mt-0.5">{avgAttendance}%</div>
+            <span className="text-xs text-[#6B1D2F] dark:text-rose-400 font-semibold flex items-center gap-0.5 mt-0.5">
+              Take Attendance →
+            </span>
           </div>
         </div>
 
         {/* Active Exams Card */}
         <div 
           onClick={() => onNavigate?.('academics')}
-          className="bg-gradient-to-br from-[#D97706] to-[#B45309] p-5 rounded-xl shadow-md shadow-amber-700/25 flex items-center justify-between transition-all hover:scale-[1.02] hover:shadow-lg cursor-pointer"
+          className="bg-[#FFF9E6] dark:bg-[#1A1114] p-5 rounded-2xl border border-amber-100 dark:border-white/10 shadow-xs flex items-center gap-4 transition-all hover:shadow-md cursor-pointer"
         >
-          <div>
-            <span className="text-xs font-semibold text-amber-100 uppercase tracking-wider">Active Exams</span>
-            <div className="text-2xl font-bold text-white mt-1">{activeExams}</div>
-            <span className="text-xs text-amber-100 font-medium flex items-center gap-0.5 mt-1">
-              <ArrowUpRight className="w-3.5 h-3.5" /> View Schedules →
-            </span>
+          <div className="w-12 h-12 rounded-2xl bg-[#FDE68A] dark:bg-amber-950/60 text-[#B45309] dark:text-amber-400 flex items-center justify-center shrink-0">
+            <BookOpen className="w-6 h-6" />
           </div>
-          <div className="w-12 h-12 rounded-lg bg-white/15 text-white flex items-center justify-center">
-            <Calendar className="w-6 h-6" />
+          <div>
+            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Active Exams</span>
+            <div className="text-2xl font-black text-slate-900 dark:text-white mt-0.5">{activeExams}</div>
+            <span className="text-xs text-[#B45309] dark:text-amber-400 font-semibold flex items-center gap-0.5 mt-0.5">
+              View Schedules →
+            </span>
           </div>
         </div>
       </div>
@@ -117,10 +120,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
       {/* Main Content: Recent Enrollments & Live Announcements */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Student Roster Quick View */}
-        <div className="lg:col-span-2 bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-[#1E3146] shadow-xs overflow-hidden transition-colors">
-          <div className="p-4 sm:p-5 border-b border-[#E3EAF0] dark:border-[#1E3146] flex items-center justify-between">
+        <div className="lg:col-span-2 bg-white dark:bg-[#1A1114] rounded-3xl border border-[#E3EAF0] dark:border-[#2E1A20] shadow-xs overflow-hidden transition-colors">
+          <div className="p-4 sm:p-5 border-b border-[#E3EAF0] dark:border-[#2E1A20] flex items-center justify-between">
             <div>
-              <h3 className="font-bold text-base text-[#17324D] dark:text-white m-0">Recent Student Admissions</h3>
+              <h3 className="font-bold text-base text-[#6B1D2F] dark:text-white m-0">Recent Student Admissions</h3>
               <p className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">Showing active enrolled students in Vidyasetu</p>
             </div>
             <button
@@ -132,7 +135,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm text-[#243447] dark:text-slate-200">
-              <thead className="bg-[#F7F9FC] dark:bg-[#0E1A29] text-xs font-semibold text-[#687789] dark:text-slate-400 uppercase border-b border-[#E3EAF0] dark:border-[#1E3146]">
+              <thead className="bg-[#F7F9FC] dark:bg-[#0E1A29] text-xs font-semibold text-[#687789] dark:text-slate-400 uppercase border-b border-[#E3EAF0] dark:border-[#2E1A20]">
                 <tr>
                   <th className="px-5 py-3">Adm. No</th>
                   <th className="px-5 py-3">Student Name</th>
@@ -141,14 +144,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
                   <th className="px-5 py-3">Fee Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E3EAF0] dark:divide-[#1E3146]">
+              <tbody className="divide-y divide-[#E3EAF0] dark:divide-[#2E1A20]">
                 {students.slice(0, 5).map((student) => (
                   <tr key={student.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
                     <td className="px-5 py-3.5 font-mono text-xs font-medium text-slate-600 dark:text-slate-400">
                       {student.admissionNo}
                     </td>
                     <td className="px-5 py-3.5">
-                      <div className="font-semibold text-[#17324D] dark:text-white">{student.name}</div>
+                      <div className="font-semibold text-[#6B1D2F] dark:text-white">{student.name}</div>
                       <div className="text-[11px] text-[#687789] dark:text-slate-400">Roll #{student.rollNo} • Guardian: {student.guardianName}</div>
                     </td>
                     <td className="px-5 py-3.5 font-medium">
@@ -185,9 +188,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
 
         {/* Notices & School Actions */}
         <div className="space-y-6">
-          <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-[#1E3146] p-5 shadow-xs transition-colors">
+          <div className="bg-white dark:bg-[#1A1114] rounded-3xl border border-[#E3EAF0] dark:border-[#2E1A20] p-5 shadow-xs transition-colors">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="font-bold text-base text-[#17324D] dark:text-white m-0">Notice Board</h3>
+              <h3 className="font-bold text-base text-[#6B1D2F] dark:text-white m-0">Notice Board</h3>
               <button
                 onClick={() => onNavigate?.('announcements')}
                 className="text-xs font-semibold text-blue-600 dark:text-amber-400 hover:underline cursor-pointer"
@@ -200,7 +203,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
                 <div 
                   key={ann.id} 
                   onClick={() => onNavigate?.('announcements')}
-                  className="p-3 rounded-lg border border-[#E3EAF0] dark:border-[#1E3146] bg-[#F7F9FC] dark:bg-[#0E1A29] hover:border-blue-300 dark:hover:border-amber-400/50 transition-colors cursor-pointer"
+                  className="p-3 rounded-lg border border-[#E3EAF0] dark:border-[#2E1A20] bg-[#F7F9FC] dark:bg-[#0E1A29] hover:border-blue-300 dark:hover:border-amber-400/50 transition-colors cursor-pointer"
                 >
                   <div className="flex items-center justify-between text-xs text-[#687789] dark:text-slate-400 mb-1">
                     <span className="font-semibold text-teal-700 dark:text-teal-300 bg-teal-100/60 dark:bg-teal-900/40 px-1.5 py-0.5 rounded">
@@ -208,14 +211,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
                     </span>
                     <span>{ann.publishedDate}</span>
                   </div>
-                  <div className="font-semibold text-sm text-[#17324D] dark:text-white">{ann.title}</div>
+                  <div className="font-semibold text-sm text-[#6B1D2F] dark:text-white">{ann.title}</div>
                   <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 line-clamp-2">{ann.content}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="bg-[#17324D] dark:bg-[#0F1E2E] text-white rounded-xl p-5 shadow-xs border border-white/5">
+          <div className="bg-[#6B1D2F] dark:bg-[#0F1E2E] text-white rounded-3xl p-5 shadow-xs border border-white/5">
             <h4 className="font-bold text-sm text-teal-300 uppercase tracking-wider mb-2">School Information</h4>
             <div className="text-xs space-y-1.5 text-slate-300">
               <p><strong className="text-white">Tenant:</strong> {school.name} ({school.code})</p>

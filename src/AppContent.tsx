@@ -33,6 +33,7 @@ const VanTrackingView = lazy(() => import('./portals/student/VanTrackingView').t
 // Lazy Loaded Shared Common Views
 const StudyNotesView = lazy(() => import('./portals/common/StudyNotesView').then(m => ({ default: m.StudyNotesView })));
 const ChatView = lazy(() => import('./portals/common/ChatView').then(m => ({ default: m.ChatView })));
+const EditProfileView = lazy(() => import('./portals/common/EditProfileView').then(m => ({ default: m.EditProfileView })));
 
 // Elegant Loading Skeleton Component for Suspense
 const PortalLoadingSkeleton: React.FC = () => (
@@ -53,6 +54,8 @@ const PortalLoadingSkeleton: React.FC = () => (
   </div>
 );
 
+const LANDING_URL = import.meta.env.VITE_LANDING_URL || 'http://localhost:5173';
+
 export const AppContent: React.FC = () => {
   const { currentUser, switchUser } = useApp();
   // Flow states: 'login' | 'portal'
@@ -60,16 +63,32 @@ export const AppContent: React.FC = () => {
   const [currentTab, setCurrentTab] = useState<string>('dashboard');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
 
+  // Check URL params for role switch on mount (e.g. from landing page ?role=STUDENT)
+  React.useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const roleParam = params.get('role')?.toUpperCase() as Role | undefined;
+    if (roleParam && ['ADMIN', 'TEACHER', 'STUDENT'].includes(roleParam)) {
+      switchUser(roleParam);
+      setViewState('portal');
+    }
+  }, []);
+
   // Sync default tab when user switches role - set to dashboard home hub
   React.useEffect(() => {
     setCurrentTab('dashboard');
   }, [currentUser.role]);
 
-  // Render LoginPage
+  // Navigate back to the standalone school landing website
+  const handleGoToLanding = () => {
+    window.location.href = LANDING_URL;
+  };
+
+  // Render LoginPage if explicitly requested
   if (viewState === 'login') {
     return (
       <LoginPage 
         onLoginSuccess={() => setViewState('portal')} 
+        onGoHome={handleGoToLanding}
       />
     );
   }
@@ -102,11 +121,16 @@ export const AppContent: React.FC = () => {
       case 'student_fees': return 'Fee Statement & Installments';
       case 'van_location': return 'School Van Live GPS Tracking';
       case 'safe_pick': return 'Safe Pick Verification';
+      case 'edit_profile': return 'Profile & Account Settings';
       default: return 'Vidyasetu Management System';
     }
   };
 
   const renderContent = () => {
+    if (currentTab === 'edit_profile') {
+      return <EditProfileView onBack={() => setCurrentTab('dashboard')} />;
+    }
+
     // Admin Views
     if (currentUser.role === 'ADMIN') {
       if (currentTab === 'students') return <StudentDirectory />;
@@ -157,7 +181,7 @@ export const AppContent: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-[#F7F9FC] dark:bg-[#0B131E] text-slate-800 dark:text-slate-100 transition-colors duration-200">
+    <div className="flex min-h-screen bg-[#FAF7F5] dark:bg-[#0F0A0C] text-slate-800 dark:text-slate-100 transition-colors duration-200">
       {/* Role-based persistent Sidebar with mobile overlay support */}
       <Sidebar 
         currentTab={currentTab} 
@@ -167,7 +191,7 @@ export const AppContent: React.FC = () => {
         }} 
         isOpenMobile={isMobileMenuOpen}
         onCloseMobile={() => setIsMobileMenuOpen(false)}
-        onGoHome={() => setViewState('login')}
+        onGoHome={handleGoToLanding}
       />
 
       {/* Main Content Area */}
@@ -178,7 +202,7 @@ export const AppContent: React.FC = () => {
           <Topbar 
             pageTitle={getPageTitle()} 
             onLogout={() => setViewState('login')} 
-            onGoHome={() => setViewState('login')}
+            onGoHome={handleGoToLanding}
             onToggleMobileMenu={() => setIsMobileMenuOpen(prev => !prev)}
             onBackToPortalHome={currentTab !== 'dashboard' ? () => setCurrentTab('dashboard') : undefined}
           />
@@ -189,14 +213,14 @@ export const AppContent: React.FC = () => {
           <div className="md:hidden pb-24">
             <MobilePortalView 
               onNavigate={(tab) => setCurrentTab(tab)}
-              onGoHome={() => setViewState('login')}
+              onGoHome={handleGoToLanding}
               onToggleSidebar={() => setIsMobileMenuOpen(prev => !prev)}
             />
           </div>
         )}
 
         {/* 2. Desktop Dashboard OR Sub-View on Mobile */}
-        <main className={`flex-1 ${currentTab === 'dashboard' ? 'hidden md:block' : 'block'} p-3.5 sm:p-6 pb-32 md:pb-6 max-w-7xl w-full mx-auto`}>
+        <main className={`flex-1 ${currentTab === 'dashboard' ? 'hidden md:block' : 'block'} p-4 sm:p-6 lg:p-8 pb-32 md:pb-8 w-full`}>
           <Suspense fallback={<PortalLoadingSkeleton />}>
             {renderContent()}
           </Suspense>

@@ -83,17 +83,17 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({ isOpen, onCl
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div 
-        className="relative w-full max-w-xl max-h-[90vh] bg-white dark:bg-[#101D2C] rounded-3xl shadow-2xl border border-slate-200 dark:border-[#1E3146] overflow-hidden flex flex-col"
+        className="relative w-full max-w-xl max-h-[90vh] bg-white dark:bg-[#101D2C] rounded-3xl shadow-2xl border border-slate-200 dark:border-[#2E1A20] overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-white/10 flex items-center justify-between bg-gradient-to-r from-slate-50 to-white dark:from-[#0B1724] dark:to-[#101D2C]">
+        <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-white/10 flex items-center justify-between bg-[#6B1D2F] to-white dark:from-[#0B1724] dark:to-[#101D2C]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center font-black shadow-md shadow-amber-400/20">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base sm:text-lg font-black text-[#002B66] dark:text-white m-0">
+              <h3 className="text-base sm:text-lg font-black text-[#6B1D2F] dark:text-white m-0">
                 Edit Faculty Profile
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 m-0">
@@ -138,7 +138,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({ isOpen, onCl
 
             <div className="space-y-2 text-center sm:text-left flex-1">
               <div>
-                <h4 className="font-extrabold text-sm text-[#002B66] dark:text-white m-0">
+                <h4 className="font-extrabold text-sm text-[#6B1D2F] dark:text-white m-0">
                   Profile Photograph
                 </h4>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 m-0">
@@ -323,7 +323,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({ isOpen, onCl
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-black shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center gap-2 cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-[#6B1D2F] hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-black shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center gap-2 cursor-pointer"
             >
               <Save className="w-4 h-4" />
               <span>Save Changes</span>

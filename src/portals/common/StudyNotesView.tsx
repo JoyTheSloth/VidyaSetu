@@ -184,15 +184,15 @@ export const StudyNotesView: React.FC = () => {
     <div className="space-y-6 pb-12">
       
       {/* 1. Header: Study Notes & Learning Repository */}
-      <div className="bg-white dark:bg-[#121F2F] rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-[#1E3146] shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-[#1A1114] rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-[#2E1A20] shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-400 text-slate-950 flex items-center justify-center font-bold shadow-md shadow-amber-400/20">
+            <div className="w-10 h-10 rounded-2xl bg-[#6B1D2F] text-slate-950 flex items-center justify-center font-bold shadow-md shadow-amber-400/20">
               <BookMarked className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-xl sm:text-2xl font-black text-[#002B66] dark:text-white m-0">
+                <h2 className="text-xl sm:text-2xl font-black text-[#6B1D2F] dark:text-white m-0">
                   Study Notes & Chapter Materials
                 </h2>
                 <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40">
@@ -210,7 +210,7 @@ export const StudyNotesView: React.FC = () => {
         {(currentUser.role === 'TEACHER' || currentUser.role === 'ADMIN') && (
           <button
             onClick={handleOpenUpload}
-            className="flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 rounded-2xl text-xs sm:text-sm font-black shadow-lg shadow-amber-400/20 transition-all duration-150 active:scale-95 cursor-pointer"
+            className="flex items-center justify-center gap-2 px-5 py-3 bg-[#6B1D2F] hover:from-amber-400 hover:to-amber-500 text-slate-950 rounded-2xl text-xs sm:text-sm font-black shadow-lg shadow-amber-400/20 transition-all duration-150 active:scale-95 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Upload Study Notes (PDF)</span>
@@ -219,7 +219,7 @@ export const StudyNotesView: React.FC = () => {
       </div>
 
       {/* 2. Filter Bar: Classes & Search */}
-      <div className="bg-white dark:bg-[#121F2F] rounded-2xl p-4 border border-slate-200/80 dark:border-[#1E3146] shadow-xs space-y-3">
+      <div className="bg-white dark:bg-[#1A1114] rounded-2xl p-4 border border-slate-200/80 dark:border-[#2E1A20] shadow-xs space-y-3">
         
         {/* Class Selector Pills */}
         <div className="flex items-center justify-between flex-wrap gap-3">
@@ -228,7 +228,7 @@ export const StudyNotesView: React.FC = () => {
               <Filter className="w-3.5 h-3.5" /> Grade:
             </span>
             {isStudent ? (
-              <span className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#002B66] text-white dark:bg-amber-400 dark:text-slate-950 shrink-0">
+              <span className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#6B1D2F] text-white dark:bg-amber-400 dark:text-slate-950 shrink-0">
                 {classFilterLabel}
                 {studentSection ? ` · your section only` : ''}
               </span>
@@ -239,7 +239,7 @@ export const StudyNotesView: React.FC = () => {
                   onClick={() => setSelectedClassFilter(cls)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
                     selectedClassFilter === cls
-                      ? 'bg-[#002B66] text-white shadow-sm dark:bg-amber-400 dark:text-slate-950 scale-102'
+                      ? 'bg-[#6B1D2F] text-white shadow-sm dark:bg-amber-400 dark:text-slate-950 scale-102'
                       : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10'
                   }`}
                 >
@@ -306,7 +306,7 @@ export const StudyNotesView: React.FC = () => {
         {sortedNotes.map((note) => (
           <div 
             key={note.id}
-            className="bg-white dark:bg-[#121F2F] rounded-3xl p-5 border border-slate-200/80 dark:border-[#1E3146] shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-4 group"
+            className="bg-white dark:bg-[#1A1114] rounded-3xl p-5 border border-slate-200/80 dark:border-[#2E1A20] shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-4 group"
           >
             <div className="space-y-3">
               
@@ -323,7 +323,7 @@ export const StudyNotesView: React.FC = () => {
 
               {/* Title & Description */}
               <div>
-                <h3 className="font-black text-base text-[#002B66] dark:text-white m-0 group-hover:text-blue-600 dark:group-hover:text-amber-400 transition-colors line-clamp-1">
+                <h3 className="font-black text-base text-[#6B1D2F] dark:text-white m-0 group-hover:text-blue-600 dark:group-hover:text-amber-400 transition-colors line-clamp-1">
                   {note.title}
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed line-clamp-2 m-0">
@@ -380,7 +380,7 @@ export const StudyNotesView: React.FC = () => {
               {/* Read / Preview PDF Button */}
               <button
                 onClick={() => setReadingNote(note)}
-                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#002B66] to-[#0047AB] hover:from-[#001D45] hover:to-[#002B66] dark:from-amber-400 dark:to-amber-500 dark:text-slate-950 text-white font-extrabold text-xs shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-[#6B1D2F] hover:from-[#6B1D2F] hover:to-[#6B1D2F] dark:from-amber-400 dark:to-amber-500 dark:text-slate-950 text-white font-extrabold text-xs shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Eye className="w-3.5 h-3.5" />
                 <span>Read & Preview PDF Notes</span>
@@ -393,7 +393,7 @@ export const StudyNotesView: React.FC = () => {
       </div>
 
       {sortedNotes.length === 0 && (
-        <div className="p-12 text-center bg-white dark:bg-[#121F2F] rounded-3xl border border-slate-200/80 dark:border-[#1E3146] space-y-3">
+        <div className="p-12 text-center bg-white dark:bg-[#1A1114] rounded-3xl border border-slate-200/80 dark:border-[#2E1A20] space-y-3">
           <BookOpen className="w-10 h-10 text-slate-400 mx-auto" />
           <h4 className="font-bold text-slate-700 dark:text-slate-200 text-base">
             No study notes for {classFilterLabel} ({selectedSubjectFilter})
@@ -416,17 +416,17 @@ export const StudyNotesView: React.FC = () => {
       {isUploadModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
           <div 
-            className="bg-white dark:bg-[#101D2C] rounded-3xl shadow-2xl w-full max-w-xl border border-slate-200 dark:border-[#1E3146] overflow-hidden flex flex-col max-h-[92vh]"
+            className="bg-white dark:bg-[#101D2C] rounded-3xl shadow-2xl w-full max-w-xl border border-slate-200 dark:border-[#2E1A20] overflow-hidden flex flex-col max-h-[92vh]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="p-5 border-b border-slate-100 dark:border-white/10 flex items-center justify-between bg-gradient-to-r from-slate-50 to-white dark:from-[#0B1724] dark:to-[#101D2C]">
+            <div className="p-5 border-b border-slate-100 dark:border-white/10 flex items-center justify-between bg-[#6B1D2F] to-white dark:from-[#0B1724] dark:to-[#101D2C]">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shadow-md font-bold">
                   <Upload className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-base text-[#002B66] dark:text-white m-0">
+                  <h3 className="font-extrabold text-base text-[#6B1D2F] dark:text-white m-0">
                     Upload Chapter Study Notes
                   </h3>
                   <p className="text-xs text-slate-400 m-0">
@@ -623,7 +623,7 @@ export const StudyNotesView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 text-xs font-black bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 rounded-xl shadow-md transition-all active:scale-95 cursor-pointer"
+                  className="px-5 py-2.5 text-xs font-black bg-[#6B1D2F] hover:from-amber-400 hover:to-amber-500 text-slate-950 rounded-xl shadow-md transition-all active:scale-95 cursor-pointer"
                 >
                   Publish to Class {formData.class}
                 </button>

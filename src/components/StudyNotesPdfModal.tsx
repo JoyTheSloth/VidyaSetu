@@ -34,7 +34,7 @@ export const StudyNotesPdfModal: React.FC<StudyNotesPdfModalProps> = ({
         {/* Top Header: Note Title & Metadata */}
         <div className="px-5 py-3.5 bg-slate-800/90 border-b border-slate-700/80 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-400 to-amber-500 text-slate-950 flex items-center justify-center font-black shadow-md">
+            <div className="w-9 h-9 rounded-xl bg-[#6B1D2F] text-slate-950 flex items-center justify-center font-black shadow-md">
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
@@ -156,7 +156,7 @@ export const StudyNotesPdfModal: React.FC<StudyNotesPdfModalProps> = ({
               {/* Institutional Banner */}
               <div className="border-b-2 border-slate-800 pb-3 mb-6 flex items-start justify-between">
                 <div>
-                  <div className="text-[13px] font-black text-[#002B66] uppercase tracking-wide">
+                  <div className="text-[13px] font-black text-[#6B1D2F] uppercase tracking-wide">
                     Bhaktivedanta Gurukula & International School
                   </div>
                   <div className="text-[10px] text-slate-600 font-semibold">
@@ -168,7 +168,7 @@ export const StudyNotesPdfModal: React.FC<StudyNotesPdfModalProps> = ({
                 </div>
 
                 <div className="text-right text-[10px] font-mono text-slate-600">
-                  <div className="font-bold text-[#002B66]">Unit: 0{note.chapterNo}</div>
+                  <div className="font-bold text-[#6B1D2F]">Unit: 0{note.chapterNo}</div>
                   <div>Published: {note.uploadDate}</div>
                 </div>
               </div>
@@ -177,7 +177,7 @@ export const StudyNotesPdfModal: React.FC<StudyNotesPdfModalProps> = ({
               <div className="bg-amber-50/80 border border-amber-200/80 rounded-xl p-2.5 mb-5 flex items-center justify-between text-xs">
                 <div>
                   <span className="font-bold text-slate-600">Prepared by: </span>
-                  <span className="font-black text-[#002B66]">{note.author}</span>
+                  <span className="font-black text-[#6B1D2F]">{note.author}</span>
                   <span className="text-[10px] text-slate-500 ml-1">(Senior Faculty)</span>
                 </div>
                 <div className="flex items-center gap-1 text-[10px] text-emerald-700 font-bold bg-emerald-100/80 px-2 py-0.5 rounded-md">
@@ -191,7 +191,7 @@ export const StudyNotesPdfModal: React.FC<StudyNotesPdfModalProps> = ({
                 <div className="space-y-5 text-xs text-slate-800">
                   {/* Topic Overview */}
                   <div>
-                    <h4 className="font-black text-sm text-[#002B66] border-b border-slate-200 pb-1 mb-2">
+                    <h4 className="font-black text-sm text-[#6B1D2F] border-b border-slate-200 pb-1 mb-2">
                       1. Core Theoretical Foundations & Definitions
                     </h4>
                     <p className="text-slate-700 leading-relaxed text-[11.5px]">
@@ -204,7 +204,7 @@ export const StudyNotesPdfModal: React.FC<StudyNotesPdfModalProps> = ({
 
                   {/* Golden Rules */}
                   <div>
-                    <h4 className="font-black text-sm text-[#002B66] border-b border-slate-200 pb-1 mb-2">
+                    <h4 className="font-black text-sm text-[#6B1D2F] border-b border-slate-200 pb-1 mb-2">
                       2. Golden Rules of Equation Balancing (The Weighing Scale Analogy)
                     </h4>
                     <div className="grid grid-cols-2 gap-2 text-[11px]">
@@ -234,7 +234,7 @@ export const StudyNotesPdfModal: React.FC<StudyNotesPdfModalProps> = ({
 
               {currentPage === 2 && (
                 <div className="space-y-5 text-xs text-slate-800">
-                  <h4 className="font-black text-sm text-[#002B66] border-b border-slate-200 pb-1 mb-2">
+                  <h4 className="font-black text-sm text-[#6B1D2F] border-b border-slate-200 pb-1 mb-2">
                     3. Fully Worked Exemplar Problems (Step-by-Step)
                   </h4>
 
@@ -269,7 +269,7 @@ export const StudyNotesPdfModal: React.FC<StudyNotesPdfModalProps> = ({
 
               {currentPage === 3 && (
                 <div className="space-y-5 text-xs text-slate-800">
-                  <h4 className="font-black text-sm text-[#002B66] border-b border-slate-200 pb-1 mb-2">
+                  <h4 className="font-black text-sm text-[#6B1D2F] border-b border-slate-200 pb-1 mb-2">
                     4. Chapter 4 Practice Questions & Vedic Math Shortcut
                   </h4>
 

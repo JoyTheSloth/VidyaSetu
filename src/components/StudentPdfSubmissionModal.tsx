@@ -296,7 +296,7 @@ export const StudentPdfSubmissionModal: React.FC<StudentPdfSubmissionModalProps>
                   {/* PDF Institutional Header */}
                   <div className="border-b-2 border-slate-800 pb-3 mb-5 flex items-start justify-between">
                     <div>
-                      <div className="text-[13px] font-black text-[#002B66] uppercase tracking-wide">
+                      <div className="text-[13px] font-black text-[#6B1D2F] uppercase tracking-wide">
                         Bhaktivedanta Gurukula & International School
                       </div>
                       <div className="text-[10px] text-slate-600 font-semibold">
@@ -316,7 +316,7 @@ export const StudentPdfSubmissionModal: React.FC<StudentPdfSubmissionModalProps>
                   <div className="bg-slate-50 p-2.5 rounded-md border border-slate-200 mb-5 flex items-center justify-between text-xs">
                     <div>
                       <span className="font-bold text-slate-500">Student Name: </span>
-                      <span className="font-extrabold text-[#002B66]">{selectedStudent.studentName}</span>
+                      <span className="font-extrabold text-[#6B1D2F]">{selectedStudent.studentName}</span>
                     </div>
                     <div>
                       <span className="font-bold text-slate-500">Roll: </span>

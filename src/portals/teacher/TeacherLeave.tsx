@@ -71,22 +71,22 @@ export const TeacherLeave: React.FC = () => {
   };
 
   const inputCls = 'w-full px-3 py-2 text-sm border border-[#E3EAF0] dark:border-white/10 bg-white dark:bg-[#0B1A2C] rounded-lg focus:outline-hidden focus:border-[#159D96]';
-  const labelCls = 'text-xs font-semibold text-[#17324D] dark:text-white block mb-1';
+  const labelCls = 'text-xs font-semibold text-[#6B1D2F] dark:text-white block mb-1';
 
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-xl font-bold text-[#17324D] dark:text-white m-0">My Leave</h2>
+        <h2 className="text-xl font-bold text-[#6B1D2F] dark:text-white m-0">My Leave</h2>
         <p className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">
           Apply for leave and track the status of your applications • {currentUser.name}
         </p>
       </div>
 
       {/* Apply form */}
-      <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
+      <div className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
         <div className="flex items-center gap-2 mb-4">
           <FileText className="w-5 h-5 text-[#159D96]" />
-          <h3 className="text-xl font-bold text-[#17324D] dark:text-white m-0" style={{ fontSize: '16px' }}>Apply for Leave</h3>
+          <h3 className="text-xl font-bold text-[#6B1D2F] dark:text-white m-0" style={{ fontSize: '16px' }}>Apply for Leave</h3>
         </div>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -100,7 +100,7 @@ export const TeacherLeave: React.FC = () => {
               <label className={labelCls}>Number of Days</label>
               <div className="flex items-center gap-2 w-full px-3 py-2 text-sm border border-[#E3EAF0] dark:border-white/10 bg-[#F7F9FC] dark:bg-[#0B1A2C] rounded-lg">
                 <Calendar className="w-4 h-4 text-[#687789]" />
-                <span className="font-bold text-[#17324D] dark:text-white">{days || 0}</span>
+                <span className="font-bold text-[#6B1D2F] dark:text-white">{days || 0}</span>
                 <span className="text-[#687789] dark:text-slate-400">{days === 1 ? 'day (inclusive)' : 'days (auto-calculated)'}</span>
               </div>
             </div>
@@ -140,11 +140,11 @@ export const TeacherLeave: React.FC = () => {
       </div>
 
       {/* My applications */}
-      <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
+      <div className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-2">
             <Clock className="w-5 h-5 text-[#159D96]" />
-            <h3 className="text-base font-bold text-[#17324D] dark:text-white m-0">My Leave Applications</h3>
+            <h3 className="text-base font-bold text-[#6B1D2F] dark:text-white m-0">My Leave Applications</h3>
           </div>
           <div className="flex items-center gap-2 text-[11px] font-semibold">
             <span className="flex items-center gap-1 text-amber-600"><Clock className="w-3.5 h-3.5" /> {summary.pending} Pending</span>
@@ -163,7 +163,7 @@ export const TeacherLeave: React.FC = () => {
               <div key={l.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3.5 rounded-lg border border-[#E3EAF0] dark:border-white/10 bg-[#F7F9FC] dark:bg-[#0B1A2C]">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-sm text-[#17324D] dark:text-white">{l.leaveType} Leave</span>
+                    <span className="font-semibold text-sm text-[#6B1D2F] dark:text-white">{l.leaveType} Leave</span>
                     <span className={`px-2 py-0.5 text-[10px] font-bold rounded border ${STATUS_PILL[l.status]}`}>{l.status}</span>
                   </div>
                   <div className="text-xs text-[#687789] dark:text-slate-400 mt-1">

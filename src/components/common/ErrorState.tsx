@@ -16,7 +16,7 @@ export const ErrorState: React.FC<Props> = ({
     <div className="w-12 h-12 rounded-full bg-rose-100 flex items-center justify-center mb-3">
       <AlertTriangle className="w-6 h-6 text-rose-500" />
     </div>
-    <h3 className="font-bold text-sm text-[#17324D] m-0">{title}</h3>
+    <h3 className="font-bold text-sm text-[#6B1D2F] m-0">{title}</h3>
     <p className="text-xs text-[#687789] mt-1 max-w-sm">{message}</p>
     {onRetry && (
       <button

@@ -98,15 +98,15 @@ export const TeacherHomework: React.FC = () => {
     <div className="space-y-6 pb-12">
       
       {/* 1. Top Section: Faculty Assignment Command Header */}
-      <div className="bg-white dark:bg-[#121F2F] rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-[#1E3146] shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-[#1A1114] rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-[#2E1A20] shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold shadow-md shadow-blue-500/20">
+            <div className="w-10 h-10 rounded-2xl bg-[#6B1D2F] text-white flex items-center justify-center font-bold shadow-md shadow-rose-500/20">
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-xl sm:text-2xl font-black text-[#002B66] dark:text-white m-0">
+                <h2 className="text-xl sm:text-2xl font-black text-[#6B1D2F] dark:text-white m-0">
                   Faculty Assignment Portal
                 </h2>
                 <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40">
@@ -122,7 +122,7 @@ export const TeacherHomework: React.FC = () => {
 
         <button
           onClick={handleOpenCreateModal}
-          className="flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-2xl text-xs sm:text-sm font-extrabold shadow-lg shadow-blue-500/25 transition-all duration-150 active:scale-95 cursor-pointer"
+          className="flex items-center justify-center gap-2 px-5 py-3 bg-[#6B1D2F] hover:from-blue-700 hover:to-indigo-700 text-white rounded-2xl text-xs sm:text-sm font-extrabold shadow-lg shadow-rose-500/25 transition-all duration-150 active:scale-95 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Upload New Assignment</span>
@@ -130,7 +130,7 @@ export const TeacherHomework: React.FC = () => {
       </div>
 
       {/* 2. Interactive Class & Section Filter Bar */}
-      <div className="bg-white dark:bg-[#121F2F] rounded-2xl p-4 border border-slate-200/80 dark:border-[#1E3146] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-[#1A1114] rounded-2xl p-4 border border-slate-200/80 dark:border-[#2E1A20] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         
         {/* Class Selector Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
@@ -143,7 +143,7 @@ export const TeacherHomework: React.FC = () => {
               onClick={() => setSelectedClassFilter(cls)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
                 selectedClassFilter === cls
-                  ? 'bg-[#002B66] text-white shadow-sm dark:bg-amber-400 dark:text-slate-950 scale-102'
+                  ? 'bg-[#6B1D2F] text-white shadow-sm dark:bg-amber-400 dark:text-slate-950 scale-102'
                   : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10'
               }`}
             >
@@ -164,7 +164,7 @@ export const TeacherHomework: React.FC = () => {
                 onClick={() => setSelectedSectionFilter(sec)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   selectedSectionFilter === sec
-                    ? 'bg-white dark:bg-[#1E3146] text-[#002B66] dark:text-white shadow-xs font-black'
+                    ? 'bg-white dark:bg-[#2E1A20] text-[#6B1D2F] dark:text-white shadow-xs font-black'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
                 }`}
               >
@@ -183,7 +183,7 @@ export const TeacherHomework: React.FC = () => {
           return (
             <div 
               key={hw.id} 
-              className="bg-white dark:bg-[#121F2F] p-5 sm:p-6 rounded-3xl border border-slate-200/80 dark:border-[#1E3146] shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-4"
+              className="bg-white dark:bg-[#1A1114] p-5 sm:p-6 rounded-3xl border border-slate-200/80 dark:border-[#2E1A20] shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-4"
             >
               <div className="space-y-3">
                 
@@ -211,7 +211,7 @@ export const TeacherHomework: React.FC = () => {
 
                 {/* Assignment Title & Details */}
                 <div>
-                  <h3 className="font-black text-base sm:text-lg text-[#002B66] dark:text-white m-0">
+                  <h3 className="font-black text-base sm:text-lg text-[#6B1D2F] dark:text-white m-0">
                     {hw.title}
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed m-0">
@@ -253,7 +253,7 @@ export const TeacherHomework: React.FC = () => {
                     <Calendar className="w-3.5 h-3.5 text-slate-400" />
                     <span>Due: <strong>{hw.dueDate}</strong></span>
                   </span>
-                  <span className="font-bold text-[#002B66] dark:text-white">
+                  <span className="font-bold text-[#6B1D2F] dark:text-white">
                     {hw.submissionCount}/{hw.totalStudents} Submissions ({submissionPercent}%)
                   </span>
                 </div>
@@ -261,7 +261,7 @@ export const TeacherHomework: React.FC = () => {
                 {/* Submission Progress bar */}
                 <div className="w-full bg-slate-100 dark:bg-white/10 h-2 rounded-full overflow-hidden">
                   <div 
-                    className="bg-gradient-to-r from-emerald-500 to-teal-400 h-full rounded-full transition-all duration-500"
+                    className="bg-[#6B1D2F] h-full rounded-full transition-all duration-500"
                     style={{ width: `${submissionPercent}%` }}
                   />
                 </div>
@@ -283,7 +283,7 @@ export const TeacherHomework: React.FC = () => {
       </div>
 
       {filteredHomework.length === 0 && (
-        <div className="p-12 text-center bg-white dark:bg-[#121F2F] rounded-3xl border border-slate-200/80 dark:border-[#1E3146] space-y-3">
+        <div className="p-12 text-center bg-white dark:bg-[#1A1114] rounded-3xl border border-slate-200/80 dark:border-[#2E1A20] space-y-3">
           <BookOpen className="w-10 h-10 text-slate-400 mx-auto" />
           <h4 className="font-bold text-slate-700 dark:text-slate-200 text-base">
             No assignments for Class {selectedClassFilter}-{selectedSectionFilter}
@@ -304,17 +304,17 @@ export const TeacherHomework: React.FC = () => {
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
           <div 
-            className="bg-white dark:bg-[#101D2C] rounded-3xl shadow-2xl w-full max-w-xl border border-slate-200 dark:border-[#1E3146] overflow-hidden flex flex-col max-h-[92vh]"
+            className="bg-white dark:bg-[#101D2C] rounded-3xl shadow-2xl w-full max-w-xl border border-slate-200 dark:border-[#2E1A20] overflow-hidden flex flex-col max-h-[92vh]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="p-5 border-b border-slate-100 dark:border-white/10 flex items-center justify-between bg-gradient-to-r from-slate-50 to-white dark:from-[#0B1724] dark:to-[#101D2C]">
+            <div className="p-5 border-b border-slate-100 dark:border-white/10 flex items-center justify-between bg-[#6B1D2F] to-white dark:from-[#0B1724] dark:to-[#101D2C]">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-md">
                   <Upload className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-base text-[#002B66] dark:text-white m-0">
+                  <h3 className="font-extrabold text-base text-[#6B1D2F] dark:text-white m-0">
                     Upload Class Assignment
                   </h3>
                   <p className="text-xs text-slate-400 m-0">
@@ -518,7 +518,7 @@ export const TeacherHomework: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 text-xs font-black bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl shadow-md transition-all active:scale-95 cursor-pointer"
+                  className="px-5 py-2.5 text-xs font-black bg-[#6B1D2F] hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl shadow-md transition-all active:scale-95 cursor-pointer"
                 >
                   Publish to Class {formData.class}-{formData.section}
                 </button>

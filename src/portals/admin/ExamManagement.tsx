@@ -278,7 +278,7 @@ export const ExamManagement: React.FC<Props> = ({ role = 'ADMIN' }) => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-xl font-bold text-[#17324D] dark:text-slate-100 m-0">
+          <h2 className="text-xl font-bold text-[#6B1D2F] dark:text-slate-100 m-0">
             {isTeacher ? 'My Subject Results' : 'Examinations & Marksheet Approval'}
           </h2>
           <p className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">
@@ -291,7 +291,7 @@ export const ExamManagement: React.FC<Props> = ({ role = 'ADMIN' }) => {
           <button
             onClick={openMarks}
             disabled={isTeacher && teacherAssignments.length === 0}
-            className="flex items-center gap-2 px-3.5 py-2 bg-[#17324D] hover:bg-[#0f2438] dark:bg-[#159D96] dark:hover:bg-[#11847e] disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-lg text-sm font-semibold shadow-xs transition-colors cursor-pointer"
+            className="flex items-center gap-2 px-3.5 py-2 bg-[#6B1D2F] hover:bg-[#0f2438] dark:bg-[#159D96] dark:hover:bg-[#11847e] disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-lg text-sm font-semibold shadow-xs transition-colors cursor-pointer"
           >
             <PencilLine className="w-4 h-4" />
             Enter Marks
@@ -307,7 +307,7 @@ export const ExamManagement: React.FC<Props> = ({ role = 'ADMIN' }) => {
           )}
           <button
             onClick={handleDownload}
-            className="flex items-center gap-2 px-3.5 py-2 bg-white dark:bg-[#121F2F] border border-[#E3EAF0] dark:border-white/10 text-[#17324D] dark:text-slate-200 rounded-lg text-sm font-semibold hover:border-teal-300 transition-colors cursor-pointer"
+            className="flex items-center gap-2 px-3.5 py-2 bg-white dark:bg-[#1A1114] border border-[#E3EAF0] dark:border-white/10 text-[#6B1D2F] dark:text-slate-200 rounded-lg text-sm font-semibold hover:border-teal-300 transition-colors cursor-pointer"
           >
             <Download />
             Export
@@ -342,7 +342,7 @@ export const ExamManagement: React.FC<Props> = ({ role = 'ADMIN' }) => {
             <div
               key={exam.id}
               className={`flex items-center gap-1 rounded-lg px-1 py-1 whitespace-nowrap transition-all shrink-0 ${
-                active ? 'bg-[#17324D] shadow-xs' : 'hover:bg-slate-100 dark:hover:bg-white/5'
+                active ? 'bg-[#6B1D2F] shadow-xs' : 'hover:bg-slate-100 dark:hover:bg-white/5'
               }`}
             >
               <button
@@ -387,14 +387,14 @@ export const ExamManagement: React.FC<Props> = ({ role = 'ADMIN' }) => {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search students or subjects…"
-          className="w-full max-w-xs pl-9 pr-3 py-2 text-sm border border-[#E3EAF0] dark:border-white/10 dark:bg-[#121F2F] dark:text-slate-100 rounded-lg focus:outline-hidden focus:border-[#159D96]"
+          className="w-full max-w-xs pl-9 pr-3 py-2 text-sm border border-[#E3EAF0] dark:border-white/10 dark:bg-[#1A1114] dark:text-slate-100 rounded-lg focus:outline-hidden focus:border-[#159D96]"
         />
       </div>
 
       {/* Marks Table */}
-      <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 shadow-xs overflow-hidden">
+      <div className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 shadow-xs overflow-hidden">
         <div className="p-4 border-b border-[#E3EAF0] dark:border-white/10 bg-[#F7F9FC] dark:bg-white/5 flex justify-between items-center">
-          <span className="text-xs font-bold text-[#17324D] dark:text-slate-100 uppercase tracking-wider">
+          <span className="text-xs font-bold text-[#6B1D2F] dark:text-slate-100 uppercase tracking-wider">
             Consolidated Marks Roster
           </span>
           <span className="text-xs text-slate-500 dark:text-slate-400">
@@ -417,7 +417,7 @@ export const ExamManagement: React.FC<Props> = ({ role = 'ADMIN' }) => {
             <tbody className="divide-y divide-[#E3EAF0] dark:divide-white/10">
               {examResults.map((r) => (
                 <tr key={r.id} className="hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
-                  <td className="px-5 py-3.5 font-semibold text-[#17324D] dark:text-slate-100">{r.studentName}</td>
+                  <td className="px-5 py-3.5 font-semibold text-[#6B1D2F] dark:text-slate-100">{r.studentName}</td>
                   <td className="px-5 py-3.5 font-medium text-slate-600 dark:text-slate-300">Class {r.class}</td>
                   <td className="px-5 py-3.5 text-slate-700 dark:text-slate-200">{r.subject}</td>
                   <td className="px-5 py-3.5 font-bold text-teal-600">{r.marksObtained}</td>
@@ -451,9 +451,9 @@ export const ExamManagement: React.FC<Props> = ({ role = 'ADMIN' }) => {
       {/* Create / Edit Exam Schedule Modal (admin only) */}
       {isCreateOpen && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white dark:bg-[#121F2F] rounded-xl shadow-xl w-full max-w-md border border-[#E3EAF0] dark:border-white/10 overflow-hidden my-auto">
+          <div className="bg-white dark:bg-[#1A1114] rounded-xl shadow-xl w-full max-w-md border border-[#E3EAF0] dark:border-white/10 overflow-hidden my-auto">
             <div className="p-5 border-b border-[#E3EAF0] dark:border-white/10 bg-[#F7F9FC] dark:bg-[#0E1A29] flex items-center justify-between">
-              <h3 className="font-bold text-base text-[#17324D] dark:text-white m-0">
+              <h3 className="font-bold text-base text-[#6B1D2F] dark:text-white m-0">
                 {editingExamId ? 'Edit Examination Schedule' : 'Schedule an Examination'}
               </h3>
               <button onClick={() => { setIsCreateOpen(false); setEditingExamId(null); }} className="text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 cursor-pointer">
@@ -560,10 +560,10 @@ export const ExamManagement: React.FC<Props> = ({ role = 'ADMIN' }) => {
       {/* Enter / Edit Marks Modal (admin: any scope · teacher: own assignments) */}
       {isMarksOpen && selectedExam && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-[#121F2F] rounded-2xl shadow-xl w-full max-w-2xl border border-[#E3EAF0] dark:border-white/10 overflow-hidden my-auto">
+          <div className="bg-white dark:bg-[#1A1114] rounded-2xl shadow-xl w-full max-w-2xl border border-[#E3EAF0] dark:border-white/10 overflow-hidden my-auto">
             <div className="p-5 border-b border-[#E3EAF0] dark:border-white/10 bg-[#F7F9FC] dark:bg-[#0E1A29] flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <h3 className="font-bold text-base text-[#17324D] dark:text-white m-0 truncate">Enter Marks · {selectedExam.name}</h3>
+                <h3 className="font-bold text-base text-[#6B1D2F] dark:text-white m-0 truncate">Enter Marks · {selectedExam.name}</h3>
                 <p className="text-xs text-[#687789] dark:text-slate-400 mt-1 m-0">
                   {selectedExam.term} · {selectedExam.academicYear} ·{' '}
                   <span className={selectedExam.status === 'Published' ? 'text-emerald-600 font-semibold' : 'font-semibold'}>
@@ -640,7 +640,7 @@ export const ExamManagement: React.FC<Props> = ({ role = 'ADMIN' }) => {
 
             <div className="px-5 pt-3 flex items-center justify-between text-xs">
               <span className="text-[#687789] dark:text-slate-400">
-                <b className="text-[#17324D] dark:text-white">{marksSubject}</b> · Class {marksClass}-{marksSection} · {marksRoster.length} students
+                <b className="text-[#6B1D2F] dark:text-white">{marksSubject}</b> · Class {marksClass}-{marksSection} · {marksRoster.length} students
               </span>
               <span className="font-semibold text-[#159D96]">{enteredCount}/{marksRoster.length} entered</span>
             </div>
@@ -659,9 +659,9 @@ export const ExamManagement: React.FC<Props> = ({ role = 'ADMIN' }) => {
                     const grade = pct !== null ? gradeFromPercent(pct) : null;
                     return (
                       <div key={s.id} className="flex items-center gap-3 p-2.5 rounded-xl border border-[#E3EAF0] dark:border-white/10 bg-[#F7F9FC] dark:bg-[#0E1A29]">
-                        <div className="w-8 h-8 rounded-lg bg-white dark:bg-[#0B1A2C] border border-[#E3EAF0] dark:border-white/10 flex items-center justify-center font-bold text-xs text-[#17324D] dark:text-white shrink-0">{s.rollNo}</div>
+                        <div className="w-8 h-8 rounded-lg bg-white dark:bg-[#0B1A2C] border border-[#E3EAF0] dark:border-white/10 flex items-center justify-center font-bold text-xs text-[#6B1D2F] dark:text-white shrink-0">{s.rollNo}</div>
                         <div className="min-w-0 flex-1">
-                          <div className="font-semibold text-sm text-[#17324D] dark:text-white truncate">{s.name}</div>
+                          <div className="font-semibold text-sm text-[#6B1D2F] dark:text-white truncate">{s.name}</div>
                           <div className="text-[11px] text-[#687789] dark:text-slate-400 font-mono">{s.admissionNo}</div>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">

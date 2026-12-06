@@ -4,7 +4,7 @@
 
 @theme {
   --font-serif: 'Playfair Display', Georgia, Cambria, 'Times New Roman', Times, serif;
-  --font-sans: 'Source Sans 3', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-playfair: 'Playfair Display', Georgia, serif;
   --font-source: 'Source Sans 3', 'Inter', sans-serif;
 }
@@ -29,33 +29,33 @@
 
 @layer base {
   :root {
-    --primary-navy: #17324D;
-    --primary-teal: #159D96;
-    --teal-hover: #11847e;
-    --soft-mint: #E8F6F3;
-    --app-bg: #F7F9FC;
+    --primary-navy: #6B1D2F;
+    --primary-teal: #6B1D2F;
+    --teal-hover: #6B1D2F;
+    --soft-mint: #FFE4E6;
+    --app-bg: #FAF7F5;
     --card-surface: #FFFFFF;
-    --slate-text: #243447;
-    --muted-slate: #687789;
-    --border-color: #E3EAF0;
+    --slate-text: #1E293B;
+    --muted-slate: #64748B;
+    --border-color: #FCE7EA;
   }
 
   .dark {
-    --primary-navy: #0B1928;
-    --primary-teal: #159D96;
-    --teal-hover: #19b3ab;
-    --soft-mint: #132d3e;
-    --app-bg: #0B131E;
-    --card-surface: #121F2F;
-    --slate-text: #E1E7EE;
-    --muted-slate: #93A4B8;
-    --border-color: #1E3146;
+    --primary-navy: #6B1D2F;
+    --primary-teal: #6B1D2F;
+    --teal-hover: #6B1D2F;
+    --soft-mint: #2D1218;
+    --app-bg: #0F0A0C;
+    --card-surface: #1A1114;
+    --slate-text: #F1F5F9;
+    --muted-slate: #94A3B8;
+    --border-color: #2E1A20;
   }
 
   body {
     background-color: var(--app-bg);
     color: var(--slate-text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     margin: 0;
     padding: 0;

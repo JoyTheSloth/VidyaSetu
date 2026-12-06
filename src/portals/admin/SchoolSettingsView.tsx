@@ -24,7 +24,7 @@ export const SchoolSettingsView: React.FC = () => {
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h2 className="text-xl font-bold text-[#17324D] dark:text-white m-0">School Tenant Configuration</h2>
+        <h2 className="text-xl font-bold text-[#6B1D2F] dark:text-white m-0">School Tenant Configuration</h2>
         <p className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">Customize school details, academic session, and contact info (BHIMS)</p>
       </div>
 
@@ -35,7 +35,7 @@ export const SchoolSettingsView: React.FC = () => {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-6 shadow-xs space-y-5">
+      <form onSubmit={handleSubmit} className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-6 shadow-xs space-y-5">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="text-xs font-semibold text-[#243447] dark:text-slate-100 block mb-1">School Name</label>

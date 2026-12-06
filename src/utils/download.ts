@@ -101,7 +101,7 @@ export function printReport(title: string, bodyHtml: string) {
   win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${title}</title>
   <style>
     *{box-sizing:border-box}
-    body{font-family:'Source Sans 3',Arial,sans-serif;color:#17324D;margin:32px}
+    body{font-family:'Source Sans 3',Arial,sans-serif;color:#6B1D2F;margin:32px}
     h1{font-size:20px;margin:0 0 4px}
     .sub{color:#687789;font-size:12px;margin-bottom:20px}
     table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}

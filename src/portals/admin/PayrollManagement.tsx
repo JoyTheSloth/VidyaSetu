@@ -212,7 +212,7 @@ export const PayrollManagement: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-xl font-bold text-[#17324D] dark:text-white m-0">Payroll Management</h2>
+          <h2 className="text-xl font-bold text-[#6B1D2F] dark:text-white m-0">Payroll Management</h2>
           <p className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">Record staff salary payments, track status and export payslip reports</p>
         </div>
         <div className="flex items-center gap-2">
@@ -234,21 +234,21 @@ export const PayrollManagement: React.FC = () => {
       {/* Summary cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {summaryCards.map((c) => (
-          <div key={c.label} className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
+          <div key={c.label} className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 p-5 shadow-xs">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-[#687789] dark:text-slate-400">{c.label}</span>
               <span className={`p-1.5 rounded-lg ${c.tone}`}>
                 <c.icon className="w-4 h-4" />
               </span>
             </div>
-            <div className="text-2xl font-bold text-[#17324D] dark:text-white mt-3 tracking-tight">{c.value}</div>
+            <div className="text-2xl font-bold text-[#6B1D2F] dark:text-white mt-3 tracking-tight">{c.value}</div>
             <div className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">{c.sub}</div>
           </div>
         ))}
       </div>
 
       {/* Controls */}
-      <div className="bg-white dark:bg-[#121F2F] p-4 rounded-xl border border-[#E3EAF0] dark:border-white/10 shadow-xs flex flex-col gap-3">
+      <div className="bg-white dark:bg-[#1A1114] p-4 rounded-xl border border-[#E3EAF0] dark:border-white/10 shadow-xs flex flex-col gap-3">
         <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
           <div className="relative w-full lg:w-72">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -323,7 +323,7 @@ export const PayrollManagement: React.FC = () => {
 
       {/* Bulk action bar */}
       {selected.size > 0 && (
-        <div className="flex items-center justify-between gap-3 bg-[#17324D] dark:bg-[#0F1B29] text-white px-4 py-3 rounded-xl shadow-xs sticky top-2 z-10">
+        <div className="flex items-center justify-between gap-3 bg-[#6B1D2F] dark:bg-[#0F1B29] text-white px-4 py-3 rounded-xl shadow-xs sticky top-2 z-10">
           <div className="flex items-center gap-2 text-sm font-semibold">
             <BadgeIndianRupee className="w-4 h-4 text-emerald-300" />
             {selected.size} record{selected.size > 1 ? 's' : ''} selected
@@ -343,7 +343,7 @@ export const PayrollManagement: React.FC = () => {
       )}
 
       {/* Table */}
-      <div className="bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 shadow-xs overflow-hidden">
+      <div className="bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="bg-[#F7F9FC] dark:bg-white/5 text-xs font-semibold text-[#687789] dark:text-slate-400 uppercase border-b border-[#E3EAF0] dark:border-white/10">
@@ -386,14 +386,14 @@ export const PayrollManagement: React.FC = () => {
                       )}
                     </td>
                     <td className="px-4 py-3.5">
-                      <div className="font-semibold text-[#17324D] dark:text-white">{p.staffName}</div>
+                      <div className="font-semibold text-[#6B1D2F] dark:text-white">{p.staffName}</div>
                       <div className="text-[11px] text-[#687789] dark:text-slate-400">{p.employeeId} • {p.designation}</div>
                     </td>
                     <td className="px-4 py-3.5 text-slate-700 dark:text-slate-300">{p.department}</td>
                     <td className="px-4 py-3.5">
                       <span className="text-[10px] font-semibold text-slate-600 dark:text-slate-300">{p.employeeType}</span>
                     </td>
-                    <td className="px-4 py-3.5 text-right font-semibold text-[#17324D] dark:text-white">{inr(p.netSalary)}</td>
+                    <td className="px-4 py-3.5 text-right font-semibold text-[#6B1D2F] dark:text-white">{inr(p.netSalary)}</td>
                     <td className="px-4 py-3.5">
                       <button
                         onClick={() => setStatusFilter(p.status)}
@@ -450,9 +450,9 @@ export const PayrollManagement: React.FC = () => {
       {/* Pay modal (single or bulk) */}
       {payTarget && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#121F2F] rounded-xl shadow-xl w-full max-w-lg border border-[#E3EAF0] dark:border-white/10 overflow-hidden">
+          <div className="bg-white dark:bg-[#1A1114] rounded-xl shadow-xl w-full max-w-lg border border-[#E3EAF0] dark:border-white/10 overflow-hidden">
             <div className="p-5 border-b border-[#E3EAF0] dark:border-white/10 flex items-center justify-between bg-[#F7F9FC] dark:bg-white/5">
-              <h3 className="font-bold text-base text-[#17324D] dark:text-white m-0">
+              <h3 className="font-bold text-base text-[#6B1D2F] dark:text-white m-0">
                 {payTarget.length > 1 ? `Mark ${payTarget.length} Records Paid` : `Record Payment — ${payTarget[0]?.staffName}`}
               </h3>
               <button onClick={() => setPayTarget(null)} className="text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 cursor-pointer">

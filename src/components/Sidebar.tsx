@@ -3,7 +3,7 @@ import {
   Building2, Users, GraduationCap, CheckCircle2, 
   Calendar, BookOpen, Bell, Settings, Award, 
   UserCheck, BookMarked, Bus, X, Pencil,
-  Wallet, Clock, MessageSquare, FileWarning
+  Wallet, Clock, MessageSquare, FileWarning, PanelLeftClose, PanelLeftOpen
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { EditProfileModal } from './EditProfileModal';
@@ -25,6 +25,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 }) => {
   const { currentUser } = useApp();
   const [showEditModal, setShowEditModal] = useState<boolean>(false);
+  const [isCollapsed, setIsCollapsed] = useState<boolean>(false);
 
   // Role-based navigation items matching Vidyasetu & School Desk specs
   const getNavItems = () => {
@@ -58,7 +59,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         ];
       case 'STUDENT':
         return [
-          { id: 'dashboard', label: 'Dashboard', icon: Building2 },
+          { id: 'dashboard', label: 'Academic Hub', icon: GraduationCap },
           { id: 'van_location', label: 'Van Tracking', icon: Bus },
           { id: 'student_attendance', label: 'Attendance', icon: CheckCircle2 },
           { id: 'student_fees', label: 'Fee Payments', icon: UserCheck },
@@ -68,7 +69,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
           { id: 'student_results', label: 'Examinations', icon: Award },
           { id: 'chat', label: 'Messages', icon: MessageSquare },
           { id: 'announcements', label: 'Notices', icon: Bell },
-          { id: 'student_dashboard', label: 'Academic Hub', icon: GraduationCap },
         ];
       default:
         return [];
@@ -87,11 +87,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
         />
       )}
 
-      {/* Deep Royal Navy Sidebar with Premium Modern Aesthetics */}
+      {/* Solid Deep Crimson Sidebar */}
       <aside className={`
         fixed top-0 bottom-0 left-0 z-50 md:sticky md:top-0
-        w-64 bg-linear-to-b from-[#002252] via-[#002B66] to-[#001D45] text-white flex flex-col shrink-0 h-screen border-r border-[#003882]/40 select-none
-        transition-transform duration-300 ease-in-out shadow-2xl overflow-hidden
+        ${isCollapsed ? 'w-64 md:w-20' : 'w-64'} bg-[#6B1D2F] text-white flex flex-col shrink-0 h-screen border-r border-[#541524] select-none
+        transition-all duration-300 ease-in-out shadow-xl overflow-hidden
         ${isOpenMobile ? 'translate-x-0' : '-translate-x-full md:translate-x-0 pointer-events-none md:pointer-events-auto'}
       `}>
         {/* Subtle geometric dot matrix texture in sidebar */}
@@ -108,7 +108,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="absolute -bottom-24 -right-24 w-48 h-48 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
 
         {/* Brand Header with School Crest */}
-        <div className="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between relative z-10 backdrop-blur-xs">
+        <div className={`p-4 border-b border-white/15 flex items-center ${isCollapsed ? 'md:justify-center md:px-2' : 'justify-between'} relative z-10`}>
           <div 
             onClick={onGoHome}
             className={`flex items-center gap-3 ${onGoHome ? 'cursor-pointer hover:opacity-90 transition-opacity' : ''}`}
@@ -117,27 +117,35 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <img 
               src="/assets/school_logo.jpg" 
               alt="School Logo" 
-              className="w-10 h-10 rounded-full bg-white p-0.5 object-contain shadow-md border-2 border-amber-400/80 shrink-0"
+              className="w-10 h-10 rounded-full bg-white p-0.5 object-contain shadow-md border-2 border-white/80 shrink-0"
             />
-            <div className="overflow-hidden">
-              <div className="font-black text-sm tracking-tight leading-none text-white truncate">
-                BHAKTIVEDANTA
+            {!isCollapsed && (
+              <div className="overflow-hidden">
+                <div className="font-black text-sm tracking-tight leading-none text-white truncate">
+                  BHAKTIVEDANTA
+                </div>
+                <div className="text-[9px] text-rose-100 font-bold tracking-wider uppercase mt-1 truncate">
+                  MISSION HR. SEC. SCHOOL
+                </div>
               </div>
-              <div className="text-[9px] text-amber-300 font-bold tracking-wider uppercase mt-1 truncate">
-                MISSION HR. SEC. SCHOOL
-              </div>
-              <div className="text-[8px] text-slate-300 font-medium tracking-wider uppercase flex items-center gap-1 mt-0.5">
-                <span>POWERED BY</span>
-                <span className="font-vidyasetu text-white font-bold tracking-normal text-[9.5px]">Vidyasetu</span>
-              </div>
-            </div>
+            )}
           </div>
+
+          {/* Desktop Minimize / Expand Button (ChatGPT-style) */}
+          <button
+            onClick={() => setIsCollapsed(prev => !prev)}
+            className="hidden md:flex items-center justify-center w-8 h-8 rounded-lg text-rose-100 hover:bg-white/15 hover:text-white transition-colors cursor-pointer shrink-0"
+            title={isCollapsed ? 'Open sidebar' : 'Close sidebar'}
+            aria-label={isCollapsed ? 'Open sidebar' : 'Close sidebar'}
+          >
+            {isCollapsed ? <PanelLeftOpen className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
+          </button>
 
           {/* Close button for mobile */}
           {onCloseMobile && (
             <button 
               onClick={onCloseMobile}
-              className="md:hidden text-slate-300 hover:text-white p-1.5 rounded-xl hover:bg-white/10 transition-colors"
+              className="md:hidden text-white/80 hover:text-white p-1.5 rounded-xl hover:bg-white/10 transition-colors"
               aria-label="Close menu"
             >
               <X className="w-4 h-4" />
@@ -145,11 +153,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
           )}
         </div>
 
-        {/* Navigation list with clean active highlight */}
+        {/* Navigation list with clean white active highlight */}
         <nav className="flex-1 px-3 py-4 space-y-1.5 overflow-y-auto relative z-10">
-          <div className="px-3 pb-1 text-[10px] font-bold tracking-widest uppercase text-slate-400/80">
-            Main Menu
-          </div>
+          {!isCollapsed && (
+            <div className="px-3 pb-1 text-[10px] font-bold tracking-widest uppercase text-rose-200/75">
+              Main Menu
+            </div>
+          )}
           {navItems.map((item, idx) => {
             const Icon = item.icon;
             const isActive = currentTab === item.id;
@@ -157,29 +167,30 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button
                 key={`${item.id}_${idx}`}
                 onClick={() => onSelectTab(item.id)}
-                className={`group relative w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-200 cursor-pointer ${
+                title={isCollapsed ? item.label : undefined}
+                className={`group relative w-full flex items-center ${isCollapsed ? 'md:justify-center md:px-2' : 'gap-3 px-3.5'} py-2.5 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-200 cursor-pointer ${
                   isActive 
-                    ? 'bg-linear-to-r from-amber-400 to-amber-500 text-slate-950 font-black shadow-lg shadow-amber-400/20' 
-                    : 'text-slate-300 hover:text-white hover:bg-white/10 active:scale-98'
+                    ? 'bg-white text-[#6B1D2F] font-black shadow-md' 
+                    : 'text-rose-100 hover:text-white hover:bg-white/10 active:scale-98'
                 }`}
               >
                 <div className={`p-1 rounded-lg transition-transform duration-200 ${
                   isActive 
-                    ? 'text-slate-950' 
-                    : 'text-slate-300 group-hover:text-amber-300 group-hover:scale-110'
+                    ? 'text-[#6B1D2F]' 
+                    : 'text-rose-100 group-hover:text-white group-hover:scale-110'
                 }`}>
                   <Icon className="w-4 h-4 shrink-0" />
                 </div>
-                <span className="truncate">{item.label}</span>
+                {!isCollapsed && <span className="truncate">{item.label}</span>}
               </button>
             );
           })}
         </nav>
 
-        {/* User profile footer - Interactive: Click to edit teacher/user profile */}
+        {/* User profile footer */}
         <div 
-          onClick={() => setShowEditModal(true)}
-          className="p-3 border-t border-white/10 bg-[#00193D] hover:bg-[#002554] relative z-10 transition-all duration-150 cursor-pointer group select-none"
+          onClick={() => onSelectTab('edit_profile')}
+          className={`p-3 border-t border-white/15 bg-[#541524] hover:bg-[#5C1728] relative z-10 transition-all duration-150 cursor-pointer group select-none ${isCollapsed ? 'md:flex md:justify-center' : ''}`}
           title="Click to edit profile & photograph"
         >
           <div className="flex items-center gap-3 overflow-hidden">
@@ -192,7 +203,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   className="w-10 h-10 rounded-xl object-cover object-top border-2 border-amber-400 shadow-md group-hover:scale-105 group-hover:border-amber-300 transition-all"
                 />
               ) : (
-                <div className="w-10 h-10 rounded-xl bg-linear-to-tr from-amber-400 to-amber-300 text-slate-950 font-black flex items-center justify-center text-xs shadow-xs border border-amber-300 group-hover:scale-105 transition-transform">
+                <div className="w-10 h-10 rounded-xl bg-[#6B1D2F] text-slate-950 font-black flex items-center justify-center text-xs shadow-xs border border-amber-300 group-hover:scale-105 transition-transform">
                   {currentUser.name.charAt(0)}
                 </div>
               )}

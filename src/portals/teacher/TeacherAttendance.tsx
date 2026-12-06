@@ -508,7 +508,7 @@ export const TeacherAttendance: React.FC = () => {
   const studentTally = tally(studentRecords);
 
   const inputCls = 'px-3 py-2 text-sm bg-white dark:bg-[#0B1A2C] border border-[#E3EAF0] dark:border-white/10 rounded-lg focus:outline-hidden focus:border-[#159D96] cursor-pointer';
-  const cardCls = 'bg-white dark:bg-[#121F2F] rounded-xl border border-[#E3EAF0] dark:border-white/10 shadow-xs';
+  const cardCls = 'bg-white dark:bg-[#1A1114] rounded-xl border border-[#E3EAF0] dark:border-white/10 shadow-xs';
 
   const subTabs: { key: SubTab; label: string; icon: React.ReactNode }[] = [
     { key: 'mark', label: 'Mark', icon: <ClipboardList className="w-4 h-4" /> },
@@ -527,14 +527,14 @@ export const TeacherAttendance: React.FC = () => {
               <Users className="w-5 h-5 text-[#159D96]" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-[#17324D] dark:text-white m-0">Attendance</h2>
+              <h2 className="text-xl font-bold text-[#6B1D2F] dark:text-white m-0">Attendance</h2>
               <p className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">
                 {isTeacher ? `Signed in as ${currentUser.name}` : 'Administrator • full school access'} • {roster.length} students in current class
               </p>
             </div>
           </div>
           <div className="flex items-center gap-2 text-[11px] text-[#687789] dark:text-slate-400">
-            <span className={`flex items-center gap-1 px-2 py-1 rounded border ${isAdmin ? 'bg-[#17324D]/10 text-[#17324D] border-[#17324D]/30 dark:text-white' : 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-900'}`}>
+            <span className={`flex items-center gap-1 px-2 py-1 rounded border ${isAdmin ? 'bg-[#6B1D2F]/10 text-[#6B1D2F] border-[#6B1D2F]/30 dark:text-white' : 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-900'}`}>
               <ShieldCheck className="w-3.5 h-3.5" /> {currentUser.role}
             </span>
           </div>
@@ -576,7 +576,7 @@ export const TeacherAttendance: React.FC = () => {
             className={`flex items-center gap-1.5 px-4 py-2 -mb-px text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
               subTab === t.key
                 ? 'text-[#159D96] border-[#159D96]'
-                : 'text-[#687789] border-transparent hover:text-[#17324D] dark:hover:text-white'
+                : 'text-[#687789] border-transparent hover:text-[#6B1D2F] dark:hover:text-white'
             }`}
           >
             {t.icon} {t.label}
@@ -624,7 +624,7 @@ export const TeacherAttendance: React.FC = () => {
           {/* Summary strip */}
           <div className="grid grid-cols-2 sm:grid-cols-6 gap-3">
             {[
-              { l: 'Enrolled', v: roster.length, c: 'text-[#17324D] dark:text-white' },
+              { l: 'Enrolled', v: roster.length, c: 'text-[#6B1D2F] dark:text-white' },
               { l: 'Present', v: dayPresent, c: 'text-emerald-600' },
               { l: 'Absent', v: dayAbsent, c: 'text-rose-600' },
               { l: 'Late', v: dayLate, c: 'text-amber-600' },
@@ -650,7 +650,7 @@ export const TeacherAttendance: React.FC = () => {
               </button>
               {selectedIds.size > 0 ? (
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-semibold text-[#17324D] dark:text-white">
+                  <span className="text-xs font-semibold text-[#6B1D2F] dark:text-white">
                     Mark {selectedIds.size} selected:
                   </span>
                   {STATUSES.map(st => (
@@ -673,7 +673,7 @@ export const TeacherAttendance: React.FC = () => {
           {/* Roster */}
           <div className={`${cardCls} overflow-hidden`}>
             <div className="p-4 border-b border-[#E3EAF0] dark:border-white/10 bg-[#F7F9FC] dark:bg-[#0B1A2C] flex items-center justify-between gap-2">
-              <div className="font-bold text-sm text-[#17324D] dark:text-white">
+              <div className="font-bold text-sm text-[#6B1D2F] dark:text-white">
                 Class {selectedClass}-{selectedSection}
                 {periodNum ? <span className="ml-1 text-[#159D96]">· Period {periodNum}</span> : <span className="ml-1 text-[#687789] font-normal">· Full day</span>}
               </div>
@@ -694,11 +694,11 @@ export const TeacherAttendance: React.FC = () => {
                         <button onClick={() => toggleSelect(s.id)} className="text-[#159D96] shrink-0 cursor-pointer" aria-label={`Select ${s.name}`}>
                           {checked ? <CheckSquare className="w-5 h-5" /> : <Square className="w-5 h-5 text-slate-300 dark:text-slate-500" />}
                         </button>
-                        <div className="w-9 h-9 rounded-lg bg-[#F7F9FC] dark:bg-[#0B1A2C] border border-[#E3EAF0] dark:border-white/10 flex items-center justify-center font-bold text-xs text-[#17324D] dark:text-white shrink-0">{s.rollNo}</div>
+                        <div className="w-9 h-9 rounded-lg bg-[#F7F9FC] dark:bg-[#0B1A2C] border border-[#E3EAF0] dark:border-white/10 flex items-center justify-center font-bold text-xs text-[#6B1D2F] dark:text-white shrink-0">{s.rollNo}</div>
                         <div>
                           <button
                             onClick={() => setSelectedStudentId(s.id)}
-                            className="font-semibold text-sm text-[#17324D] dark:text-white hover:text-[#159D96] cursor-pointer text-left"
+                            className="font-semibold text-sm text-[#6B1D2F] dark:text-white hover:text-[#159D96] cursor-pointer text-left"
                             title="View individual attendance history"
                           >
                             {s.name}
@@ -748,7 +748,7 @@ export const TeacherAttendance: React.FC = () => {
                   key={m}
                   onClick={() => { setRegMode(m); setRegCell(null); }}
                   className={`px-3 py-1.5 rounded-md text-sm font-semibold transition-colors cursor-pointer ${
-                    regMode === m ? 'bg-[#159D96] text-white' : 'text-[#687789] hover:text-[#17324D] dark:hover:text-white'
+                    regMode === m ? 'bg-[#159D96] text-white' : 'text-[#687789] hover:text-[#6B1D2F] dark:hover:text-white'
                   }`}
                 >
                   {m === 'Day' ? 'Daily' : 'Weekly'}
@@ -789,7 +789,7 @@ export const TeacherAttendance: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-2 ml-auto">
-              <button onClick={downloadRegister} className="flex items-center gap-1.5 px-3 py-2 bg-[#F7F9FC] hover:bg-slate-100 dark:bg-[#0B1A2C] dark:hover:bg-white/5 text-[#17324D] dark:text-white border border-[#E3EAF0] dark:border-white/10 rounded-lg text-sm font-semibold cursor-pointer">
+              <button onClick={downloadRegister} className="flex items-center gap-1.5 px-3 py-2 bg-[#F7F9FC] hover:bg-slate-100 dark:bg-[#0B1A2C] dark:hover:bg-white/5 text-[#6B1D2F] dark:text-white border border-[#E3EAF0] dark:border-white/10 rounded-lg text-sm font-semibold cursor-pointer">
                 <Download className="w-4 h-4" /> Download Register
               </button>
             </div>
@@ -799,8 +799,8 @@ export const TeacherAttendance: React.FC = () => {
             <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#159D96]" />
             <span>
               {isAdmin
-                ? <>Administrator view — <b className="text-[#17324D] dark:text-white">every class</b> in the school is in scope and any day cell can be corrected. Click a cell, then pick a status.</>
-                : <>Showing <b className="text-[#17324D] dark:text-white">your assigned classes only</b>, read-only. Use the Mark tab for today's roll-call; corrections to a closed day are made by the administrator.</>}
+                ? <>Administrator view — <b className="text-[#6B1D2F] dark:text-white">every class</b> in the school is in scope and any day cell can be corrected. Click a cell, then pick a status.</>
+                : <>Showing <b className="text-[#6B1D2F] dark:text-white">your assigned classes only</b>, read-only. Use the Mark tab for today's roll-call; corrections to a closed day are made by the administrator.</>}
             </span>
           </div>
 
@@ -808,7 +808,7 @@ export const TeacherAttendance: React.FC = () => {
           {regMode === 'Week' && (
             <div className={`${cardCls} overflow-hidden`}>
               <div className="p-4 border-b border-[#E3EAF0] dark:border-white/10 flex flex-wrap items-center justify-between gap-2">
-                <div className="font-bold text-sm text-[#17324D] dark:text-white">
+                <div className="font-bold text-sm text-[#6B1D2F] dark:text-white">
                   Weekly Register · Class {selectedClass}-{selectedSection} · {fmtDay(weekDays[0])} – {fmtDay(weekDays[5])}
                 </div>
                 <div className="text-[11px] text-[#687789] font-semibold">P Present · A Absent · L Late · E Excused</div>
@@ -839,7 +839,7 @@ export const TeacherAttendance: React.FC = () => {
                           <td className="px-4 py-2">
                             <button
                               onClick={() => setSelectedStudentId(s.id)}
-                              className="font-semibold text-sm text-[#17324D] dark:text-white hover:text-[#159D96] text-left cursor-pointer"
+                              className="font-semibold text-sm text-[#6B1D2F] dark:text-white hover:text-[#159D96] text-left cursor-pointer"
                             >
                               {s.name}
                             </button>
@@ -886,7 +886,7 @@ export const TeacherAttendance: React.FC = () => {
                           Day average
                         </td>
                         {weekDayAverages.map(({ date, t }) => (
-                          <td key={date} className="px-1.5 py-2.5 text-center text-[11px] font-bold text-[#17324D] dark:text-white">
+                          <td key={date} className="px-1.5 py-2.5 text-center text-[11px] font-bold text-[#6B1D2F] dark:text-white">
                             {t.total ? `${t.rate}%` : <span className="font-normal text-[#687789]">—</span>}
                           </td>
                         ))}
@@ -907,7 +907,7 @@ export const TeacherAttendance: React.FC = () => {
                 return (
                   <div className="p-4 border-t border-[#E3EAF0] dark:border-white/10 bg-[#F7F9FC] dark:bg-[#0B1A2C] flex flex-wrap items-center gap-2">
                     <div className="text-xs">
-                      <span className="font-bold text-[#17324D] dark:text-white">{target.name}</span>
+                      <span className="font-bold text-[#6B1D2F] dark:text-white">{target.name}</span>
                       <span className="text-[#687789]">
                         {' '}· {WEEKDAY_SHORT[weekdayIndex(regCell.date)]} {fmtDay(regCell.date)} · {current ? `currently ${current.status.toLowerCase()}` : 'not marked'}
                       </span>
@@ -941,8 +941,8 @@ export const TeacherAttendance: React.FC = () => {
             <>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {[
-                  { l: 'Roll-call Submitted', v: `${dayTotals.classesMarked}/${dayTotals.classesTotal}`, c: 'text-[#17324D] dark:text-white' },
-                  { l: 'Students Enrolled', v: dayTotals.enrolled, c: 'text-[#17324D] dark:text-white' },
+                  { l: 'Roll-call Submitted', v: `${dayTotals.classesMarked}/${dayTotals.classesTotal}`, c: 'text-[#6B1D2F] dark:text-white' },
+                  { l: 'Students Enrolled', v: dayTotals.enrolled, c: 'text-[#6B1D2F] dark:text-white' },
                   { l: 'Attended', v: dayTotals.t.attended, c: 'text-emerald-600' },
                   { l: 'Absent', v: dayTotals.t.Absent, c: 'text-rose-600' },
                 ].map(x => (
@@ -955,7 +955,7 @@ export const TeacherAttendance: React.FC = () => {
 
               <div className={`${cardCls} overflow-hidden`}>
                 <div className="p-4 border-b border-[#E3EAF0] dark:border-white/10 flex flex-wrap items-center justify-between gap-2">
-                  <div className="font-bold text-sm text-[#17324D] dark:text-white">
+                  <div className="font-bold text-sm text-[#6B1D2F] dark:text-white">
                     Daily Overview · {WEEKDAY_SHORT[weekdayIndex(selectedDate)]} {fmtDay(selectedDate)}
                   </div>
                   <span className="text-[11px] text-[#687789]">
@@ -996,7 +996,7 @@ export const TeacherAttendance: React.FC = () => {
                                 <div className="w-20 h-1.5 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
                                   <div className="h-full bg-[#159D96]" style={{ width: `${t.rate}%` }} />
                                 </div>
-                                <span className="font-bold text-[#17324D] dark:text-white text-xs w-9">{t.total ? `${t.rate}%` : '—'}</span>
+                                <span className="font-bold text-[#6B1D2F] dark:text-white text-xs w-9">{t.total ? `${t.rate}%` : '—'}</span>
                               </div>
                             </td>
                             <td className="px-5 py-3 text-right">
@@ -1018,7 +1018,7 @@ export const TeacherAttendance: React.FC = () => {
               </div>
 
               <div className={`${cardCls} overflow-hidden`}>
-                <div className="p-4 border-b border-[#E3EAF0] dark:border-white/10 font-bold text-sm text-[#17324D] dark:text-white">
+                <div className="p-4 border-b border-[#E3EAF0] dark:border-white/10 font-bold text-sm text-[#6B1D2F] dark:text-white">
                   Day Register · Class {selectedClass}-{selectedSection} · {fmtDay(selectedDate)}
                 </div>
                 {roster.length === 0 ? (
@@ -1036,7 +1036,7 @@ export const TeacherAttendance: React.FC = () => {
                             <td className="px-5 py-3">
                               <button
                                 onClick={() => setSelectedStudentId(s.id)}
-                                className="font-semibold text-[#17324D] dark:text-white hover:text-[#159D96] flex items-center gap-1 cursor-pointer"
+                                className="font-semibold text-[#6B1D2F] dark:text-white hover:text-[#159D96] flex items-center gap-1 cursor-pointer"
                               >
                                 {s.name} <ChevronRight className="w-3.5 h-3.5" />
                               </button>
@@ -1068,7 +1068,7 @@ export const TeacherAttendance: React.FC = () => {
           <div className={`${cardCls} p-4 flex flex-wrap items-center gap-3`}>
             <div className="flex items-center gap-1 bg-[#F7F9FC] dark:bg-[#0B1A2C] rounded-lg p-1">
               {(['Day', 'Week', 'Month'] as ReportView[]).map(v => (
-                <button key={v} onClick={() => setReportView(v)} className={`px-3 py-1.5 rounded-md text-sm font-semibold transition-colors cursor-pointer ${reportView === v ? 'bg-[#159D96] text-white' : 'text-[#687789] hover:text-[#17324D] dark:hover:text-white'}`}>
+                <button key={v} onClick={() => setReportView(v)} className={`px-3 py-1.5 rounded-md text-sm font-semibold transition-colors cursor-pointer ${reportView === v ? 'bg-[#159D96] text-white' : 'text-[#687789] hover:text-[#6B1D2F] dark:hover:text-white'}`}>
                   {v}
                 </button>
               ))}
@@ -1104,10 +1104,10 @@ export const TeacherAttendance: React.FC = () => {
               </select>
             </div>
             <div className="flex items-center gap-2 ml-auto">
-              <button onClick={downloadReport} className="flex items-center gap-1.5 px-3 py-2 bg-[#F7F9FC] hover:bg-slate-100 dark:bg-[#0B1A2C] dark:hover:bg-white/5 text-[#17324D] dark:text-white border border-[#E3EAF0] dark:border-white/10 rounded-lg text-sm font-semibold cursor-pointer">
+              <button onClick={downloadReport} className="flex items-center gap-1.5 px-3 py-2 bg-[#F7F9FC] hover:bg-slate-100 dark:bg-[#0B1A2C] dark:hover:bg-white/5 text-[#6B1D2F] dark:text-white border border-[#E3EAF0] dark:border-white/10 rounded-lg text-sm font-semibold cursor-pointer">
                 <Download className="w-4 h-4" /> Download Report
               </button>
-              <button onClick={printReportView} className="flex items-center gap-1.5 px-3 py-2 bg-[#F7F9FC] hover:bg-slate-100 dark:bg-[#0B1A2C] dark:hover:bg-white/5 text-[#17324D] dark:text-white border border-[#E3EAF0] dark:border-white/10 rounded-lg text-sm font-semibold cursor-pointer">
+              <button onClick={printReportView} className="flex items-center gap-1.5 px-3 py-2 bg-[#F7F9FC] hover:bg-slate-100 dark:bg-[#0B1A2C] dark:hover:bg-white/5 text-[#6B1D2F] dark:text-white border border-[#E3EAF0] dark:border-white/10 rounded-lg text-sm font-semibold cursor-pointer">
                 <Printer className="w-4 h-4" /> Print
               </button>
             </div>
@@ -1127,7 +1127,7 @@ export const TeacherAttendance: React.FC = () => {
           {/* Day table */}
           {reportView === 'Day' && (
             <div className={`${cardCls} overflow-hidden`}>
-              <div className="p-4 border-b border-[#E3EAF0] dark:border-white/10 font-bold text-sm text-[#17324D] dark:text-white">
+              <div className="p-4 border-b border-[#E3EAF0] dark:border-white/10 font-bold text-sm text-[#6B1D2F] dark:text-white">
                 Day Register · Class {selectedClass}-{selectedSection} · {selectedDate}
               </div>
               {dayRecordsToRender.length === 0 ? (
@@ -1143,7 +1143,7 @@ export const TeacherAttendance: React.FC = () => {
                         <tr key={r.id} className="hover:bg-slate-50/70 dark:hover:bg-white/5">
                           <td className="px-5 py-3 font-mono text-xs">{students.find(s => s.id === r.studentId)?.rollNo ?? '—'}</td>
                           <td className="px-5 py-3">
-                            <button onClick={() => setSelectedStudentId(r.studentId)} className="font-semibold text-[#17324D] dark:text-white hover:text-[#159D96] flex items-center gap-1 cursor-pointer">
+                            <button onClick={() => setSelectedStudentId(r.studentId)} className="font-semibold text-[#6B1D2F] dark:text-white hover:text-[#159D96] flex items-center gap-1 cursor-pointer">
                               {r.studentName} <ChevronRight className="w-3.5 h-3.5" />
                             </button>
                           </td>
@@ -1162,7 +1162,7 @@ export const TeacherAttendance: React.FC = () => {
           {/* Week / Month summary table */}
           {reportView !== 'Day' && (
             <div className={`${cardCls} overflow-hidden`}>
-              <div className="p-4 border-b border-[#E3EAF0] dark:border-white/10 font-bold text-sm text-[#17324D] dark:text-white">
+              <div className="p-4 border-b border-[#E3EAF0] dark:border-white/10 font-bold text-sm text-[#6B1D2F] dark:text-white">
                 {reportView === 'Month' ? 'Monthly Report' : 'Weekly Summary'} · Class {selectedClass}-{selectedSection} · {rangeFor(reportView).label}
               </div>
               <div className="overflow-x-auto">
@@ -1180,7 +1180,7 @@ export const TeacherAttendance: React.FC = () => {
                       <tr key={s.id} className="hover:bg-slate-50/70 dark:hover:bg-white/5">
                         <td className="px-5 py-3 font-mono text-xs">{s.rollNo}</td>
                         <td className="px-5 py-3">
-                          <button onClick={() => setSelectedStudentId(s.id)} className="font-semibold text-[#17324D] dark:text-white hover:text-[#159D96] flex items-center gap-1 cursor-pointer">
+                          <button onClick={() => setSelectedStudentId(s.id)} className="font-semibold text-[#6B1D2F] dark:text-white hover:text-[#159D96] flex items-center gap-1 cursor-pointer">
                             {s.name} <ChevronRight className="w-3.5 h-3.5" />
                           </button>
                         </td>
@@ -1203,7 +1203,7 @@ export const TeacherAttendance: React.FC = () => {
           {/* Class-wise summary */}
           <div className={`${cardCls} overflow-hidden`}>
             <div className="p-4 border-b border-[#E3EAF0] dark:border-white/10 flex items-center justify-between">
-              <div className="font-bold text-sm text-[#17324D] dark:text-white">Class-wise Attendance · {reportMonth}</div>
+              <div className="font-bold text-sm text-[#6B1D2F] dark:text-white">Class-wise Attendance · {reportMonth}</div>
               <span className="text-[11px] text-[#687789]">Rates = (Present + Late) / sessions</span>
             </div>
             <div className="overflow-x-auto">
@@ -1227,7 +1227,7 @@ export const TeacherAttendance: React.FC = () => {
                           <div className="w-24 h-1.5 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
                             <div className="h-full bg-[#159D96]" style={{ width: `${t.rate}%` }} />
                           </div>
-                          <span className="font-bold text-[#17324D] dark:text-white text-xs w-10">{t.rate}%</span>
+                          <span className="font-bold text-[#6B1D2F] dark:text-white text-xs w-10">{t.rate}%</span>
                         </div>
                       </td>
                     </tr>
@@ -1260,7 +1260,7 @@ export const TeacherAttendance: React.FC = () => {
           <div className={`${cardCls} p-5`}>
             <div className="flex items-center gap-2 mb-3">
               <UserCheck className="w-5 h-5 text-[#159D96]" />
-              <h3 className="text-xl font-bold text-[#17324D] dark:text-white m-0" style={{ fontSize: '16px' }}>Mark My Attendance</h3>
+              <h3 className="text-xl font-bold text-[#6B1D2F] dark:text-white m-0" style={{ fontSize: '16px' }}>Mark My Attendance</h3>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
               {STAFF_STATUSES.map(st => (
@@ -1275,12 +1275,12 @@ export const TeacherAttendance: React.FC = () => {
                 <Save className="w-4 h-4" /> Save My Attendance
               </button>
             </div>
-            <p className="text-xs text-[#687789] dark:text-slate-400 mt-3 m-0">Department: <b className="text-[#17324D] dark:text-white">{department}</b> · Staff ID: <span className="font-mono">{teacherStaffId}</span></p>
+            <p className="text-xs text-[#687789] dark:text-slate-400 mt-3 m-0">Department: <b className="text-[#6B1D2F] dark:text-white">{department}</b> · Staff ID: <span className="font-mono">{teacherStaffId}</span></p>
           </div>
 
           {/* Monthly self summary */}
           <div className={`${cardCls} p-5`}>
-            <h3 className="text-xl font-bold text-[#17324D] dark:text-white m-0" style={{ fontSize: '16px' }}>My Attendance · {reportMonth}</h3>
+            <h3 className="text-xl font-bold text-[#6B1D2F] dark:text-white m-0" style={{ fontSize: '16px' }}>My Attendance · {reportMonth}</h3>
             <p className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">{myMonthRecords.length} days recorded</p>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4">
               <div className="p-4 rounded-lg bg-[#F7F9FC] dark:bg-[#0B1A2C] border border-[#E3EAF0] dark:border-white/10">
@@ -1290,7 +1290,7 @@ export const TeacherAttendance: React.FC = () => {
               {myMonthTally.map(x => (
                 <div key={x.status} className="p-4 rounded-lg bg-[#F7F9FC] dark:bg-[#0B1A2C] border border-[#E3EAF0] dark:border-white/10">
                   <div className="text-[11px] font-semibold text-[#687789] uppercase">{x.status}</div>
-                  <div className="text-2xl font-bold text-[#17324D] dark:text-white mt-1">{x.count}</div>
+                  <div className="text-2xl font-bold text-[#6B1D2F] dark:text-white mt-1">{x.count}</div>
                 </div>
               ))}
             </div>
@@ -1320,10 +1320,10 @@ export const TeacherAttendance: React.FC = () => {
       {/* ---------------------------------------------------------------- Individual student modal */}
       {student && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4" onClick={() => setSelectedStudentId(null)}>
-          <div className="bg-white dark:bg-[#121F2F] rounded-xl shadow-xl w-full max-w-lg border border-[#E3EAF0] dark:border-white/10 overflow-hidden max-h-[85vh] flex flex-col" onClick={e => e.stopPropagation()}>
+          <div className="bg-white dark:bg-[#1A1114] rounded-xl shadow-xl w-full max-w-lg border border-[#E3EAF0] dark:border-white/10 overflow-hidden max-h-[85vh] flex flex-col" onClick={e => e.stopPropagation()}>
             <div className="p-5 border-b border-[#E3EAF0] dark:border-white/10 bg-[#F7F9FC] dark:bg-[#0B1A2C] flex items-center justify-between">
               <div>
-                <h3 className="font-bold text-base text-[#17324D] dark:text-white m-0">{student.name}</h3>
+                <h3 className="font-bold text-base text-[#6B1D2F] dark:text-white m-0">{student.name}</h3>
                 <p className="text-xs text-[#687789] dark:text-slate-400 mt-0.5">Class {student.class}-{student.section} · Roll {student.rollNo} · {student.admissionNo}</p>
               </div>
               <button onClick={() => setSelectedStudentId(null)} className="text-slate-400 hover:text-slate-600 cursor-pointer" aria-label="Close">
@@ -1353,7 +1353,7 @@ export const TeacherAttendance: React.FC = () => {
             <div className="p-5 overflow-y-auto">
               <div className="flex items-center gap-2 mb-2">
                 <CheckCircle2 className="w-4 h-4 text-[#159D96]" />
-                <span className="text-sm font-bold text-[#17324D] dark:text-white">Day-by-day History</span>
+                <span className="text-sm font-bold text-[#6B1D2F] dark:text-white">Day-by-day History</span>
               </div>
               {studentRecords.length === 0 ? (
                 <p className="text-sm text-[#687789] m-0">No attendance history found for this student.</p>

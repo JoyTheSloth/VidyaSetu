@@ -33,7 +33,7 @@ export const ConfirmationModal: React.FC<Props> = ({
         <div className="p-5 border-b border-[#E3EAF0] flex items-center justify-between bg-[#F7F9FC]">
           <div className="flex items-center gap-2">
             <AlertTriangle className={`w-5 h-5 ${tone === 'danger' ? 'text-rose-500' : 'text-[#159D96]'}`} />
-            <h3 className="font-bold text-base text-[#17324D] m-0">{title}</h3>
+            <h3 className="font-bold text-base text-[#6B1D2F] m-0">{title}</h3>
           </div>
           <button onClick={onCancel} className="text-slate-400 hover:text-slate-600 cursor-pointer" aria-label="Close">
             <X className="w-5 h-5" />

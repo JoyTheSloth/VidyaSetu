@@ -145,7 +145,7 @@ export const MonthlyAttendanceCalendar: React.FC<MonthlyAttendanceCalendarProps>
   const attendanceRate = totalWorking > 0 ? Math.round((totalPresent / totalWorking) * 100) : 0;
 
   return (
-    <div className={`w-full max-w-xl mx-auto bg-white dark:bg-[#0E1E31] rounded-3xl shadow-xl border border-slate-200/90 dark:border-white/10 overflow-hidden ${
+    <div className={`w-full max-w-xl mx-auto bg-white dark:bg-[#1A1114] rounded-3xl shadow-xl border border-slate-200/90 dark:border-white/10 overflow-hidden ${
       isModal ? 'p-0' : 'p-3 sm:p-5'
     }`}>
       
@@ -155,12 +155,12 @@ export const MonthlyAttendanceCalendar: React.FC<MonthlyAttendanceCalendarProps>
           {onBack && (
             <button
               onClick={onBack}
-              className="hidden md:block p-1.5 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 text-slate-700 dark:text-white transition-all cursor-pointer"
+              className="p-1.5 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 text-slate-700 dark:text-white transition-all cursor-pointer"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
           )}
-          <h2 className="text-lg sm:text-xl font-extrabold text-[#002B66] dark:text-white m-0">
+          <h2 className="text-lg sm:text-xl font-extrabold text-[#6B1D2F] dark:text-white m-0">
             Attendance
           </h2>
         </div>
