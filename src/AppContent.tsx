@@ -3,7 +3,6 @@ import { Sidebar } from './components/Sidebar';
 import { Topbar } from './components/Topbar';
 import { useApp } from './context/AppContext';
 import { LoginPage } from './portals/auth/LoginPage';
-import { HomePage } from './portals/home/HomePage';
 import { MobilePortalView } from './portals/MobilePortalView';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { Toaster } from './components/common/Toaster';
@@ -56,8 +55,8 @@ const PortalLoadingSkeleton: React.FC = () => (
 
 export const AppContent: React.FC = () => {
   const { currentUser, switchUser } = useApp();
-  // Flow states: 'home' | 'login' | 'portal'
-  const [viewState, setViewState] = useState<'home' | 'login' | 'portal'>('home');
+  // Flow states: 'login' | 'portal'
+  const [viewState, setViewState] = useState<'login' | 'portal'>('login');
   const [currentTab, setCurrentTab] = useState<string>('dashboard');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
 
@@ -66,27 +65,11 @@ export const AppContent: React.FC = () => {
     setCurrentTab('dashboard');
   }, [currentUser.role]);
 
-  // Handle direct launch from HomePage
-  const handleLaunchFromHome = (role?: Role) => {
-    if (role) {
-      switchUser(role);
-      setViewState('portal');
-    } else {
-      setViewState('login');
-    }
-  };
-
-  // 1. Render HomePage
-  if (viewState === 'home') {
-    return <HomePage onGoToPortal={handleLaunchFromHome} />;
-  }
-
-  // 2. Render LoginPage
+  // Render LoginPage
   if (viewState === 'login') {
     return (
       <LoginPage 
         onLoginSuccess={() => setViewState('portal')} 
-        onGoHome={() => setViewState('home')}
       />
     );
   }
