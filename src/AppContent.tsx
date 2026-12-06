@@ -167,7 +167,7 @@ export const AppContent: React.FC = () => {
         }} 
         isOpenMobile={isMobileMenuOpen}
         onCloseMobile={() => setIsMobileMenuOpen(false)}
-        onGoHome={() => setViewState('home')}
+        onGoHome={() => setViewState('login')}
       />
 
       {/* Main Content Area */}
@@ -178,7 +178,7 @@ export const AppContent: React.FC = () => {
           <Topbar 
             pageTitle={getPageTitle()} 
             onLogout={() => setViewState('login')} 
-            onGoHome={() => setViewState('home')}
+            onGoHome={() => setViewState('login')}
             onToggleMobileMenu={() => setIsMobileMenuOpen(prev => !prev)}
             onBackToPortalHome={currentTab !== 'dashboard' ? () => setCurrentTab('dashboard') : undefined}
           />
@@ -189,7 +189,7 @@ export const AppContent: React.FC = () => {
           <div className="md:hidden pb-24">
             <MobilePortalView 
               onNavigate={(tab) => setCurrentTab(tab)}
-              onGoHome={() => setViewState('home')}
+              onGoHome={() => setViewState('login')}
               onToggleSidebar={() => setIsMobileMenuOpen(prev => !prev)}
             />
           </div>
